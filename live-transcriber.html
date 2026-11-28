@@ -1,0 +1,1705 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>통역 원음 실시간 전사기 (다국어)</title>
+<style>
+:root{color-scheme:light;--ink:#203c39;--muted:#536b65;--line:#cddbd4;--paper:#fcfcf8;--green:#10634f;--number:#fce8a7;--name:#ccece8;--term:#dfe2fb;--idiom:#f9dbe8}*{box-sizing:border-box}body{margin:0;background:#f1f4ef;color:var(--ink);font:16px/1.6 "Malgun Gothic","Yu Gothic","Microsoft YaHei",sans-serif;word-break:keep-all}main{max-width:1100px;margin:auto;padding:42px 28px 60px}header{display:flex;align-items:center;gap:17px;margin-bottom:26px}header svg{width:51px;height:51px;background:var(--ink);color:white;padding:10px;border-radius:15px}h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,38px);letter-spacing:-.07em;line-height:1.2}h2{font-size:20px;letter-spacing:-.04em}.panel{border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:22px;margin-top:16px}.modes,.row,.fields,.legend,.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.modes{background:#e1e9e2;border-radius:13px;padding:5px;gap:4px}.modes button{flex:1;border:0;background:transparent;color:var(--muted);min-height:45px}.modes button[aria-pressed=true]{background:#fff;color:var(--green);box-shadow:0 1px 5px #233f3320}.fields{align-items:end;gap:14px}.fields label{flex:1;min-width:130px;font-size:13px;font-weight:700}.fields select{margin-top:5px;width:100%}.swap{min-width:44px;padding:8px 10px;font-size:18px}select,button,input,textarea{font:inherit;color:inherit}select,button,input[type=file],textarea{border:1px solid #b5c7bf;border-radius:8px;background:#fff}button,select{min-height:42px;padding:8px 14px}button{font-weight:700;cursor:pointer}button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,mark:focus-visible{outline:3px solid #1974a0;outline-offset:2px}button:disabled,select:disabled{cursor:default;opacity:.54}button.primary{background:var(--green);color:white;border-color:var(--green)}.actions{gap:8px}.hint,small,.legend{font-size:13px;color:var(--muted)}.hint{margin-top:10px}.status{border-top:1px solid var(--line);padding-top:12px;margin-top:14px;font-size:14px;display:flex;align-items:baseline;gap:9px}.dot{flex:none;width:9px;height:9px;border-radius:50%;background:#80928c}.dot.live{background:#14835d;box-shadow:0 0 0 4px #14835d20}.outputHead{justify-content:space-between}.legend span:before{content:"";border-radius:3px;width:12px;height:12px;display:inline-block;vertical-align:-1px;margin-right:5px;border:1px solid #0002}.numKey:before{background:var(--number)}.nameKey:before{background:var(--name)}.termKey:before{background:var(--term)}.idiomKey:before{background:var(--idiom)}.legend .autoKey:before{display:none}.autoKey{text-decoration:underline dotted 2px}.screen{margin-top:16px;border-block:1px solid var(--line);min-height:240px;height:40vh;overflow:auto;padding:14px 4px;overflow-wrap:anywhere;overscroll-behavior:contain}.entry{font-size:clamp(19px,2.1vw,25px);line-height:1.95;margin-bottom:11px;white-space:pre-wrap}.entry.chips{display:flex;flex-wrap:wrap;gap:8px;line-height:1.4}.pending{opacity:.7;border-left:2px dotted #6f857a;padding-left:8px}mark{color:var(--ink);border-radius:4px;padding:2px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}mark[tabindex]{cursor:pointer}mark.num{background:var(--number)}mark.n{background:var(--name)}mark.t{background:var(--term)}mark.i{background:var(--idiom)}.chips mark{padding:6px 10px;font-size:clamp(22px,2.8vw,31px);font-weight:700}.translation{font-size:.82em;font-weight:500}.translation.auto{text-decoration:underline dotted 2px;text-underline-offset:4px}.empty{color:var(--muted);text-align:center;margin:70px 0}.footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:11px}.footer button{font-size:14px}details summary{cursor:pointer;font-weight:700}textarea{width:100%;margin:8px 0;padding:10px 12px;resize:vertical}audio{width:min(100%,480px);height:40px}#mediaBox{margin-top:14px}input[type=file]{max-width:100%;padding:6px}.opt{display:block;margin-top:12px;font-size:14px}.opt input{accent-color:var(--green)}input.txt{margin-top:5px;width:100%;min-height:42px;padding:8px 12px;border:1px solid #b5c7bf;border-radius:8px;background:#fff;font-weight:400}.mt{font-size:.8em;line-height:1.7;color:#1b4a6b;border-left:3px solid #8fbad8;padding:2px 0 2px 10px;margin-top:4px;white-space:pre-wrap;flex-basis:100%}.mt .lab{font-size:.62em;font-weight:700;letter-spacing:.02em;color:#5d7f97;margin-inline-end:8px;vertical-align:2px}.mt.wait{opacity:.65}.mt.err{color:#9b2c2c;border-color:#d9a0a0;cursor:pointer}code{background:#e8eee9;border-radius:4px;padding:0 4px;font-size:.95em}[hidden]{display:none!important}@media(max-width:650px){main{padding:22px 12px}.panel{padding:15px}.modes button{padding:8px 4px;font-size:14px}.fields{gap:10px}.fields label{min-width:110px}.screen{height:44vh}header{gap:12px}.actions{width:100%}}
+</style></head><body><main>
+<header><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M3 14v4m5-9v14m5-19v24m6-20v16m5-12v8m5-6v4"/></svg><h1>통역 원음 실시간 전사기</h1></header>
+<nav class="modes" aria-label="전사 방식"><button id="full" aria-pressed="true">전체 전사 · 하이라이트</button><button id="only" aria-pressed="false">핵심어만 (숫자·고유명사·용어·관용구)</button></nav>
+<section class="panel"><div class="fields">
+<label>원어 (원음 언어)<select id="src"></select></label>
+<button class="swap" id="swap" title="원어와 목표어 바꾸기" aria-label="원어와 목표어 바꾸기">⇄</button>
+<label>목표어 (번역어 표시)<select id="tgt"></select></label>
+<label>원음 입력<select id="source"><option value="mic">마이크</option><option value="file">음성 파일</option><option value="tab">다른 탭 소리</option></select></label>
+<div class="actions"><button class="primary" id="start">전사 시작</button><button id="stop" disabled>정지</button></div></div>
+<div id="mediaBox" hidden><div class="row"><input type="file" accept="audio/*,video/mp4,video/webm,.m4a,.mp3,.wav,.webm" id="audioFile" aria-label="원음 파일 선택"><audio controls id="player" preload="metadata"></audio></div></div>
+<p id="sourceHint" class="hint"></p><p id="modeHint" class="hint"></p>
+<div class="status" role="status"><i class="dot" id="dot"></i><span id="status">대기 중</span></div></section>
+<section class="panel"><div class="row outputHead"><h2 id="outTitle">전체 전사</h2><div class="legend"><span class="numKey">숫자</span><span class="nameKey">고유명사</span><span class="termKey">전문용어</span><span class="idiomKey">속담·관용구</span><span class="autoKey">점선 = 위키백과 자동 조회</span></div></div>
+<div class="screen" tabindex="0" aria-label="전사 결과" id="screen"><div id="history"></div><div id="interim"></div><p class="empty" id="empty">원음을 입력하면 전사가 여기에 표시됩니다.</p></div>
+<div class="footer"><div class="actions"><button id="demo">예문으로 보기</button><button id="clear" disabled>이 화면 비우기</button></div><label class="hint"><input id="follow" type="checkbox" checked> 최신 발화 따라가기</label></div></section>
+<details class="panel" id="mtPanel" open><summary>기계번역</summary>
+<label class="opt"><input type="checkbox" id="mtOn" checked> 확정된 발화마다 기계번역을 바로 아래에 표시</label>
+<div class="fields" style="margin-top:6px"><label>번역 엔진<select id="mtEngine"><option value="gemini">Gemini (무료 키)</option><option value="openai">ChatGPT (OpenAI API · 유료)</option><option value="chrome">Chrome 내장 번역 (키 불필요 · 품질 낮음)</option></select></label></div>
+<div id="geminiBox">
+<div class="fields" style="margin-top:6px"><label>Gemini API 키<input class="txt" type="password" id="gmKey" autocomplete="off" spellcheck="false" placeholder="AIza…"></label><label>모델<input class="txt" id="gmModel" list="gmModels" value="gemini-3.8-flash" spellcheck="false"></label></div>
+<datalist id="gmModels"><option value="gemini-3.8-flash"><option value="gemini-3.5-flash-lite"><option value="gemini-flash-latest"></datalist>
+<p class="hint"><b>키 만들기:</b> aistudio.google.com에 Google 계정으로 로그인 → ‘Get API key’ → ‘Create API key’ → 복사해 위 칸에 붙여 넣기. 결제 정보 없이 무료 한도 안에서 쓸 수 있습니다. 한도는 Google이 수시로 조정하며 AI Studio에서 확인할 수 있습니다. 한도에 걸리거나 키가 없으면 그동안은 Chrome 내장 번역으로 자동 대체하고 줄 앞에 표시합니다. 무료 등급에서는 입력 내용이 Google 서비스 개선에 쓰일 수 있으므로 비공개 원음에는 Chrome 번역을 쓰세요. 더 빠른 응답이 필요하면 모델을 <code>gemini-3.5-flash-lite</code>로 바꾸세요.</p>
+</div>
+<p class="hint" id="chromeHint">Chrome 내장 번역은 API 키와 요금 없이 컴퓨터 안에서 번역하므로 원문이 외부로 전송되지 않습니다(데스크톱 Chrome 138 이상). 언어 조합마다 처음 한 번 번역 모델을 내려받으며, ‘전사 시작’이나 ‘예문으로 보기’를 누를 때 준비됩니다. 용어집은 반영되지 않아 관용구 등은 직역될 수 있으니, 하이라이트된 번역어와 함께 보세요.</p>
+<div id="openaiBox" hidden>
+<div class="fields" style="margin-top:6px"><label>OpenAI API 키<input class="txt" type="password" id="mtKey" autocomplete="off" spellcheck="false" placeholder="sk-…"></label><label>모델<input class="txt" id="mtModel" list="mtModels" value="chat-latest" spellcheck="false"></label></div>
+<datalist id="mtModels"><option value="chat-latest"><option value="gpt-5.4-mini"><option value="gpt-5.4-nano"></datalist>
+<p class="hint">ChatGPT 번역은 OpenAI API(사용량만큼 과금)로 처리하며, 발화 원문과 화면에 잡힌 용어의 번역어(용어집)가 OpenAI로 전송됩니다. 키는 platform.openai.com에서 발급합니다. 키는 이 파일이 아니라 지금 쓰는 브라우저에만 저장되므로 파일을 나눠 줘도 함께 가지 않습니다. 여러 사람이 쓰는 컴퓨터에서는 ‘키 저장’을 끄세요. 기본 모델 <code>chat-latest</code>는 ChatGPT의 최신 모델을 가리킵니다.</p>
+</div>
+<label class="opt"><input type="checkbox" id="mtSave" checked> 이 브라우저에 API 키 저장(파일에는 저장되지 않음)</label>
+<p class="hint">Gemini·ChatGPT에는 화면에 잡힌 고유명사·전문용어·관용구의 번역어를 용어집으로 함께 보내 번역어를 맞춥니다. 번역 오류가 난 줄은 클릭하면 다시 번역합니다.</p></details>
+<details class="panel" id="glossPanel"><summary>수업 용어집 · 번역어 설정</summary>
+<p class="hint">한 줄에 하나씩 입력합니다. 언어 코드 없이 <code>山田美咲 = 야마다 미사키</code>처럼 쓰면 ‘일본어 = 한국어’로 처리합니다. 다른 언어는 <code>en: Misaki Yamada = ko: 야마다 미사키 = ja: 山田美咲</code>처럼 코드를 붙이세요(ko 한국어, ja 일본어, en 영어, zh 중국어 간체, tw 중국어 번체, fr 프랑스어, de 독일어, es 스페인어, ru 러시아어, ar 아랍어, it 이탈리아어, vi 베트남어, th 태국어, id 인도네시아어). 별칭은 <code>|</code>로 구분합니다. 줄 앞에 <code>[용어]</code> 또는 <code>[관용]</code>을 붙이면 전문용어·속담/관용구로 표시하고, 붙이지 않으면 고유명사로 표시합니다. 등록한 항목은 모든 방향에 적용되며 내장 사전보다 우선합니다.</p>
+<p class="hint">전사 화면에서 강조된 단어를 클릭하면 이 입력란에 한 줄이 추가됩니다. 번역어를 확인·수정한 뒤 저장하세요.</p>
+<textarea id="gloss" rows="6" placeholder="山田美咲 = 야마다 미사키&#10;[용어] ja: 圧延 = ko: 압연 = en: rolling&#10;[관용] ko: 우물 안 개구리 = ja: 井の中の蛙 = en: a frog in a well" aria-label="다국어 용어집"></textarea><div class="row"><button id="save">용어집 저장</button><span role="status" class="hint" id="dictMsg"></span></div>
+<label class="opt"><input type="checkbox" id="online" checked> 사전에 없는 고유명사·용어의 번역어를 위키백과에서 조회</label>
+<label class="opt"><input type="checkbox" id="autoTerm" checked> 전문용어 후보(가타카나어, ‑성·‑률·‑化·‑性 등)를 자동으로 찾아 위키백과에서 확인되면 표시</label>
+<p class="hint">조회 시 후보 단어만 위키백과에 전송합니다. 자동 조회한 번역어는 점선 밑줄로 표시하니 반드시 확인하세요. 속담·관용구는 내장 사전과 용어집에 있는 것만 표시합니다. 음성은 브라우저의 음성 인식 서비스에서 처리될 수 있습니다.</p></details>
+</main><script>
+'use strict';
+const $ = id => document.getElementById(id);
+
+/* ───────── 언어 설정 ───────── */
+const CODES=['ja','ko','en','zh','fr','de','es','ru','vi','ar','it','th','id','tw'];   // 내장 사전 열 순서
+const ORDER=['ko','ja','en','zh','tw','fr','de','es','ru','ar','it','vi','th','id'];       // 선택 목록 순서
+const LANGS={
+  ko:{label:'한국어',speech:'ko-KR',wiki:'ko',html:'ko'}, ja:{label:'일본어',speech:'ja-JP',wiki:'ja',html:'ja'}, en:{label:'영어',speech:'en-US',wiki:'en',html:'en'},
+  zh:{label:'중국어(간체)',speech:'zh-CN',wiki:'zh',html:'zh-Hans'}, tw:{label:'중국어(번체)',speech:'zh-TW',wiki:'zh',html:'zh-Hant'},
+  fr:{label:'프랑스어',speech:'fr-FR',wiki:'fr',html:'fr'}, de:{label:'독일어',speech:'de-DE',wiki:'de',html:'de'},
+  es:{label:'스페인어',speech:'es-ES',wiki:'es',html:'es'}, ru:{label:'러시아어',speech:'ru-RU',wiki:'ru',html:'ru'},
+  ar:{label:'아랍어',speech:'ar-SA',wiki:'ar',html:'ar'}, it:{label:'이탈리아어',speech:'it-IT',wiki:'it',html:'it'},
+  vi:{label:'베트남어',speech:'vi-VN',wiki:'vi',html:'vi'}, th:{label:'태국어',speech:'th-TH',wiki:'th',html:'th'},
+  id:{label:'인도네시아어',speech:'id-ID',wiki:'id',html:'id'}
+};
+// 띄어쓰기로 단어를 나누지 않는 언어(글자 단위로 대조)
+const CJK=new Set(['ja','ko','zh','tw','th']);
+const ZH=new Set(['zh','tw']);
+// 글로서리에서 쓸 수 있는 언어 코드 별칭
+const CODE_ALIAS={'zh-cn':'zh','zh-hans':'zh','zh-tw':'tw','zh-hant':'tw','zh-hk':'tw','zt':'tw','in':'id'};
+
+/* ───────── 내장 다국어 사전 ─────────
+   형식: 유형|ja|ko|en|zh|fr|de|es|ru|vi   (n 고유명사, t 전문용어, i 속담·관용구)
+   각 칸의 첫 표기가 번역어로 표시되고, ‘/’ 뒤는 인식용 별칭(활용형 어간 포함)입니다.
+   비어 있는 칸은 위키백과 언어 간 링크로 보완합니다. */
+const BUILTIN=`
+n|日本銀行/日銀|일본은행/일본 은행|Bank of Japan/BOJ/BoJ|日本银行/日本央行|Banque du Japon|Bank of Japan/Bank von Japan|Banco de Japón|Банк Японии|Ngân hàng Nhật Bản
+n|韓国銀行|한국은행|Bank of Korea/BOK|韩国银行|Banque de Corée|Bank of Korea|Banco de Corea|Банк Кореи|Ngân hàng Hàn Quốc
+n|米連邦準備制度理事会/連邦準備制度理事会/米連邦準備制度/FRB|미 연준/연준/미국 연방준비제도이사회/연방준비제도이사회|Federal Reserve/Fed/Federal Reserve Board|美联储/美国联邦储备委员会|Réserve fédérale/Fed|Federal Reserve/Fed|Reserva Federal/Fed|ФРС/Федеральная резервная система|Cục Dự trữ Liên bang Mỹ/Fed
+n|欧州中央銀行/ECB|유럽중앙은행/ECB|European Central Bank/ECB|欧洲央行/欧洲中央银行|Banque centrale européenne/BCE|Europäische Zentralbank/EZB|Banco Central Europeo/BCE|Европейский центральный банк/ЕЦБ|Ngân hàng Trung ương châu Âu/ECB
+n|世界銀行|세계은행|World Bank|世界银行|Banque mondiale|Weltbank|Banco Mundial|Всемирный банк|Ngân hàng Thế giới
+n|国際通貨基金/IMF|국제통화기금/IMF|International Monetary Fund/IMF|国际货币基金组织/IMF|Fonds monétaire international/FMI|Internationaler Währungsfonds/IWF|Fondo Monetario Internacional/FMI|Международный валютный фонд/МВФ|Quỹ Tiền tệ Quốc tế/IMF
+n|国際連合/国連|유엔/국제연합|United Nations/UN|联合国|Nations unies/ONU|Vereinte Nationen/UNO|Naciones Unidas/ONU|ООН/Организация Объединённых Наций|Liên Hợp Quốc
+n|国際オリンピック委員会/IOC|국제올림픽위원회/IOC|International Olympic Committee/IOC|国际奥委会/国际奥林匹克委员会
+n|世界貿易機関/WTO|세계무역기구/WTO|World Trade Organization/WTO|世界贸易组织/世贸组织|Organisation mondiale du commerce/OMC|Welthandelsorganisation/WTO|Organización Mundial del Comercio/OMC|Всемирная торговая организация/ВТО|Tổ chức Thương mại Thế giới/WTO
+n|世界保健機関/WHO|세계보건기구/WHO|World Health Organization/WHO|世界卫生组织/世卫组织|Organisation mondiale de la santé/OMS|Weltgesundheitsorganisation/WHO|Organización Mundial de la Salud/OMS|Всемирная организация здравоохранения/ВОЗ|Tổ chức Y tế Thế giới/WHO
+n|経済協力開発機構/OECD|경제협력개발기구/OECD|OECD/Organisation for Economic Co-operation and Development|经济合作与发展组织/经合组织|OCDE|OECD|OCDE|ОЭСР|OECD
+n|欧州連合/EU|유럽연합/EU|European Union/EU|欧盟/欧洲联盟|Union européenne/UE|Europäische Union/EU|Unión Europea/UE|Европейский союз/ЕС|Liên minh châu Âu/EU
+n|ASEAN/東南アジア諸国連合|아세안/동남아시아국가연합/ASEAN|ASEAN/Association of Southeast Asian Nations|东盟/东南亚国家联盟|ASEAN|ASEAN|ASEAN|АСЕАН|ASEAN
+n|東京証券取引所/東証|도쿄증권거래소|Tokyo Stock Exchange/TSE|东京证券交易所
+n|韓国取引所|한국거래소|Korea Exchange/KRX|韩国交易所
+n|日本経済新聞/日経新聞|니혼게이자이신문/닛케이신문|Nikkei/Nihon Keizai Shimbun|日本经济新闻/日经新闻
+n|経済産業省/経産省|경제산업성|Ministry of Economy, Trade and Industry/METI|经济产业省
+n|外務省|외무성|Ministry of Foreign Affairs of Japan|外务省
+n|財務省|재무성|Ministry of Finance of Japan|财务省
+n|ソウル大学校/ソウル大学/ソウル大|서울대학교/서울대|Seoul National University/SNU|首尔大学
+n|東京大学/東大|도쿄대학교/도쿄대|University of Tokyo|东京大学
+n|京都大学/京大|교토대학교/교토대|Kyoto University|京都大学
+n|梨花女子大学校/梨花女子大学/梨花女子大|이화여자대학교/이화여대|Ewha Womans University|梨花女子大学
+n|サイバー韓国外国語大学校|사이버한국외국어대학교/사이버한국외대|Cyber Hankuk University of Foreign Studies
+n|韓国外国語大学校/韓国外大|한국외국어대학교/한국외대|Hankuk University of Foreign Studies/HUFS|韩国外国语大学
+n|サムスン電子|삼성전자|Samsung Electronics|三星电子
+n|SKハイニックス/SK hynix|SK하이닉스/에스케이하이닉스|SK hynix|SK海力士
+n|現代自動車/ヒョンデ|현대자동차/현대차|Hyundai Motor/Hyundai|现代汽车
+n|トヨタ自動車/トヨタ|도요타자동차/도요타/토요타|Toyota Motor/Toyota|丰田汽车/丰田
+n|ソニー|소니|Sony|索尼
+n|任天堂|닌텐도|Nintendo|任天堂
+n|ソフトバンクグループ|소프트뱅크그룹|SoftBank Group|软银集团
+n|ソフトバンク|소프트뱅크|SoftBank|软银
+n|アップル/Apple|애플|Apple|苹果公司
+n|マイクロソフト/Microsoft|마이크로소프트|Microsoft|微软
+n|グーグル/Google|구글|Google|谷歌
+n|アマゾン/Amazon|아마존|Amazon|亚马逊
+n|エヌビディア/NVIDIA|엔비디아|Nvidia/NVIDIA|英伟达
+n|オープンAI/OpenAI/オープンエーアイ|오픈AI/오픈에이아이|OpenAI|OpenAI
+n|TSMC/台湾積体電路製造|TSMC/대만 TSMC|TSMC|台积电/台湾积体电路制造
+n|インテル/Intel|인텔|Intel|英特尔
+n|ラピダス/Rapidus|라피더스|Rapidus|Rapidus
+n|植田和男|우에다 가즈오/우에다 카즈오|Kazuo Ueda|植田和男
+n|ジェローム・パウエル/パウエル|제롬 파월/파월|Jerome Powell/Powell|杰罗姆·鲍威尔/鲍威尔
+n|ドナルド・トランプ/トランプ|도널드 트럼프/트럼프|Donald Trump/Trump|唐纳德·特朗普/特朗普
+n|習近平|시진핑|Xi Jinping|习近平
+n|李在明|이재명|Lee Jae-myung|李在明
+n|高市早苗|다카이치 사나에|Sanae Takaichi|高市早苗
+n|石破茂|이시바 시게루|Shigeru Ishiba|石破茂
+n|岸田文雄|기시다 후미오|Fumio Kishida|岸田文雄
+n|孫正義|손정의/손 마사요시|Masayoshi Son|孙正义
+n|ジェンスン・フアン|젠슨 황|Jensen Huang|黄仁勋
+n|ソウル/ソウル特別市|서울|Seoul|首尔|Séoul|Seoul|Seúl|Сеул|Seoul
+n|釜山/釜山広域市|부산|Busan|釜山
+n|仁川/仁川広域市|인천|Incheon|仁川
+n|済州島|제주도|Jeju Island|济州岛
+n|東京都|도쿄도|Tokyo Metropolis|东京都
+n|東京|도쿄/동경|Tokyo|东京|Tokyo|Tokio|Tokio|Токио|Tokyo
+n|大阪|오사카|Osaka|大阪
+n|京都|교토|Kyoto|京都
+n|北海道|홋카이도|Hokkaido|北海道
+n|沖縄|오키나와|Okinawa|冲绳
+n|横浜|요코하마|Yokohama|横滨
+n|名古屋|나고야|Nagoya|名古屋
+n|福岡|후쿠오카|Fukuoka|福冈
+n|ニューヨーク|뉴욕|New York|纽约|New York|New York|Nueva York|Нью-Йорк|New York
+n|ワシントン|워싱턴|Washington|华盛顿
+n|ロンドン|런던|London|伦敦|Londres|London|Londres|Лондон|Luân Đôn
+n|パリ|파리|Paris|巴黎|Paris|Paris|París|Париж|Paris
+n|北京|베이징|Beijing|北京|Pékin|Peking|Pekín|Пекин|Bắc Kinh
+n|上海|상하이|Shanghai|上海
+n|台湾|대만/타이완|Taiwan|台湾|Taïwan|Taiwan|Taiwán|Тайвань|Đài Loan
+n|日本|일본|Japan|日本|Japon|Japan|Japón|Япония|Nhật Bản
+n|韓国/大韓民国|한국/대한민국|South Korea/Republic of Korea/Korea|韩国/大韩民国|Corée du Sud/Corée|Südkorea/Korea|Corea del Sur/Corea|Южная Корея/Корея|Hàn Quốc
+n|米国/アメリカ/アメリカ合衆国|미국|United States/US/USA/U.S./America|美国|États-Unis|USA/Vereinigte Staaten|Estados Unidos/EE. UU.|США/Соединённые Штаты|Hoa Kỳ/Mỹ
+n|中国|중국|China|中国|Chine|China|China|Китай|Trung Quốc
+n|英国/イギリス|영국|United Kingdom/UK/Britain|英国|Royaume-Uni|Vereinigtes Königreich/Großbritannien|Reino Unido|Великобритания|Vương quốc Anh
+n|フランス|프랑스|France|法国|France|Frankreich|Francia|Франция|Pháp
+n|ドイツ|독일|Germany|德国|Allemagne|Deutschland|Alemania|Германия|Đức
+n|ウクライナ|우크라이나|Ukraine|乌克兰|Ukraine|Ukraine|Ucrania|Украина|Ukraina
+n|ロシア|러시아|Russia|俄罗斯|Russie|Russland|Rusia|Россия|Nga
+n|インド|인도|India|印度|Inde|Indien|India|Индия|Ấn Độ
+n|ベトナム|베트남|Vietnam/Viet Nam|越南|Viêt Nam/Vietnam|Vietnam|Vietnam|Вьетнам|Việt Nam
+n|シンガポール|싱가포르|Singapore|新加坡|Singapour|Singapur|Singapur|Сингапур|Singapore
+n|日経平均株価/日経平均|닛케이평균주가/닛케이평균/닛케이지수|Nikkei Stock Average/Nikkei 225/Nikkei average|日经平均指数/日经225指数
+n|ダウ工業株平均/ダウ平均|다우존스 산업평균지수/다우지수|Dow Jones Industrial Average/Dow|道琼斯工业平均指数/道指
+n|ナスダック/NASDAQ|나스닥|Nasdaq/NASDAQ|纳斯达克
+n|コスピ/KOSPI|코스피|KOSPI|韩国综合股价指数/KOSPI
+n|李在鎔|이재용|Lee Jae-yong|李在镕
+n|鄭義宣|정의선|Chung Eui-sun|郑义宣
+n|崔泰源|최태원|Chey Tae-won|崔泰源
+n|具光謨|구광모|Koo Kwang-mo|具光谟
+n|辛東彬/重光昭夫|신동빈|Shin Dong-bin|辛东彬
+n|イーロン・マスク/マスク|일론 머스크/머스크|Elon Musk/Musk|埃隆·马斯克/马斯克
+n|ビル・ゲイツ|빌 게이츠|Bill Gates|比尔·盖茨
+n|マーク・ザッカーバーグ/ザッカーバーグ|마크 저커버그/저커버그|Mark Zuckerberg/Zuckerberg|马克·扎克伯格/扎克伯格
+n|ティム・クック|팀 쿡|Tim Cook|蒂姆·库克
+n|サム・アルトマン/アルトマン|샘 올트먼/샘 알트먼/올트먼|Sam Altman/Altman|萨姆·奥尔特曼/奥尔特曼
+n|ジェフ・ベゾス/ベゾス|제프 베이조스/베이조스|Jeff Bezos/Bezos|杰夫·贝索斯/贝索斯
+n|ウォーレン・バフェット/バフェット|워런 버핏/버핏|Warren Buffett/Buffett|沃伦·巴菲特/巴菲特
+n|サティア・ナデラ|사티아 나델라|Satya Nadella|萨提亚·纳德拉
+n|スンダー・ピチャイ|순다르 피차이|Sundar Pichai|桑达尔·皮查伊
+n|ウラジーミル・プーチン/プーチン|블라디미르 푸틴/푸틴|Vladimir Putin/Putin|弗拉基米尔·普京/普京
+n|ウォロディミル・ゼレンスキー/ゼレンスキー|볼로디미르 젤렌스키/젤렌스키|Volodymyr Zelenskyy/Zelensky/Zelenskyy|弗拉基米尔·泽连斯基/泽连斯基
+n|エマニュエル・マクロン/マクロン|에마뉘엘 마크롱/마크롱|Emmanuel Macron/Macron|埃马纽埃尔·马克龙/马克龙
+n|ジョー・バイデン/バイデン|조 바이든/바이든|Joe Biden/Biden|乔·拜登/拜登
+n|安倍晋三|아베 신조|Shinzo Abe|安倍晋三
+n|尹錫悦|윤석열|Yoon Suk Yeol|尹锡悦
+n|文在寅|문재인|Moon Jae-in|文在寅
+n|金正恩|김정은|Kim Jong Un|金正恩
+n|アントニオ・グテーレス/グテーレス|안토니우 구테흐스/구테흐스|António Guterres/Guterres|安东尼奥·古特雷斯/古特雷斯
+n|クリスティーヌ・ラガルド/ラガルド|크리스틴 라가르드/라가르드|Christine Lagarde/Lagarde|克里斯蒂娜·拉加德/拉加德
+n|李昌鏞|이창용|Rhee Chang-yong|李昌镛
+n|黒田東彦|구로다 하루히코|Haruhiko Kuroda|黑田东彦
+n|柳井正|야나이 다다시|Tadashi Yanai|柳井正
+n|豊田章男|도요다 아키오|Akio Toyoda|丰田章男
+n|大谷翔平|오타니 쇼헤이|Shohei Ohtani|大谷翔平
+n|ウォール・ストリート・ジャーナル/ウォールストリートジャーナル|월스트리트저널/월스트리트 저널/WSJ|The Wall Street Journal/Wall Street Journal/WSJ|华尔街日报
+n|ニューヨーク・タイムズ/ニューヨークタイムズ|뉴욕타임스/뉴욕 타임스/NYT|The New York Times/New York Times/NYT|纽约时报
+n|ワシントン・ポスト/ワシントンポスト|워싱턴포스트/워싱턴 포스트|The Washington Post/Washington Post|华盛顿邮报
+n|フィナンシャル・タイムズ/フィナンシャルタイムズ|파이낸셜타임스/파이낸셜 타임스/FT|Financial Times/FT|金融时报
+n|ブルームバーグ|블룸버그|Bloomberg|彭博社/彭博
+n|ロイター/ロイター通信|로이터/로이터통신|Reuters|路透社
+n|AP通信|AP통신/AP|Associated Press/AP|美联社
+n|BBC/英国放送協会|BBC/영국방송공사|BBC|英国广播公司/BBC
+n|CNN|CNN|CNN|CNN
+n|エコノミスト|이코노미스트|The Economist|经济学人
+n|NHK/日本放送協会|NHK/일본방송협회|NHK|日本放送协会/NHK
+n|朝日新聞|아사히신문|Asahi Shimbun|朝日新闻
+n|読売新聞|요미우리신문|Yomiuri Shimbun|读卖新闻
+n|毎日新聞|마이니치신문|Mainichi Shimbun|每日新闻
+n|産経新聞|산케이신문|Sankei Shimbun|产经新闻
+n|共同通信|교도통신|Kyodo News|共同社
+n|時事通信|지지통신|Jiji Press|时事通信社
+n|聯合ニュース|연합뉴스|Yonhap News Agency/Yonhap|韩联社
+n|朝鮮日報|조선일보|Chosun Ilbo|朝鲜日报
+n|中央日報|중앙일보|JoongAng Ilbo|中央日报
+n|東亜日報|동아일보|Dong-A Ilbo|东亚日报
+n|ハンギョレ|한겨레|The Hankyoreh/Hankyoreh|韩民族日报
+n|KBS/韓国放送公社|KBS/한국방송공사|KBS|KBS/韩国放送公社
+n|新華社|신화통신/신화사|Xinhua News Agency/Xinhua|新华社
+n|人民日報|인민일보|People's Daily|人民日报
+n|テスラ|테슬라|Tesla|特斯拉
+n|スペースX|스페이스X/스페이스엑스|SpaceX|SpaceX/太空探索技术公司
+n|メタ/Meta|메타|Meta/Meta Platforms|Meta/元宇宙平台公司
+n|アンソロピック/Anthropic|앤트로픽/앤스로픽|Anthropic|Anthropic
+n|バークシャー・ハサウェイ|버크셔 해서웨이|Berkshire Hathaway|伯克希尔·哈撒韦
+n|ゴールドマン・サックス/ゴールドマン|골드만삭스|Goldman Sachs|高盛
+n|JPモルガン/JPモルガン・チェース|JP모건/JP모간|JPMorgan Chase/JPMorgan|摩根大通
+n|モルガン・スタンレー|모건스탠리|Morgan Stanley|摩根士丹利
+n|ブラックロック|블랙록|BlackRock|贝莱德
+n|LG電子|LG전자/엘지전자|LG Electronics|LG电子
+n|LGエナジーソリューション|LG에너지솔루션|LG Energy Solution|LG新能源
+n|SKグループ|SK그룹|SK Group|SK集团
+n|ロッテ|롯데|Lotte|乐天
+n|ポスコ|포스코|POSCO|浦项制铁/POSCO
+n|ネイバー/NAVER|네이버|Naver|NAVER
+n|カカオ|카카오|Kakao|Kakao
+n|クーパン|쿠팡|Coupang|Coupang
+n|ホンダ/本田技研工業|혼다|Honda|本田
+n|日産自動車/日産|닛산|Nissan|日产
+n|パナソニック|파나소닉|Panasonic|松下/Panasonic
+n|日立製作所/日立|히타치|Hitachi|日立
+n|三菱商事|미쓰비시상사|Mitsubishi Corporation|三菱商事
+n|三井物産|미쓰이물산|Mitsui & Co.|三井物产
+n|ユニクロ/ファーストリテイリング|유니클로/패스트리테일링|Uniqlo/Fast Retailing|优衣库/迅销
+n|ファーウェイ/華為|화웨이|Huawei|华为
+n|アリババ|알리바바|Alibaba|阿里巴巴
+n|テンセント|텐센트|Tencent|腾讯
+n|BYD/比亜迪|BYD/비야디|BYD|比亚迪
+n|バイトダンス|바이트댄스|ByteDance|字节跳动
+n|ティックトック/TikTok|틱톡|TikTok|TikTok/抖音国际版
+n|ウォール街|월가/월스트리트|Wall Street|华尔街
+n|シリコンバレー|실리콘밸리|Silicon Valley|硅谷
+t|アルミニウム/アルミ|알루미늄/알미늄|aluminium/aluminum|铝|aluminium|Aluminium|aluminio|алюминий|nhôm
+t|アルミ合金/アルミニウム合金|알루미늄 합금|aluminium alloy/aluminum alloy|铝合金|alliage d'aluminium|Aluminiumlegierung|aleación de aluminio|алюминиевый сплав|hợp kim nhôm
+t|鉄鋼|철강|steel|钢铁|acier|Stahl|acero|сталь|thép
+t|鉄|철|iron|铁|fer|Eisen|hierro|железо|sắt
+t|鉄鉱石|철광석|iron ore|铁矿石|minerai de fer|Eisenerz|mineral de hierro|железная руда|quặng sắt
+t|銅|구리/동|copper|铜|cuivre|Kupfer|cobre|медь
+t|金|금|gold|黄金/金||Gold|oro|золото
+t|銀|은|silver|白银/银||Silber|plata|серебро
+t|リチウム|리튬|lithium|锂|lithium|Lithium|litio|литий|liti
+t|ニッケル|니켈|nickel|镍|nickel|Nickel|níquel|никель|niken
+t|コバルト|코발트|cobalt|钴|cobalt|Kobalt|cobalto|кобальт|coban
+t|亜鉛|아연|zinc|锌|zinc|Zink|zinc|цинк|kẽm
+t|チタン|티타늄/티탄|titanium|钛|titane|Titan|titanio|титан|titan
+t|シリコン/ケイ素|실리콘/규소|silicon|硅|silicium|Silizium|silicio|кремний|silic
+t|水素|수소|hydrogen|氢/氢气|hydrogène|Wasserstoff|hidrógeno|водород|hydro
+t|酸素|산소|oxygen|氧/氧气|oxygène|Sauerstoff|oxígeno|кислород|oxy
+t|炭素|탄소|carbon|碳|carbone|Kohlenstoff|carbono|углерод|cacbon
+t|窒素|질소|nitrogen|氮/氮气|azote|Stickstoff|nitrógeno|азот|nitơ
+t|ウラン|우라늄|uranium|铀|uranium|Uran|uranio|уран|urani
+t|プラチナ/白金|백금/플래티넘|platinum|铂/白金|platine|Platin|platino|платина|bạch kim
+t|マグネシウム|마그네슘|magnesium|镁|magnésium|Magnesium|magnesio|магний|magiê
+t|レアアース/希土類|희토류|rare earths/rare earth elements/rare earth|稀土|terres rares|Seltene Erden|tierras raras|редкоземельные металлы|đất hiếm
+t|レアメタル|희소금속/레어메탈|rare metals/rare metal|稀有金属
+t|半導体|반도체|semiconductor/chip|半导体/芯片|semi-conducteur/semiconducteur|Halbleiter|semiconductor|полупроводник|chất bán dẫn/bán dẫn
+t|二酸化炭素/CO2|이산화탄소/CO2|carbon dioxide/CO2|二氧化碳|dioxyde de carbone|Kohlendioxid|dióxido de carbono|углекислый газ|khí cacbonic
+t|温室効果ガス|온실가스|greenhouse gas/greenhouse gases|温室气体|gaz à effet de serre|Treibhausgas/Treibhausgase|gas de efecto invernadero|парниковый газ/парниковые газы|khí nhà kính
+t|カーボンニュートラル/炭素中立|탄소중립|carbon neutrality/carbon neutral|碳中和|neutralité carbone|Klimaneutralität|neutralidad de carbono|углеродная нейтральность|trung hòa carbon
+t|脱炭素|탈탄소|decarbonization/decarbonisation|脱碳|décarbonation|Dekarbonisierung|descarbonización|декарбонизация|khử carbon
+t|再生可能エネルギー/再エネ|재생에너지/재생가능에너지/신재생에너지|renewable energy/renewables|可再生能源|énergies renouvelables/énergie renouvelable|erneuerbare Energien|energías renovables/energía renovable|возобновляемая энергия|năng lượng tái tạo
+t|太陽光発電|태양광 발전|solar power/solar power generation|太阳能发电/光伏发电
+t|風力発電|풍력 발전|wind power|风力发电
+t|原子力発電/原発|원자력 발전/원전|nuclear power/nuclear power plant|核电/核电站
+t|液化天然ガス/LNG|액화천연가스/LNG|liquefied natural gas/LNG|液化天然气
+t|電気自動車/EV|전기차/전기자동차|electric vehicle/EV|电动汽车/电动车|véhicule électrique/voiture électrique|Elektroauto/Elektrofahrzeug|vehículo eléctrico/coche eléctrico|электромобиль|xe điện
+t|二次電池/蓄電池|이차전지/2차전지|secondary battery/rechargeable battery|二次电池/蓄电池
+t|リチウムイオン電池|리튬이온 배터리/리튬이온전지|lithium-ion battery|锂离子电池|batterie lithium-ion|Lithium-Ionen-Akku|batería de iones de litio|литий-ионный аккумулятор|pin lithium-ion
+t|全固体電池|전고체 배터리/전고체전지|solid-state battery/all-solid-state battery|全固态电池
+t|人工知能/AI|인공지능/AI|artificial intelligence/AI|人工智能/AI|intelligence artificielle/IA|künstliche Intelligenz/KI|inteligencia artificial/IA|искусственный интеллект/ИИ|trí tuệ nhân tạo/AI
+t|生成AI|생성형 AI/생성 AI|generative AI|生成式人工智能/生成式AI|IA générative|generative KI|IA generativa|генеративный ИИ|AI tạo sinh
+t|大規模言語モデル/LLM|대규모 언어 모델/거대언어모델/LLM|large language model/LLM|大语言模型/大型语言模型
+t|機械学習|머신러닝/기계학습|machine learning|机器学习|apprentissage automatique|maschinelles Lernen|aprendizaje automático|машинное обучение|học máy
+t|ディープラーニング/深層学習|딥러닝/심층학습|deep learning|深度学习|apprentissage profond|Deep Learning|aprendizaje profundo|глубокое обучение|học sâu
+t|機械翻訳|기계번역|machine translation|机器翻译|traduction automatique|maschinelle Übersetzung|traducción automática|машинный перевод|dịch máy
+t|同時通訳|동시통역|simultaneous interpreting/simultaneous interpretation|同声传译/同传|interprétation simultanée|Simultandolmetschen|interpretación simultánea|синхронный перевод
+t|逐次通訳|순차통역|consecutive interpreting/consecutive interpretation|交替传译/交传|interprétation consécutive|Konsekutivdolmetschen|interpretación consecutiva|последовательный перевод
+t|サイト・トランスレーション/サイトラ|문장구역|sight translation|视译
+t|シャドーイング|섀도잉|shadowing|影子跟读
+t|ノートテイキング|노트테이킹|note-taking|口译笔记
+t|起点言語/原語|출발어/원천어|source language|源语言/源语
+t|目標言語|도착어/목표어|target language|目标语言/目的语
+t|量子コンピューター/量子コンピュータ|양자컴퓨터|quantum computer|量子计算机
+t|データセンター|데이터센터|data center/data centre|数据中心
+t|サプライチェーン/供給網|공급망|supply chain|供应链|chaîne d'approvisionnement|Lieferkette|cadena de suministro|цепочка поставок|chuỗi cung ứng
+t|ファウンドリー/ファウンドリ|파운드리|foundry|晶圆代工
+t|広帯域メモリー/HBM|고대역폭 메모리/HBM|high-bandwidth memory/HBM|高带宽内存
+t|自動運転|자율주행|autonomous driving/self-driving|自动驾驶|conduite autonome|autonomes Fahren|conducción autónoma|беспилотное вождение
+t|ブロックチェーン|블록체인|blockchain|区块链|blockchain|Blockchain|cadena de bloques/blockchain|блокчейн|chuỗi khối/blockchain
+t|暗号資産/仮想通貨|가상자산/암호화폐|cryptocurrency/crypto assets|加密货币/加密资产|cryptomonnaie|Kryptowährung|criptomoneda|криптовалюта|tiền mã hóa
+t|サイバー攻撃|사이버 공격|cyberattack/cyber attack|网络攻击
+t|個人情報|개인정보|personal information/personal data|个人信息
+t|知的財産/知財|지식재산/지적재산|intellectual property|知识产权
+t|著作権|저작권|copyright|著作权/版权
+t|特許|특허|patent|专利
+t|インフレ/インフレーション|인플레이션|inflation|通货膨胀/通胀|inflation|Inflation|inflación|инфляция|lạm phát
+t|デフレ/デフレーション|디플레이션|deflation|通货紧缩/通缩|déflation|Deflation|deflación|дефляция|giảm phát
+t|スタグフレーション|스태그플레이션|stagflation|滞胀|stagflation|Stagflation|estanflación|стагфляция|lạm phát đình trệ
+t|景気後退/リセッション|경기 침체/경기 후퇴|recession|经济衰退|récession|Rezession|recesión|рецессия|suy thoái kinh tế
+t|金融政策|통화정책|monetary policy|货币政策|politique monétaire|Geldpolitik|política monetaria|денежно-кредитная политика|chính sách tiền tệ
+t|財政政策|재정정책|fiscal policy|财政政策|politique budgétaire|Fiskalpolitik|política fiscal|бюджетная политика|chính sách tài khóa
+t|政策金利|기준금리/정책금리|policy rate/policy interest rate/benchmark rate|政策利率/基准利率|taux directeur|Leitzins|tipo de interés oficial|ключевая ставка|lãi suất điều hành
+t|利上げ/金利引き上げ|금리 인상|rate hike/interest rate hike|加息|hausse des taux|Zinserhöhung|subida de tipos|повышение ставки|tăng lãi suất
+t|利下げ/金利引き下げ|금리 인하|rate cut/interest rate cut|降息|baisse des taux|Zinssenkung|bajada de tipos|снижение ставки|giảm lãi suất
+t|量的緩和|양적완화|quantitative easing/QE|量化宽松|assouplissement quantitatif|quantitative Lockerung|flexibilización cuantitativa|количественное смягчение|nới lỏng định lượng
+t|国内総生産/GDP|국내총생산/GDP|gross domestic product/GDP|国内生产总值/GDP|produit intérieur brut/PIB|Bruttoinlandsprodukt/BIP|producto interior bruto/PIB|валовой внутренний продукт/ВВП|tổng sản phẩm quốc nội/GDP
+t|消費者物価指数/CPI|소비자물가지수/CPI|consumer price index/CPI|消费者价格指数/CPI|indice des prix à la consommation/IPC|Verbraucherpreisindex/VPI|índice de precios al consumo/IPC|индекс потребительских цен/ИПЦ|chỉ số giá tiêu dùng/CPI
+t|経常収支|경상수지|current account balance/current account|经常账户
+t|貿易収支|무역수지|trade balance|贸易差额
+t|貿易赤字|무역적자|trade deficit|贸易逆差|déficit commercial|Handelsdefizit|déficit comercial|дефицит торгового баланса|thâm hụt thương mại
+t|貿易黒字|무역흑자|trade surplus|贸易顺差|excédent commercial|Handelsüberschuss|superávit comercial|профицит торгового баланса|thặng dư thương mại
+t|為替レート/為替相場|환율|exchange rate|汇率|taux de change|Wechselkurs|tipo de cambio|обменный курс/валютный курс|tỷ giá hối đoái/tỷ giá
+t|円安|엔저/엔화 약세|weak yen/yen depreciation|日元贬值
+t|円高|엔고/엔화 강세|strong yen/yen appreciation|日元升值
+t|ウォン安|원화 약세|weak won/won depreciation|韩元贬值
+t|関税|관세|tariff/tariffs/customs duties|关税|droits de douane/droit de douane|Zoll/Zölle|arancel/aranceles|пошлина/таможенная пошлина|thuế quan
+t|自由貿易協定/FTA|자유무역협정/FTA|free trade agreement/FTA|自由贸易协定/自贸协定
+t|経済安全保障|경제안보|economic security|经济安全
+t|少子高齢化|저출산 고령화/저출생 고령화|declining birthrate and aging population|少子老龄化
+t|少子化|저출산/저출생|declining birthrate/low birthrate|少子化
+t|高齢化|고령화|population aging/aging population|老龄化
+t|合計特殊出生率|합계출산율|total fertility rate|总和生育率
+t|出生率|출산율/출생률|birth rate/birthrate|出生率
+t|生産性|생산성|productivity|生产率|productivité|Produktivität|productividad|производительность|năng suất
+t|株価|주가|stock price/share price|股价|cours de l'action|Aktienkurs|precio de las acciones|цена акций|giá cổ phiếu
+t|時価総額|시가총액|market capitalization/market cap|市值
+t|営業利益|영업이익|operating profit/operating income|营业利润
+t|純利益|순이익|net profit/net income|净利润
+t|売上高|매출액|revenue/net sales|营业收入/营收
+t|設備投資|설비투자|capital expenditure/capex/capital investment|资本支出/设备投资
+t|研究開発/R&D|연구개발/R&D|research and development/R&D|研发/研究与开发
+t|規制緩和|규제 완화|deregulation|放松管制
+t|補助金|보조금|subsidy/subsidies|补贴|subvention|Subvention|subvención/subsidio|субсидия|trợ cấp
+t|最低賃金|최저임금|minimum wage|最低工资
+t|失業率|실업률|unemployment rate|失业率|taux de chômage|Arbeitslosenquote|tasa de desempleo|уровень безработицы|tỷ lệ thất nghiệp
+t|働き方改革|일하는 방식 개혁|work-style reform|工作方式改革
+t|気候変動|기후변화/기후 변화|climate change|气候变化|changement climatique|Klimawandel|cambio climático|изменение климата|biến đổi khí hậu
+t|地球温暖化|지구온난화|global warming|全球变暖|réchauffement climatique|Erderwärmung/globale Erwärmung|calentamiento global|глобальное потепление|nóng lên toàn cầu
+t|生物多様性|생물다양성|biodiversity|生物多样性|biodiversité|Biodiversität|biodiversidad|биоразнообразие|đa dạng sinh học
+t|感染症|감염병/감염증|infectious disease|传染病/感染症
+t|ワクチン|백신|vaccine|疫苗|vaccin|Impfstoff|vacuna|вакцина|vắc-xin/vaccine
+t|糖尿病|당뇨병|diabetes|糖尿病|diabète|Diabetes|diabetes|диабет/сахарный диабет|bệnh tiểu đường/tiểu đường
+t|高血圧|고혈압|hypertension/high blood pressure|高血压|hypertension|Bluthochdruck|hipertensión|гипертония|tăng huyết áp/cao huyết áp
+t|認知症|치매|dementia|认知症/痴呆症|démence|Demenz|demencia|деменция|sa sút trí tuệ
+t|抗生物質|항생제/항생물질|antibiotic/antibiotics|抗生素
+t|副作用|부작용|side effect/side effects|副作用|effet secondaire/effets secondaires|Nebenwirkung/Nebenwirkungen|efecto secundario|побочный эффект|tác dụng phụ
+t|臨床試験/治験|임상시험|clinical trial|临床试验
+t|内視鏡|내시경|endoscopy/endoscope|内窥镜/内镜
+t|磁気共鳴画像/MRI|자기공명영상/MRI|magnetic resonance imaging/MRI|磁共振成像
+t|脳卒中|뇌졸중|stroke|脑卒中/中风
+t|心筋梗塞|심근경색|myocardial infarction/heart attack|心肌梗死
+t|麻酔|마취|anesthesia/anaesthesia|麻醉
+t|免疫|면역|immunity|免疫
+t|非核化|비핵화|denuclearization|无核化
+t|首脳会談|정상회담|summit/summit meeting|首脑会谈/峰会
+t|安全保障|안보/안전보장|national security|安全保障/国家安全
+t|ロボット|로봇|robot|机器人|robot|Roboter|robot|робот|robot
+t|ヒューマノイド|휴머노이드|humanoid robot/humanoid|人形机器人
+i|陣取る/陣取っ/陣取り/陣を構え/詰めかけ|진을 치다/진을 치/진을 쳤/진을 친|camp out/station oneself|安营扎寨/守候
+i|耳を傾ける/耳を傾け|귀를 기울이다/귀를 기울이/귀를 기울여/귀 기울여|listen closely|倾听
+i|額を集める/膝を突き合わせ|머리를 맞대다/머리를 맞대/머리를 맞댄|put our heads together|集思广益
+i|手を組む/手を組み/手を組ん/手を結ぶ/手を結び|손을 잡다/손을 잡/손잡고/손잡은|join hands|携手
+i|手を引く/手を引|손을 떼다/손을 떼/발을 빼/발을 뺐|pull out|撒手/退出
+i|手を打つ/手を打|손을 쓰다/손을 쓰/손을 썼|take measures|采取措施
+i|一肌脱ぐ/一肌脱|발 벗고 나서다/발 벗고 나서/발 벗고 나섰|roll up one's sleeves|挺身而出
+i|足止めを食う/足止め|발이 묶이다/발이 묶이/발이 묶였/발이 묶여|be stranded|受困/滞留
+i|顔色をうかがう/顔色を伺/顔色をうかが|눈치를 보다/눈치를 보/눈치를 봤|read the room|看脸色
+i|目をつぶる/目をつぶ/目をつむ|눈을 감아 주다/눈감아 주|turn a blind eye|睁一只眼闭一只眼
+i|あっという間/瞬く間|눈 깜짝할 사이/눈 깜짝할 새|in the blink of an eye|转眼之间
+i|口をそろえる/口を揃え/口をそろえ|입을 모으다/입을 모아/입을 모았/입을 모은|say with one voice|异口同声
+i|口を閉ざす/口を閉ざ/口をつぐ|입을 다물다/입을 다물/입을 닫|remain silent|闭口不言
+i|頭を下げる/頭を下げ|고개를 숙이다/고개를 숙이/고개를 숙였/머리를 숙이|bow one's head|低头
+i|首をかしげる/首をかしげ/首を傾げ|고개를 갸웃하다/고개를 갸웃|be puzzled|疑惑不解
+i|肩を並べる/肩を並べ|어깨를 나란히 하다/어깨를 나란히|be on a par with|并驾齐驱
+i|胸を張る/胸を張|가슴을 펴다/가슴을 펴/어깨를 펴|hold one's head high|挺起胸膛
+i|肝を冷やす/肝を冷や/ひやりと|간담이 서늘하다/간담이 서늘/가슴이 철렁|heart skips a beat|心里一沉
+i|指折り数えて待つ/指折り数え|손꼽아 기다리다/손꼽아 기다|count the days|翘首期盼
+i|手に汗握る/手に汗を握|손에 땀을 쥐다/손에 땀을 쥐/손에 땀을|on the edge of one's seat|捏一把汗
+i|旋風を巻き起こす/旋風を巻き起こ|바람을 일으키다/돌풍을 일으키/바람을 일으키|create a sensation|掀起旋风
+i|飛び火する/飛び火|불똥이 튀다/불똥이 튀/불똥|spill over|殃及
+i|水を差す/水を差|찬물을 끼얹다/찬물을 끼얹/찬물을|throw cold water on|泼冷水
+i|火に油を注ぐ/火に油を注|불에 기름을 붓다/기름을 붓/기름을 부어/불난 집에 부채질|add fuel to the fire|火上浇油
+i|水の泡となる/水泡に帰す/水の泡|물거품이 되다/물거품|go down the drain|化为泡影
+i|水を得た魚|물 만난 고기|like a fish in water|如鱼得水
+i|なりふり構わず/なりふり構わ|물불을 가리지 않다/물불을 가리지 않/물불 가리지 않|by any means necessary|不顾一切
+i|同じ船に乗る/運命共同体|한배를 타다/한배를 타/한배를 탔/한배를 탄|in the same boat|同舟共济
+i|一筋に打ち込む/一筋|한 우물을 파다/한 우물을 파|stick to one thing|专心致志
+i|伝家の宝刀を抜く/伝家の宝刀|칼을 빼 들다/칼을 빼 들/칼을 빼들/칼을 뽑아 들|take decisive action|亮剑/出重拳
+i|メスを入れる/メスを入れ|메스를 대다/메스를 대/메스를 들이대|take a scalpel to|大刀阔斧改革
+i|主導権を握る/主導権を握|칼자루를 쥐다/칼자루를 쥐/주도권을 잡/주도권을 쥐|hold the upper hand|掌握主动权
+i|ぶち壊す/ぶち壊|판을 깨다/판을 깨/산통을 깨|upset the apple cart|搅局
+i|勢力図を塗り替える/勢力図を塗り替え|판도를 바꾸다/판도를 바꾸/판도를 바꿀/판도를 바꿨|change the landscape|改变格局
+i|地殻変動|지각변동/지각 변동|tectonic shift|格局巨变
+i|のろし/号砲|신호탄|starting signal|信号弹
+i|弾みがつく/弾みがつ|탄력을 받다/탄력을 받/탄력이 붙|gain momentum|势头增强
+i|勢いづく/勢いづ|날개를 달다/날개를 달/날개를 단|get a boost|如虎添翼
+i|鬼に金棒/錦上添花|금상첨화|icing on the cake|锦上添花
+i|尻に火がつく/尻に火が|발등에 불이 떨어지다/발등에 불이 떨어/발등의 불|be in a pinch|火烧眉毛
+i|目前に迫る/目前に迫|코앞에 닥치다/코앞으로 다가/코앞에|be just around the corner|迫在眉睫
+i|背を向ける/背を向け/そっぽを向|등을 돌리다/등을 돌리/등을 돌렸/등을 돌린|turn one's back on|背弃
+i|お手上げ/白旗を揚げ|두 손 들다/두 손 들/백기를 들/손을 들었|throw in the towel|认输
+i|膝を屈する/膝を屈|무릎을 꿇다/무릎을 꿇|bow to|屈服
+i|苦杯をなめる/苦杯を喫/苦杯|고배를 마시다/고배를 마시/고배를 마셨|suffer defeat|吃败仗
+i|辛酸をなめる/辛酸をな|쓴맛을 보다/쓴맛을 보/쓴맛을 봤|taste bitter defeat|尝到苦头
+i|雲泥の差/天と地の差|하늘과 땅 차이|worlds apart|天壤之别
+i|後を絶たない/後を絶た/相次ぐ/相次い|꼬리를 물다/꼬리에 꼬리를 물/꼬리를 물|one after another|接连不断
+i|尻尾を巻く/尻尾を巻|꼬리를 내리다/꼬리를 내리/꼬리를 내렸|back down|夹着尾巴
+i|尻尾をつかまれる/尻尾をつかま/足がつく|꼬리를 밟히다/꼬리를 밟히/덜미를 잡히/덜미를 잡혔|get caught|露出马脚
+i|しらを切る/しらを切|오리발을 내밀다/오리발을 내밀/오리발|play dumb|装蒜
+i|ぼったくる/ぼったく|바가지를 씌우다/바가지를 씌우/바가지|rip off|宰客
+i|後手に回る/後手に回|뒷북치다/뒷북을 치/뒷북|react too late|马后炮
+i|手をこまねく/手をこまね/傍観する|뒷짐을 지다/뒷짐을 지/뒷짐만|stand idly by|袖手旁观
+i|対岸の火事|강 건너 불구경|not my problem|隔岸观火
+i|拍子抜けする/拍子抜け|김이 새다/김이 새/김이 빠지|lose steam|泄气
+i|釘を刺す/釘を刺|못을 박다/못을 박/쐐기를 박|drive the point home|敲定/叮嘱
+i|一線を画す/一線を画|선을 긋다/선을 긋/선을 그었|draw a line|划清界限
+i|一線を越える/一線を越え|선을 넘다/선을 넘/선을 넘었|cross the line|越界
+i|俎上に載る/俎上に載せ/俎上|도마 위에 오르다/도마 위에 오르/도마 위에 올랐/도마에 오르|come under scrutiny|成为议论焦点
+i|袋叩きにあう/袋叩き/集中砲火を浴び|뭇매를 맞다/뭇매를 맞/십자포화|be pilloried|遭到围攻
+i|悲鳴を上げる/悲鳴を上げ|몸살을 앓다/몸살을 앓|suffer from|饱受困扰
+i|痛い目にあう/大変な目にあ|홍역을 치르다/홍역을 치르/홍역을 치렀|go through an ordeal|吃尽苦头
+i|難航する/難航|진통을 겪다/진통을 겪/진통|go through labor pains|经历阵痛
+i|息を吹き返す/息を吹き返|숨통이 트이다/숨통이 트이/숨통을 틔우|get breathing room|喘口气
+i|起死回生|기사회생|dramatic comeback|起死回生
+i|紆余曲折|우여곡절|twists and turns|曲折
+i|災い転じて福となす/災い転じて福|전화위복|blessing in disguise|因祸得福
+i|苦肉の策|고육지책/궁여지책|desperate measure|苦肉计
+i|打つ手がない/なす術がない/なすすべがな|속수무책|helpless|束手无策
+i|喧々囂々/議論百出|설왕설래/갑론을박|heated debate|议论纷纷
+i|枚挙にいとまがない/枚挙にいとま|비일비재|all too common|屡见不鲜
+i|時期尚早|시기상조|premature|为时过早
+i|力不足|역부족|not up to it|力不从心
+i|傍若無人|안하무인|arrogant|目中无人
+i|盗人猛々しい/盗人猛々|적반하장|the pot calling the kettle black|贼喊捉贼
+i|事必帰正|사필귀정|justice prevails|邪不胜正
+i|二律背反|이율배반|antinomy|二律背反
+i|一脈相通じる/一脈相通|일맥상통|have something in common|一脉相通
+i|心を砕く/やきもき|노심초사|anxious|忧心忡忡
+i|身内びいき|팔이 안으로 굽는다/팔은 안으로 굽|blood is thicker than water|胳膊肘往里拐
+i|盲蛇に怖じず|하룻강아지 범 무서운 줄 모른다/하룻강아지|fools rush in|初生牛犊不怕虎
+i|雨垂れ石を穿つ|열 번 찍어 안 넘어가는 나무 없다/열 번 찍어|persistence pays off|滴水穿石
+i|目に一丁字なし|낫 놓고 기역자도 모른다/낫 놓고 기역자|illiterate|目不识丁
+i|栴檀は双葉より芳し|될성부른 나무는 떡잎부터 알아본다/떡잎부터 알아본|genius shows early|三岁看老
+i|あいにく/折悪しく|가는 날이 장날|as luck would have it|不巧
+i|看板倒れ/名物に旨いものなし|소문난 잔치에 먹을 것 없다/소문난 잔치|all hype|名不副实
+i|噂をすれば影/噂をすれば|호랑이도 제 말 하면 온다|speak of the devil|说曹操曹操到
+i|飼い犬に手を噛まれる|믿는 도끼에 발등 찍힌다/믿는 도끼에 발등|betrayed by a trusted one|养虎为患
+i|宝の持ち腐れ|구슬이 서 말이라도 꿰어야 보배|unused talent is wasted|玉不琢不成器
+i|隣の芝生は青い/隣の芝生|남의 떡이 커 보인다/남의 떡이 더 커|the grass is always greener|这山望着那山高
+i|天に唾する/天に唾を吐|누워서 침 뱉기|cut off one's nose to spite one's face|搬起石头砸自己的脚
+i|目くそ鼻くそを笑う|똥 묻은 개가 겨 묻은 개 나무란다|the pot calling the kettle black|五十步笑百步
+i|本末転倒|배보다 배꼽이 더 크다/본말전도/주객전도|the tail wagging the dog|本末倒置
+i|実るほど頭を垂れる稲穂かな/実るほど頭を垂れる|벼는 익을수록 고개를 숙인다/벼는 익을수록|the more you know, the humbler you are|满招损，谦受益
+i|見かけ倒し|빛 좋은 개살구|all that glitters is not gold|华而不实
+i|火のない所に煙は立たぬ/火のない所に煙|아니 땐 굴뚝에 연기 나랴/아니 땐 굴뚝|no smoke without fire|无风不起浪
+i|上流清ければ下流清し|윗물이 맑아야 아랫물이 맑다/윗물이 맑아야|leaders set the example|上梁不正下梁歪
+i|山椒は小粒でもぴりりと辛い/山椒は小粒|작은 고추가 더 맵다|good things come in small packages|浓缩的都是精华
+i|千里の道も一歩から|천 리 길도 한 걸음부터|a journey of a thousand miles begins with a single step|千里之行，始于足下
+i|夫婦喧嘩は犬も食わない|부부 싸움은 칼로 물 베기/칼로 물 베기|lovers' quarrels are soon mended|夫妻吵架不记仇
+i|瓜の蔓に茄子はならぬ|콩 심은 데 콩 나고 팥 심은 데 팥 난다/콩 심은 데 콩 나|like father, like son|种瓜得瓜，种豆得豆
+i|一を聞いて十を知る|하나를 보면 열을 안다|grasp the whole from a part|举一反三
+i|虎穴に入らずんば虎子を得ず|호랑이 굴에 가야 호랑이 새끼를 잡는다/호랑이 굴에|nothing ventured, nothing gained|不入虎穴，焉得虎子
+i|苦あれば楽あり|고생 끝에 낙이 온다/고생 끝에 낙|no pain, no gain|苦尽甘来
+i|三つ子の魂百まで|세 살 버릇 여든까지 간다/세 살 버릇|old habits die hard|江山易改，本性难移
+i|上には上がある/上には上が|뛰는 놈 위에 나는 놈 있다/뛰는 놈 위에 나는 놈|there's always someone better|人外有人，天外有天
+i|黙りこくる/黙りこく|꿀 먹은 벙어리|tongue-tied|哑口无言
+i|舵を切る/舵を切|방향을 틀다/방향을 틀/방향을 틀었|change course|转向
+i|腰を据える/腰を据え|진득하게 임하다|settle down to|扎下根来
+i|重い腰を上げる/重い腰を上げ|마침내 움직이다/무거운 엉덩이를 들|finally get moving|终于行动
+i|襟を正す/襟を正|옷깃을 여미다/옷깃을 여미|straighten up|正襟危坐
+i|肝に銘じる/肝に銘じ|명심하다/가슴에 새기/가슴 깊이 새기|take to heart|铭记在心
+i|筋を通す/筋を通|도리를 지키다/도리를 지키|do things properly|讲道理
+i|足並みをそろえる/足並みを揃え/足並みをそろえ|보조를 맞추다/보조를 맞추/보조를 맞춰|fall into step|步调一致
+i|瀬戸際/崖っぷち|벼랑 끝/기로|brink|边缘
+i|待ったなし|더는 미룰 수 없다|no more waiting|刻不容缓
+i|及び腰|소극적인 태도/엉거주춤|half-hearted|畏首畏尾
+i|骨抜き|알맹이가 빠지다/알맹이 빠진|watered down|架空
+i|鳴り物入り|요란하게 등장한|with great fanfare|大张旗鼓
+i|目白押し|줄줄이 대기|lined up|接踵而至
+i|手探り|암중모색|grope one's way|摸索
+i|手詰まり/膠着状態|교착 상태/교착상태|deadlock|僵局
+i|青写真|청사진|blueprint|蓝图
+i|叩き台|논의의 출발점|draft for discussion|讨论稿
+i|落としどころ|타협점/절충점|landing point|妥协点
+i|根回し|사전 교섭|groundwork|事先疏通
+i|水面下|물밑/수면 아래|behind the scenes|暗中
+i|蚊帳の外|찬밥 신세/소외되|left out in the cold|被排除在外
+i|板挟み|샌드위치 신세/사이에 끼|caught in the middle|左右为难
+i|棚上げ|덮어 두다/덮어 두|shelve|搁置
+i|白紙撤回/白紙に戻|백지화|scrap|作废
+i|一枚岩|일사불란/단일대오|monolithic|铁板一块
+i|一筋縄ではいかない/一筋縄では|만만치 않다/녹록지 않다/녹록지 않/만만치 않|not straightforward|棘手
+i|予断を許さない/予断を許さ|예단할 수 없다/낙관할 수 없|unpredictable|难以预料
+i|目を光らせる/目を光らせ|눈을 부릅뜨다/눈을 부릅뜨/감시의 눈|keep a close eye on|严密监视
+i|口火を切る/口火を切|포문을 열다/포문을 열/포문을 연|fire the first shot|率先发难
+i|火蓋を切る/火ぶたを切|막이 오르다/막이 오르/막을 올리|kick off|拉开序幕
+i|幕を下ろす/幕を閉じる/幕を閉じ/幕を下ろ|막을 내리다/막을 내리/막을 내렸|come to an end|落下帷幕
+i|波紋を呼ぶ/波紋を広げ/波紋を投げかけ|파문을 일으키다/파문이 일/파문을 일으키|cause a stir|引起波澜
+i|物議を醸す/物議を醸|논란을 빚다/물의를 빚/논란을 빚|cause controversy|引发争议
+i|一石を投じる/一石を投じ|화두를 던지다/화두를 던지|raise an issue|引发思考
+i|足元を見る/足元を見|약점을 잡다/약점을 잡|exploit a weakness|趁人之危
+i|火の車|살림이 쪼들리다/적자에 허덕|in dire straits|捉襟见肘
+i|背に腹は代えられない/背に腹は代えられ|급한 불부터 끄다/급한 불부터 끄/급한 불을 끄|needs must|两害相权取其轻
+i|その場しのぎ/急場しのぎ|임시방편/미봉책|stopgap|权宜之计
+i|付け焼き刃|벼락치기|hastily acquired|临阵磨枪
+i|机上の空論|탁상공론|armchair theory|纸上谈兵
+i|有名無実|유명무실|in name only|有名无实
+i|百害あって一利なし|백해무익|all harm and no good|有百害而无一利
+i|一長一短|일장일단|pros and cons|各有利弊
+i|一触即発|일촉즉발|explosive situation|一触即发
+i|危機一髪|위기일발|narrow escape|千钧一发
+i|我田引水|아전인수|self-serving|为己牟利
+i|朝令暮改|조령모개|constant policy changes|朝令夕改
+i|右往左往|우왕좌왕|run around in confusion|手忙脚乱
+i|試行錯誤|시행착오|trial and error|反复试验
+i|一進一退|일진일퇴|seesaw|一进一退
+i|前代未聞|전대미문|unprecedented|前所未闻
+i|千載一遇|천재일우|once-in-a-lifetime chance|千载难逢
+i|用意周到|용의주도|meticulous|周到
+i|先見の明|선견지명|foresight|先见之明
+i|一目瞭然|일목요연|clear at a glance|一目了然
+i|言語道断|언어도단|outrageous|岂有此理
+i|一網打尽|일망타진|round up|一网打尽
+i|東奔西走|동분서주|busily run around|东奔西走
+i|意気投合|의기투합|hit it off|意气相投
+i|虎視眈々/虎視眈眈|호시탐탐|wait for a chance|虎视眈眈
+i|切磋琢磨|절차탁마|hone each other|切磋琢磨
+i|日進月歩|일취월장|making rapid progress|日新月异
+i|弘法にも筆の誤り|원숭이도 나무에서 떨어질 때가 있다|even Homer nods|智者千虑，必有一失
+i|猿も木から落ちる/猿も木から落ち|원숭이도 나무에서 떨어질 때가 있다/원숭이도 나무에서 떨어|even Homer nods|智者千虑，必有一失
+i|一石二鳥|일석이조/꿩 먹고 알 먹고/꿩 먹고 알 먹|kill two birds with one stone/two birds with one stone|一石二鸟/一举两得|faire d'une pierre deux coups|zwei Fliegen mit einer Klappe schlagen/zwei Fliegen mit einer Klappe|matar dos pájaros de un tiro/dos pájaros de un tiro|убить двух зайцев|một mũi tên trúng hai đích/một công đôi việc
+i|一挙両得|두 마리 토끼를 잡다/두 마리 토끼를 잡/두 마리 토끼를 모두 잡|have it both ways|两全其美
+i|二兎を追う者は一兎をも得ず|두 마리 토끼를 쫓다가 둘 다 놓친다|if you chase two rabbits, you will catch neither|逐二兔者不得一兔
+i|猫の手も借りたい/猫の手も借り|눈코 뜰 새 없이 바쁘다/눈코 뜰 새 없|run off one's feet|忙得不可开交
+i|石の上にも三年|참고 견디면 언젠가는 이루어진다|perseverance prevails|功夫不负有心人
+i|急がば回れ|급할수록 돌아가라/급할수록 돌아가|more haste, less speed/haste makes waste|欲速则不达|hâte-toi lentement|Eile mit Weile|vísteme despacio, que tengo prisa|тише едешь — дальше будешь|dục tốc bất đạt
+i|花より団子|금강산도 식후경|bread is better than the songs of birds
+i|七転び八起き|칠전팔기|fall seven times, stand up eight|百折不挠
+i|十人十色|십인십색/각양각색|so many men, so many minds|十人十色/各有所好|à chacun son goût|jedem das Seine|cada cabeza es un mundo|на вкус и цвет товарищей нет|mỗi người một vẻ
+i|井の中の蛙大海を知らず/井の中の蛙|우물 안 개구리|a frog in a well|井底之蛙
+i|灯台下暗し|등잔 밑이 어둡다/등잔 밑이 어둡|it's darkest under the lamp|灯下黑
+i|知らぬが仏|모르는 게 약이다/모르는 게 약|ignorance is bliss|眼不见为净
+i|塵も積もれば山となる/塵も積もれば|티끌 모아 태산|many a little makes a mickle/every little bit helps|积少成多/聚沙成塔
+i|百聞は一見に如かず/百聞は一見にしかず|백문이 불여일견|seeing is believing|百闻不如一见||||лучше один раз увидеть, чем сто раз услышать|trăm nghe không bằng một thấy
+i|雨降って地固まる|비 온 뒤에 땅이 굳어진다/비 온 뒤에 땅이 굳|after rain comes fair weather|不打不成交
+i|出る杭は打たれる/出る杭は打た|모난 돌이 정 맞는다/모난 돌이 정 맞|the nail that sticks out gets hammered down|枪打出头鸟
+i|後の祭り|사후약방문/버스 지나간 뒤에 손 흔들기|too late to do anything|马后炮
+i|朝飯前|식은 죽 먹기/누워서 떡 먹기|a piece of cake|小菜一碟/易如反掌
+i|豚に真珠/猫に小判|돼지 목에 진주 목걸이|pearls before swine
+i|馬の耳に念仏|쇠귀에 경 읽기|like talking to a brick wall|对牛弹琴
+i|棚からぼた餅/棚ぼた|호박이 넝쿨째 굴러 들어왔다/호박이 넝쿨째|a windfall/a godsend|天上掉馅饼
+i|覆水盆に返らず|엎질러진 물/엎지른 물|no use crying over spilt milk/what's done is done|覆水难收|ce qui est fait est fait|Geschehen ist geschehen|a lo hecho, pecho|что сделано, то сделано
+i|郷に入っては郷に従え/郷に入れば郷に従え|로마에 가면 로마법을 따르라/로마에 가면 로마법|when in Rome, do as the Romans do/when in Rome|入乡随俗|à Rome, fais comme les Romains|andere Länder, andere Sitten|donde fueres, haz lo que vieres|в чужой монастырь со своим уставом не ходят|nhập gia tùy tục
+i|鉄は熱いうちに打て|쇠뿔도 단김에 빼라/쇠뿔도 단김에|strike while the iron is hot|趁热打铁|il faut battre le fer pendant qu'il est chaud/battre le fer pendant qu'il est chaud|man muss das Eisen schmieden, solange es heiß ist/das Eisen schmieden, solange es heiß ist||куй железо, пока горячо
+i|良薬は口に苦し|좋은 약은 입에 쓰다/양약고구|good medicine tastes bitter|良药苦口
+i|三人寄れば文殊の知恵|백지장도 맞들면 낫다|two heads are better than one|三个臭皮匠，顶个诸葛亮
+i|時は金なり|시간은 금이다/시간은 금|time is money|时间就是金钱|le temps, c'est de l'argent|Zeit ist Geld|el tiempo es oro|время — деньги|thời gian là vàng bạc
+i|足を洗う/足を洗|손을 씻다/손을 씻|wash one's hands of|金盆洗手
+i|骨を折る/骨を折|애쓰다/애를 쓰|take pains|费尽心力
+i|首を長くして待つ/首を長くして|목이 빠지게 기다리다/목이 빠지게|wait eagerly|翘首以待
+i|耳が痛い|귀가 따갑다/뜨끔하다|hits close to home
+i|水に流す/水に流|없던 일로 하다/없던 일로|let bygones be bygones|既往不咎
+i|油を売る/油を売|농땡이를 치다/농땡이|slack off|磨洋工
+i|サバを読む/鯖を読む/サバを読|숫자를 속이다|fudge the numbers|虚报数字
+i|顔が広い|발이 넓다/발이 넓|well-connected|交际广
+i|目から鱗/目からウロコ|눈이 번쩍 뜨이다/눈이 번쩍|an eye-opener|恍然大悟
+i|口が堅い|입이 무겁다/입이 무겁|tight-lipped|守口如瓶
+i|一期一会|일기일회(평생 단 한 번의 만남)/일기일회|once-in-a-lifetime encounter|一期一会
+i|温故知新|온고지신|learn from the past|温故知新
+i|異口同音|이구동성|with one voice|异口同声
+i|自業自得|자업자득/뿌린 대로 거둔다|you reap what you sow|自作自受|on récolte ce que l'on sème|wer Wind sät, wird Sturm ernten|quien siembra vientos recoge tempestades|что посеешь, то и пожнёшь|gieo gió gặt bão
+i|半信半疑|반신반의|half in doubt|半信半疑
+i|以心伝心|이심전심|tacit understanding|心有灵犀
+i|四面楚歌|사면초가|surrounded by enemies|四面楚歌
+i|五里霧中|오리무중|completely in the dark|如堕五里雾中
+i|画竜点睛|화룡점정|the finishing touch|画龙点睛
+i|臥薪嘗胆|와신상담|endure hardship to achieve a goal|卧薪尝胆
+i|呉越同舟|오월동주|strange bedfellows|吴越同舟
+i|大器晩成|대기만성|a late bloomer|大器晚成
+i|漁夫の利|어부지리|a third party profits from a dispute|渔翁得利
+i|他山の石|타산지석|a lesson from others' mistakes|他山之石
+i|背水の陣|배수진|fight with one's back to the wall|背水一战
+i|蛇足|사족|a superfluous addition|画蛇添足
+i|杞憂|기우|needless worry|杞人忧天
+i|青天の霹靂|청천벽력/마른하늘에 날벼락|a bolt from the blue|晴天霹雳
+i|雨後の筍/雨後のたけのこ|우후죽순|spring up like mushrooms|雨后春笋|pousser comme des champignons|wie Pilze aus dem Boden schießen|surgir como hongos|расти как грибы после дождя|mọc lên như nấm sau mưa
+i|泣きっ面に蜂/弱り目に祟り目|엎친 데 덮친 격/설상가상|when it rains, it pours|雪上加霜|un malheur n'arrive jamais seul|ein Unglück kommt selten allein|llueve sobre mojado|беда не приходит одна|họa vô đơn chí
+i|一難去ってまた一難|산 넘어 산|out of the frying pan into the fire|一波未平，一波又起
+i|捕らぬ狸の皮算用/皮算用|김칫국부터 마신다/김칫국부터 마시|don't count your chickens before they hatch|打如意算盘
+i|焼け石に水|언 발에 오줌 누기/새 발의 피|a drop in the bucket/a drop in the ocean|杯水车薪|une goutte d'eau dans l'océan|ein Tropfen auf den heißen Stein|una gota en el océano|капля в море|muối bỏ biển
+i|氷山の一角|빙산의 일각|the tip of the iceberg/tip of the iceberg|冰山一角|la partie émergée de l'iceberg|die Spitze des Eisbergs/Spitze des Eisbergs|la punta del iceberg|верхушка айсберга|phần nổi của tảng băng chìm
+i|諸刃の剣/両刃の剣/もろ刃の剣|양날의 검/양날의 칼|a double-edged sword/double-edged sword|双刃剑|une arme à double tranchant/arme à double tranchant|ein zweischneidiges Schwert/zweischneidiges Schwert|un arma de doble filo/arma de doble filo|палка о двух концах|con dao hai lưỡi
+i|絵に描いた餅|그림의 떡|pie in the sky|画饼充饥
+i|木を見て森を見ず|나무만 보고 숲은 보지 못한다/나무만 보고 숲을 보지 못|can't see the forest for the trees|只见树木，不见森林
+i|二人三脚|이인삼각|working hand in hand|齐心协力
+i|呼び水|마중물|pump-priming
+i|底を打つ/底を打|바닥을 치다/바닥을 치/바닥을 찍|bottom out|触底
+i|頭打ち|한계에 부딪히다/한계에 부딪|level off/plateau|见顶
+i|手綱を締める/手綱を引き締め|고삐를 죄다/고삐를 죄/고삐를 조이|tighten the reins|收紧缰绳
+i|財布のひもを締める/財布の紐を締め/財布のひもを締め|허리띠를 졸라매다/허리띠를 졸라매/지갑을 닫|tighten one's belt|勒紧裤腰带
+i|拍車をかける/拍車をかけ/拍車がかか|박차를 가하다/박차를 가|spur on|加速推动
+i|歯止めをかける/歯止めをかけ/歯止めがかか|제동을 걸다/제동을 걸/제동이 걸리|put the brakes on|遏制
+i|足を引っ張る/足を引っ張|발목을 잡다/발목을 잡|hold back|拖后腿
+i|足かせ|족쇄/걸림돌|a drag/a shackle|绊脚石
+i|足がかり|디딤돌/발판|stepping stone/foothold|垫脚石/立足点
+i|先手を打つ/先手を打|선수를 치다/선수를 치|preempt|先发制人
+i|青信号|청신호|green light|绿灯
+i|赤信号|적신호|red flag/warning sign|红灯
+i|追い風|순풍/호재|tailwind|顺风
+i|逆風/向かい風|역풍|headwind|逆风
+i|正念場|중대 고비/고비|moment of truth|关键时刻
+i|天王山|분수령/승부처|decisive moment|决胜关头
+i|綱渡り|줄타기/아슬아슬한 상황|tightrope walk|走钢丝
+i|雪だるま式|눈덩이처럼/눈덩이처럼 불어나|snowball|滚雪球
+i|二の舞/二の舞を演じ|전철을 밟다/전철을 밟|repeat the same mistake|重蹈覆辙
+i|試金石|시금석|litmus test/touchstone|试金石
+i|竜頭蛇尾/尻すぼみ|용두사미|start strong but fizzle out|虎头蛇尾
+i|泥棒を捕らえて縄をなう|소 잃고 외양간 고친다/소 잃고 외양간 고치|lock the stable door after the horse has bolted|亡羊补牢
+i|壁に耳あり障子に目あり/壁に耳あり|낮말은 새가 듣고 밤말은 쥐가 듣는다/낮말은 새가 듣고|walls have ears|隔墙有耳|les murs ont des oreilles|die Wände haben Ohren|las paredes oyen|и у стен есть уши|tai vách mạch rừng
+i|門前の小僧習わぬ経を読む|서당 개 삼 년이면 풍월을 읊는다/서당 개 삼 년|learning by exposure|耳濡目染
+i|悪事千里を走る|발 없는 말이 천 리 간다/발 없는 말이 천 리|news travels fast|好事不出门，坏事传千里
+i|空き樽は音が高い|빈 수레가 요란하다/빈 수레가 요란|empty vessels make the most noise|满瓶不响，半瓶叮当
+i|石橋を叩いて渡る/石橋を叩いて|돌다리도 두들겨 보고 건너라/돌다리도 두들겨|look before you leap|小心驶得万年船
+i|始めよければ終わりよし|시작이 반이다/시작이 반|well begun is half done|好的开始是成功的一半
+i|捨てる神あれば拾う神あり|하늘이 무너져도 솟아날 구멍이 있다/솟아날 구멍이 있|there's always a way out|天无绝人之路
+i|頭隠して尻隠さず|눈 가리고 아웅|bury one's head in the sand|掩耳盗铃
+i|船頭多くして船山に上る|사공이 많으면 배가 산으로 간다/사공이 많으면|too many cooks spoil the broth
+i|高嶺の花|오르지 못할 나무|out of one's league
+i|火中の栗を拾う/火中の栗|남을 위해 위험을 무릅쓰다|pull someone's chestnuts out of the fire|火中取栗
+i|厄介な問題|뜨거운 감자|a hot potato|烫手山芋
+i|第一歩を踏み出す/第一歩を踏み出|첫 단추를 끼우다/첫 단추를 끼우/첫 단추|take the first step|迈出第一步
+i|突破口を開く/突破口を開|물꼬를 트다/물꼬를 트|open the way|打开突破口
+i|一息つく/一服|숨 고르기/숨을 고르|take a breather|喘口气
+i|泣く泣く/しぶしぶ|울며 겨자 먹기|grin and bear it|硬着头皮
+i|進退窮まる/進退両難|진퇴양난|between a rock and a hard place|进退两难
+i|回復の兆し|기지개를 켜다/기지개를 켜|show signs of recovery|复苏迹象
+i|誰もが見て見ぬふりをする問題/部屋の中の象|방 안의 코끼리|the elephant in the room/elephant in the room|房间里的大象|l'éléphant dans la pièce|der Elefant im Raum|el elefante en la habitación|слон в комнате|con voi trong phòng
+i|手っ取り早い成果|쉽게 얻을 수 있는 성과|low-hanging fruit|唾手可得的成果
+i|パーフェクトストーム|퍼펙트 스톰/악재가 겹친 상황|perfect storm|完美风暴
+i|ゲームチェンジャー|게임 체인저|game changer|改变游戏规则的事物
+i|公平な競争条件|공정한 경쟁의 장|level playing field|公平竞争环境
+i|不幸中の幸い|불행 중 다행|silver lining|不幸中的万幸
+i|歯を食いしばって耐える/歯を食いしばっ|이를 악물고 감수하다/이를 악물|bite the bullet|咬紧牙关
+i|場を和ませる/場を和ま|분위기를 풀다/분위기를 풀|break the ice|打破僵局
+i|振り出しに戻る/振り出しに戻|원점으로 돌아가다/원점으로 돌아가|back to square one|回到原点
+i|問題を先送りする/先送り|문제를 미루다|kick the can down the road|拖延问题
+i|お役所仕事|관료주의적 형식주의/레드 테이프|red tape|繁文缛节
+i|ウィンウィン|윈윈/상생|win-win|双赢
+i|長い目で見れば/長い目で見|장기적으로 보면|in the long run|从长远来看
+i|手を抜く/手抜き|대충 하다|cut corners|偷工减料
+i|ボールは相手側にある|공은 상대에게 넘어갔다/공은 상대에게 넘어갔|the ball is in your court/the ball is in their court|球在对方手里
+i|同じ認識を持つ|같은 생각이다/인식을 같이하|on the same page|达成共识
+`;
+
+
+/* 아랍어·이탈리아어·태국어·인도네시아어 보충 사전: 영어 첫 표기|ar|it|th|id */
+const SUPP=`
+Bank of Japan|بنك اليابان|Banca del Giappone|ธนาคารกลางญี่ปุ่น/ธนาคารแห่งประเทศญี่ปุ่น|Bank Sentral Jepang/Bank of Japan
+Bank of Korea|بنك كوريا|Banca di Corea|ธนาคารกลางเกาหลี|Bank Sentral Korea/Bank of Korea
+Federal Reserve|الاحتياطي الفيدرالي/مجلس الاحتياطي الفيدرالي|Federal Reserve/Fed|ธนาคารกลางสหรัฐ/เฟด|Federal Reserve/The Fed
+European Central Bank|البنك المركزي الأوروبي|Banca centrale europea/BCE|ธนาคารกลางยุโรป|Bank Sentral Eropa
+World Bank|البنك الدولي|Banca Mondiale|ธนาคารโลก|Bank Dunia
+International Monetary Fund|صندوق النقد الدولي|Fondo Monetario Internazionale/FMI|กองทุนการเงินระหว่างประเทศ|Dana Moneter Internasional/IMF
+United Nations|الأمم المتحدة|Nazioni Unite/ONU|สหประชาชาติ|Perserikatan Bangsa-Bangsa/PBB
+World Trade Organization|منظمة التجارة العالمية|Organizzazione mondiale del commercio/OMC|องค์การการค้าโลก|Organisasi Perdagangan Dunia/WTO
+World Health Organization|منظمة الصحة العالمية|Organizzazione mondiale della sanità/OMS|องค์การอนามัยโลก|Organisasi Kesehatan Dunia/WHO
+European Union|الاتحاد الأوروبي|Unione europea/UE|สหภาพยุโรป|Uni Eropa
+ASEAN|رابطة دول جنوب شرق آسيا/آسيان|ASEAN|อาเซียน|ASEAN
+Samsung Electronics|سامسونج للإلكترونيات/سامسونغ للإلكترونيات|Samsung Electronics|ซัมซุงอิเล็กทรอนิกส์|Samsung Electronics
+Seoul|سول/سيول|Seul|โซล|Seoul
+Tokyo|طوكيو|Tokyo|โตเกียว|Tokyo
+New York|نيويورك|New York|นิวยอร์ก|New York
+London|لندن|Londra|ลอนดอน|London
+Paris|باريس|Parigi|ปารีส|Paris
+Beijing|بكين|Pechino|ปักกิ่ง|Beijing
+Taiwan|تايوان|Taiwan|ไต้หวัน|Taiwan
+Japan|اليابان|Giappone|ญี่ปุ่น|Jepang
+South Korea|كوريا الجنوبية/كوريا|Corea del Sud/Corea|เกาหลีใต้/เกาหลี|Korea Selatan/Korea
+United States|الولايات المتحدة/أمريكا|Stati Uniti/USA|สหรัฐอเมริกา/สหรัฐ/อเมริกา|Amerika Serikat/AS
+China|الصين|Cina|จีน|Tiongkok/China
+United Kingdom|المملكة المتحدة/بريطانيا|Regno Unito|สหราชอาณาจักร/อังกฤษ|Britania Raya/Inggris
+France|فرنسا|Francia|ฝรั่งเศส|Prancis
+Germany|ألمانيا|Germania|เยอรมนี|Jerman
+Ukraine|أوكرانيا|Ucraina|ยูเครน|Ukraina
+Russia|روسيا|Russia|รัสเซีย|Rusia
+India|الهند|India|อินเดีย|India
+Vietnam|فيتنام|Vietnam|เวียดนาม|Vietnam
+Singapore|سنغافورة|Singapore|สิงคโปร์|Singapura
+Donald Trump|دونالد ترامب/ترامب|Donald Trump/Trump|โดนัลด์ ทรัมป์/ทรัมป์|Donald Trump/Trump
+aluminium|الألومنيوم/ألومنيوم/الألمنيوم|alluminio|อะลูมิเนียม/อลูมิเนียม|aluminium
+steel|الصلب/الفولاذ|acciaio|เหล็กกล้า|baja
+iron|الحديد|ferro|เหล็ก|besi
+iron ore|خام الحديد|minerale di ferro|แร่เหล็ก|bijih besi
+copper|النحاس|rame|ทองแดง|tembaga
+gold|الذهب|oro|ทองคำ|emas
+silver|الفضة|argento||perak
+lithium|الليثيوم|litio|ลิเทียม|litium
+nickel|النيكل|nichel|นิกเกิล|nikel
+cobalt|الكوبالت|cobalto|โคบอลต์|kobalt
+zinc|الزنك|zinco|สังกะสี|seng
+titanium|التيتانيوم|titanio|ไทเทเนียม|titanium
+silicon|السيليكون|silicio|ซิลิคอน|silikon
+hydrogen|الهيدروجين|idrogeno|ไฮโดรเจน|hidrogen
+oxygen|الأكسجين|ossigeno|ออกซิเจน|oksigen
+carbon|الكربون|carbonio|คาร์บอน|karbon
+nitrogen|النيتروجين|azoto|ไนโตรเจน|nitrogen
+uranium|اليورانيوم|uranio|ยูเรเนียม|uranium
+platinum|البلاتين|platino|แพลทินัม|platina
+magnesium|المغنيسيوم|magnesio|แมกนีเซียม|magnesium
+rare earths|العناصر الأرضية النادرة/المعادن النادرة|terre rare|แร่หายาก|logam tanah jarang
+semiconductor|أشباه الموصلات/شبه موصل/الرقائق|semiconduttore|เซมิคอนดักเตอร์/สารกึ่งตัวนำ/ชิป|semikonduktor/cip
+carbon dioxide|ثاني أكسيد الكربون|anidride carbonica|คาร์บอนไดออกไซด์|karbon dioksida
+greenhouse gas|الغازات الدفيئة/غازات الاحتباس الحراري|gas serra|ก๊าซเรือนกระจก|gas rumah kaca
+carbon neutrality|الحياد الكربوني|neutralità carbonica|ความเป็นกลางทางคาร์บอน|netralitas karbon/netral karbon
+decarbonization|إزالة الكربون|decarbonizzazione|การลดคาร์บอน|dekarbonisasi
+renewable energy|الطاقة المتجددة|energie rinnovabili/energia rinnovabile|พลังงานหมุนเวียน|energi terbarukan
+electric vehicle|السيارات الكهربائية/سيارة كهربائية|veicolo elettrico/auto elettrica|รถยนต์ไฟฟ้า|kendaraan listrik/mobil listrik
+lithium-ion battery|بطارية ليثيوم أيون|batteria agli ioni di litio|แบตเตอรี่ลิเทียมไอออน|baterai litium-ion
+artificial intelligence|الذكاء الاصطناعي|intelligenza artificiale/IA|ปัญญาประดิษฐ์/เอไอ|kecerdasan buatan/AI
+generative AI|الذكاء الاصطناعي التوليدي|IA generativa|เอไอเชิงสร้างสรรค์|AI generatif
+machine learning|التعلم الآلي|apprendimento automatico|การเรียนรู้ของเครื่อง|pembelajaran mesin
+deep learning|التعلم العميق|apprendimento profondo|การเรียนรู้เชิงลึก|pembelajaran mendalam
+machine translation|الترجمة الآلية|traduzione automatica|การแปลด้วยเครื่อง|penerjemahan mesin
+simultaneous interpreting|الترجمة الفورية|interpretazione simultanea||penerjemahan simultan/interpretasi simultan
+consecutive interpreting|الترجمة التتابعية|interpretazione consecutiva||penerjemahan konsekutif/interpretasi konsekutif
+supply chain|سلسلة التوريد/سلاسل الإمداد/سلاسل التوريد|catena di approvvigionamento|ห่วงโซ่อุปทาน|rantai pasok/rantai pasokan
+data center|مركز البيانات/مراكز البيانات|centro dati/data center|ศูนย์ข้อมูล|pusat data
+inflation|التضخم|inflazione|เงินเฟ้อ/ภาวะเงินเฟ้อ|inflasi
+deflation|الانكماش|deflazione|ภาวะเงินฝืด/เงินฝืด|deflasi
+stagflation|الركود التضخمي|stagflazione||stagflasi
+recession|الركود الاقتصادي/الركود|recessione|ภาวะเศรษฐกิจถดถอย/เศรษฐกิจถดถอย|resesi
+monetary policy|السياسة النقدية|politica monetaria|นโยบายการเงิน|kebijakan moneter
+fiscal policy|السياسة المالية|politica fiscale|นโยบายการคลัง|kebijakan fiskal
+policy rate|سعر الفائدة الرئيسي/سعر الفائدة|tasso di riferimento|อัตราดอกเบี้ยนโยบาย|suku bunga acuan
+rate hike|رفع أسعار الفائدة/رفع سعر الفائدة|rialzo dei tassi|การขึ้นอัตราดอกเบี้ย/ขึ้นดอกเบี้ย|kenaikan suku bunga
+rate cut|خفض أسعار الفائدة/خفض سعر الفائدة|taglio dei tassi|การลดอัตราดอกเบี้ย/ลดดอกเบี้ย|penurunan suku bunga
+quantitative easing|التيسير الكمي|allentamento quantitativo|มาตรการผ่อนคลายเชิงปริมาณ|pelonggaran kuantitatif
+gross domestic product|الناتج المحلي الإجمالي|prodotto interno lordo/PIL|ผลิตภัณฑ์มวลรวมภายในประเทศ/จีดีพี/GDP|produk domestik bruto/PDB
+consumer price index|مؤشر أسعار المستهلك|indice dei prezzi al consumo|ดัชนีราคาผู้บริโภค|indeks harga konsumen/IHK
+trade deficit|العجز التجاري|deficit commerciale|การขาดดุลการค้า/ขาดดุลการค้า|defisit perdagangan
+trade surplus|الفائض التجاري|avanzo commerciale/surplus commerciale|การเกินดุลการค้า/เกินดุลการค้า|surplus perdagangan
+exchange rate|سعر الصرف|tasso di cambio|อัตราแลกเปลี่ยน|nilai tukar/kurs
+tariff|الرسوم الجمركية/التعريفات الجمركية/رسوم جمركية|dazi/dazio|ภาษีศุลกากร/กำแพงภาษี|tarif/bea masuk
+unemployment rate|معدل البطالة|tasso di disoccupazione|อัตราการว่างงาน|tingkat pengangguran
+productivity|الإنتاجية|produttività|ผลิตภาพ|produktivitas
+stock price|سعر السهم/أسعار الأسهم|prezzo delle azioni|ราคาหุ้น|harga saham
+subsidy|الإعانات/الإعانة|sussidi/sussidio|เงินอุดหนุน|subsidi
+minimum wage|الحد الأدنى للأجور|salario minimo|ค่าแรงขั้นต่ำ|upah minimum
+climate change|تغير المناخ|cambiamento climatico|การเปลี่ยนแปลงสภาพภูมิอากาศ|perubahan iklim
+global warming|الاحتباس الحراري|riscaldamento globale|ภาวะโลกร้อน|pemanasan global
+vaccine|اللقاح/لقاح|vaccino|วัคซีน|vaksin
+diabetes|مرض السكري/السكري|diabete|โรคเบาหวาน/เบาหวาน|diabetes
+hypertension|ارتفاع ضغط الدم|ipertensione|ความดันโลหิตสูง|hipertensi/tekanan darah tinggi
+dementia|الخرف|demenza|ภาวะสมองเสื่อม|demensia
+side effect|الآثار الجانبية|effetti collaterali/effetto collaterale|ผลข้างเคียง|efek samping
+blockchain|سلسلة الكتل/البلوك تشين|blockchain|บล็อกเชน|blockchain/rantai blok
+cryptocurrency|العملات المشفرة/العملة المشفرة|criptovaluta|คริปโทเคอร์เรนซี/สกุลเงินดิจิทัล|mata uang kripto/kripto
+patent|براءة الاختراع/براءات الاختراع|brevetto|สิทธิบัตร|paten
+copyright|حقوق النشر/حقوق التأليف|diritto d'autore|ลิขสิทธิ์|hak cipta
+intellectual property|الملكية الفكرية|proprietà intellettuale|ทรัพย์สินทางปัญญา|kekayaan intelektual
+summit|القمة|vertice|การประชุมสุดยอด|KTT/konferensi tingkat tinggi
+robot|الروبوت/روبوت|robot|หุ่นยนต์|robot
+national security|الأمن القومي|sicurezza nazionale|ความมั่นคงแห่งชาติ|keamanan nasional
+kill two birds with one stone|ضرب عصفورين بحجر واحد/عصفورين بحجر واحد|prendere due piccioni con una fava/due piccioni con una fava|ยิงปืนนัดเดียวได้นกสองตัว|sekali mendayung dua tiga pulau terlampaui
+a double-edged sword|سلاح ذو حدين|arma a doppio taglio|ดาบสองคม|pedang bermata dua
+the tip of the iceberg|قمة جبل الجليد/رأس جبل الجليد|la punta dell'iceberg/punta dell'iceberg|ยอดภูเขาน้ำแข็ง|puncak gunung es
+time is money|الوقت من ذهب/الوقت كالسيف|il tempo è denaro|เวลาเป็นเงินเป็นทอง|waktu adalah uang
+when in Rome, do as the Romans do|يا غريب كن أديب|paese che vai, usanza che trovi|เข้าเมืองตาหลิ่วต้องหลิ่วตาตาม/เข้าเมืองตาหลิ่ว|di mana bumi dipijak, di situ langit dijunjung/di mana bumi dipijak
+a drop in the bucket|قطرة في بحر|una goccia nel mare/una goccia nell'oceano||setetes air di lautan
+more haste, less speed|في العجلة الندامة|chi va piano va sano e va lontano/chi va piano|ช้าๆ ได้พร้าเล่มงาม|biar lambat asal selamat
+walls have ears|الجدران لها آذان/للجدران آذان|anche i muri hanno orecchie|กำแพงมีหู ประตูมีช่อง/กำแพงมีหู|dinding pun bertelinga
+strike while the iron is hot|اطرق الحديد وهو ساخن|battere il ferro finché è caldo|ตีเหล็กเมื่อร้อน|
+you reap what you sow|كما تزرع تحصد/من زرع حصد|chi semina vento raccoglie tempesta|หว่านพืชเช่นไรย่อมได้ผลเช่นนั้น|siapa menanam, dia menuai
+a frog in a well|||กบในกะลาครอบ/กบในกะลา|katak dalam tempurung
+seeing is believing|ليس الخبر كالمعاينة|vedere per credere|สิบปากว่าไม่เท่าตาเห็น|
+spring up like mushrooms|كالفطر|spuntare come funghi/come funghi||bagai jamur di musim hujan
+when it rains, it pours|المصائب لا تأتي فرادى|piove sul bagnato||sudah jatuh tertimpa tangga
+the elephant in the room|الفيل في الغرفة|l'elefante nella stanza|ช้างในห้อง|
+`;
+
+/* 중국어(번체): 간체 열을 글자 단위로 변환하고, 대만식 어휘가 다른 항목은 아래 표를 우선합니다(키: 영어 첫 표기). */
+const S2T_PAIRS='万萬与與专專丝絲两兩个個丰豐临臨为為举舉义義乌烏习習乡鄉争爭亚亞产產从從价價会會伟偉传傳伦倫体體储儲关關兰蘭冈岡冲沖决決净淨准準减減击擊则則剑劍务務动動勋勳华華协協卫衛压壓双雙发發变變后後吴吳员員响響团團国國圆圓坏壞块塊垫墊堕墮墙牆声聲备備复復头頭奥奧孙孫学學宽寬对對导導尔爾尝嘗马馬枪槍横橫温溫盗盜窥窺痴癡黄黃邮郵卖賣鲜鮮镕鎔郑鄭谟謨盖蓋萨薩贝貝泽澤乔喬晋晉锡錫镛鏞莱萊乐樂项項优優销銷库庫腾騰讯訊众眾养養历歷倾傾采採脸臉睁睜转轉并並泼潑浇澆鱼魚阔闊号號势勢锦錦烧燒弃棄输輸败敗连連断斷夹夾装裝观觀嘱囑划劃议議饱飽扰擾祸禍纷紛屡屢过過贼賊脉脈犊犢岁歲实實说說这這损損谦謙浓濃于於种種终終铭銘讲講调調边邊缘緣缓緩张張蓝藍图圖讨討搁擱废廢严嚴监監开開澜瀾轻輕纸紙乱亂岂豈拥擁协協顾顧凉涼营營搅攪拥擁围圍驱驅颤顫哑啞扎紮钧鈞载載牟牟闭閉骗騙赖賴寿壽龟龜鸡雞灭滅阶階阵陣顾顧须須赶趕拦攔笼籠尽盡属屬岛島币幣带帶广廣应應异異弹彈当當战戰报報挠撓据據数數无無时時机機杰傑来來权權标標树樹样樣欧歐气氣氢氫汇匯济濟润潤渔漁湾灣滚滾滞滯满滿滨濱灯燈灵靈点點烫燙热熱环環现現琼瓊电電画畫盘盤着著矿礦离離积積税稅竞競笋筍笔筆红紅约約纳納纽紐组組织織绊絆经經络絡绝絕绳繩综綜绿綠缛縟缩縮缰韁网網罗羅翘翹联聯胀脹胆膽胜勝脑腦脚腳脱脫节節苏蘇苹蘋药藥营營虑慮虚虛补補裤褲见見规規视視触觸计計认認记記设設证證识識译譯试試语語诸諸读讀谈談负負财財账帳货貨贬貶贴貼贸貿费費资資赢贏车車软軟辙轍达達迈邁进進远遠迹跡逊遜里裡钛鈦钢鋼钱錢钴鈷铀鈾铁鐵铂鉑铃鈴铜銅铝鋁银銀链鏈锂鋰锌鋅键鍵镁鎂镍鎳镜鏡长長门門问問间間闻聞阳陽际際随隨难難雳靂雾霧韩韓顶頂顺順顿頓题題额額风風饥飢饼餅馅餡驶駛驾駕验驗鲍鮑鸟鳥齐齊龄齡龙龍东東业業亿億剂劑论論细細质質疗療卧臥忧憂态態总總戏戲获獲硅矽';
+const S2T=new Map();for(let i=0;i<S2T_PAIRS.length;i+=2) S2T.set(S2T_PAIRS[i],S2T_PAIRS[i+1]);
+const toTrad=s=>[...s].map(c=>S2T.get(c)||c).join('');
+const TW_OVR={
+ 'artificial intelligence':'人工智慧/AI','generative AI':'生成式AI/生成式人工智慧','large language model':'大型語言模型/LLM','data center':'資料中心',
+ 'semiconductor':'半導體/晶片','inflation':'通膨/通貨膨脹','deflation':'通縮/通貨緊縮','quantum computer':'量子電腦','cyberattack':'網路攻擊',
+ 'personal information':'個人資料/個資','intellectual property':'智慧財產權/智財權','copyright':'著作權','solar power':'太陽能發電','nuclear power':'核能發電/核電',
+ 'electric vehicle':'電動車/電動汽車','policy rate':'政策利率/基準利率','rate hike':'升息/加息','rate cut':'降息','dementia':'失智症','supply chain':'供應鏈',
+ 'Nvidia':'輝達/英偉達/NVIDIA','Donald Trump':'川普/唐納·川普/特朗普','Jensen Huang':'黃仁勳','Seoul':'首爾','Toyota Motor':'豐田汽車/豐田','SoftBank Group':'軟銀集團',
+ 'Microsoft':'微軟','Google':'Google/谷歌','Amazon':'亞馬遜','Intel':'英特爾','Sony':'索尼/Sony','Apple':'蘋果公司/蘋果','TSMC':'台積電/台灣積體電路製造',
+ 'Taiwan':'台灣/臺灣','a double-edged sword':'雙面刃/雙刃劍','simultaneous interpreting':'同步口譯/同聲傳譯','consecutive interpreting':'逐步口譯/交替傳譯',
+ 'sight translation':'視譯','source language':'來源語/源語言','target language':'目標語/目標語言','note-taking':'口譯筆記','shadowing':'跟讀/影子跟讀',
+ 'carbon neutrality':'碳中和/淨零','renewable energy':'再生能源/可再生能源','Federal Reserve':'聯準會/美聯儲/Fed','European Central Bank':'歐洲央行/歐洲中央銀行',
+ 'International Monetary Fund':'國際貨幣基金/IMF','World Health Organization':'世界衛生組織/世衛','gross domestic product':'國內生產毛額/GDP','consumer price index':'消費者物價指數/CPI',
+ 'productivity':'生產力','revenue':'營收/營業收入','minimum wage':'基本工資/最低工資','magnetic resonance imaging':'磁振造影/MRI','myocardial infarction':'心肌梗塞',
+ 'stroke':'中風/腦中風','infectious disease':'傳染病','high-bandwidth memory':'高頻寬記憶體/HBM','autonomous driving':'自動駕駛','cryptocurrency':'加密貨幣/虛擬貨幣',
+ 'weak yen':'日圓貶值','strong yen':'日圓升值','weak won':'韓元貶值','declining birthrate and aging population':'少子高齡化','declining birthrate':'少子化','population aging':'高齡化',
+ 'climate change':'氣候變遷/氣候變化','global warming':'全球暖化','current account balance':'經常帳','decarbonization':'脫碳/減碳','operating profit':'營業利益/營業利潤',
+ 'net profit':'淨利/淨利潤','deregulation':'鬆綁管制/放寬管制','denuclearization':'無核化/非核化','summit':'高峰會/峰會','Kyoto University':'京都大學',
+ 'University of Tokyo':'東京大學','Seoul National University':'首爾大學','Ewha Womans University':'梨花女子大學','Nikkei':'日本經濟新聞/日經',
+ 'Bank of Japan':'日本銀行/日本央行','Bank of Korea':'韓國銀行/韓國央行','exchange rate':'匯率','market capitalization':'市值','capital expenditure':'資本支出',
+ 'humanoid robot':'人形機器人','lithium-ion battery':'鋰離子電池','solid-state battery':'全固態電池','foundry':'晶圓代工','Busan':'釜山','Incheon':'仁川',
+ 'Elon Musk':'伊隆·馬斯克/馬斯克','Mark Zuckerberg':'馬克·祖克柏/祖克柏','Bill Gates':'比爾·蓋茲','Tim Cook':'提姆·庫克','Sam Altman':'山姆·奧特曼/奧特曼',
+ 'Jeff Bezos':'傑夫·貝佐斯/貝佐斯','Vladimir Putin':'弗拉迪米爾·普丁/普丁','Emmanuel Macron':'艾曼紐·馬克宏/馬克宏','Joe Biden':'喬·拜登/拜登',
+ 'Volodymyr Zelenskyy':'弗拉迪米爾·澤倫斯基/澤倫斯基','The Wall Street Journal':'華爾街日報','The New York Times':'紐約時報','The Washington Post':'華盛頓郵報',
+ 'Financial Times':'金融時報','Bloomberg':'彭博社/彭博','Associated Press':'美聯社','The Economist':'經濟學人','BlackRock':'貝萊德','Lotte':'樂天',
+ 'POSCO':'浦項鋼鐵/POSCO','Uniqlo':'優衣庫/UNIQLO','Huawei':'華為','Tencent':'騰訊','BYD':'比亞迪','ByteDance':'字節跳動','Silicon Valley':'矽谷',
+ 'Yonhap News Agency':'韓聯社','Xinhua News Agency':'新華社','Panasonic':'松下/Panasonic','Nissan':'日產',
+ 'machine learning':'機器學習','deep learning':'深度學習','machine translation':'機器翻譯','anesthesia':'麻醉'
+};
+function mergeSupplements(entries){
+  const byEn=new Map(entries.filter(e=>e.forms.en).map(e=>[e.forms.en[0],e]));
+  for(const line of SUPP.split('\n').filter(l=>l.trim())){
+    const [k,...cols]=line.split('|'), e=byEn.get(k.trim());
+    if(!e) continue;
+    ['ar','it','th','id'].forEach((c,i)=>{const v=(cols[i]||'').trim(); if(v&&!e.forms[c]) e.forms[c]=v.split('/').map(x=>x.trim()).filter(Boolean);});
+  }
+  for(const e of entries){
+    if(e.forms.tw) continue;
+    const ovr=TW_OVR[e.forms.en?.[0]];
+    const conv=(e.forms.zh||[]).map(toTrad);
+    const all=[...(ovr?ovr.split('/'):[]),...conv].filter((x,i,a)=>x&&a.indexOf(x)===i);
+    if(all.length) e.forms.tw=all;
+  }
+  return entries;
+}
+
+/* ───────── 사전 컴파일 ───────── */
+// NFKC는 태국어 ำ를 ํา로 분해하므로 다시 합칩니다.
+const nfkc=x=>x.normalize('NFKC').replace(/\u0E4D\u0E32/g,'\u0E33');
+const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const SPACE_SEP='[\\s\\u00a0\\u2010-]+';
+const SUFFIX={en:"(?:['’]s|es|s)?",fr:'(?:s|x)?',de:'(?:e|n|en|er|es|s)?',es:'(?:es|s)?',ru:'\\p{L}{0,3}',vi:'',it:'[a-zàèéìòù]{0,2}',id:'(?:nya)?',ar:'(?:ات|ان|ين|ون|يه|ه|ي)?'};
+// 아랍어: 함자 붙은 알리프·타 마르부타 등 표기 흔들림을 같은 길이로 정규화해 대조합니다.
+const AR_DIAC='[\\u064B-\\u0652\\u0670\\u0640]*';
+const arNorm=s=>s.replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+function normKey(a,L){
+  let s=nfkc(a).toLowerCase().replace(/[’‘]/g,"'");
+  if(L==='ar') s=arNorm(s.replace(/[\u064B-\u0652\u0670\u0640]/g,''));
+  return CJK.has(L)? s.replace(/\s+/g,'') : s.replace(/[\s\u00a0\u2010-]+/g,' ').trim();
+}
+function surfacePattern(text,L){
+  if(CJK.has(L)) return [...text].map(escapeRe).join('[ \\t]*');
+  if(L==='ar') return text.split(' ').map(w=>[...w].map(escapeRe).join(AR_DIAC)).join(SPACE_SEP);
+  return text.split(' ').map(w=>[...w].map(ch=>ch==="'"?"['’]":escapeRe(ch)).join('')).join(SPACE_SEP);
+}
+function parseBuiltin(){
+  return BUILTIN.split('\n').filter(l=>l.trim()).map(line=>{
+    const cols=line.split('|'), forms={};
+    CODES.forEach((c,i)=>{const v=(cols[i+1]||'').trim(); if(v) forms[c]=v.split('/').map(x=>x.trim()).filter(Boolean);});
+    return {type:cols[0].trim(),forms,user:false};
+  });
+}
+const TAGS={'고유':'n','고유명사':'n','이름':'n','인명':'n','용어':'t','전문용어':'t','관용':'i','관용구':'i','속담':'i','속담관용구':'i'};
+function parseGlossary(text){
+  const entries=[],errors=[];
+  text.split(/\r?\n/).forEach((raw,i)=>{
+    let line=nfkc(raw).trim();
+    if(!line||line.startsWith('#')) return;
+    let type='n';
+    const tag=/^\[([^\]]+)\]\s*/.exec(line);
+    if(tag){const t=TAGS[tag[1].replace(/[\s·・]/g,'')]; if(!t){errors.push(`${i+1}번째 줄: [${tag[1]}] 대신 [고유] [용어] [관용] 중 하나를 쓰세요.`);return;} type=t; line=line.slice(tag[0].length);}
+    const parts=line.split('=').map(p=>p.trim());
+    const forms={}; let tagged=0;
+    for(const p of parts){
+      const m=/^([a-z]{2}(?:-[a-z]{2,4})?)\s*:\s*(.*)$/i.exec(p);
+      const code=m&&(CODE_ALIAS[m[1].toLowerCase()]||m[1].toLowerCase());
+      if(m&&LANGS[code]){tagged++; const al=m[2].split('|').map(w=>w.trim()).filter(Boolean); if(al.length) forms[code]=al;}
+    }
+    if(!tagged&&parts.length===2){
+      const a=parts[0].split('|').map(w=>w.trim()).filter(Boolean), b=parts[1].split('|').map(w=>w.trim()).filter(Boolean);
+      if(a.length&&b.length){forms.ja=a;forms.ko=b;}
+    }
+    if(Object.keys(forms).length<2||tagged&&tagged!==parts.length){
+      errors.push(`${i+1}번째 줄: ‘일본어 = 한국어’ 또는 ‘en: … = ko: …’ 형식으로 두 언어 이상을 입력하세요.`);return;
+    }
+    entries.push({type,forms,user:true});
+  });
+  if(errors.length) throw Error(errors.slice(0,3).join(' / ')+(errors.length>3?` 외 ${errors.length-3}건`:''));
+  return entries;
+}
+function buildLex(entries){
+  const out={};
+  for(const L of CODES){
+    const map=new Map(), ci=new Map(), cs=new Map();
+    // 프랑스어·독일어·스페인어·베트남어 문장 속 영어 표기 고유명사(Samsung Electronics 등)도 인식합니다(표시는 해당 언어 번역어 또는 위키백과 조회).
+    const formsOf=e=>e.forms[L]||(LATIN_BORROW.has(L)&&e.type==='n'?e.forms.en:null)||[];
+    for(const e of entries) for(const a of formsOf(e)){
+      let surface=nfkc(a).trim().replace(/[’‘]/g,"'").replace(/[\s\u00a0\u2010-]+/g,' ');
+      // 아랍어 정관사 ال은 패턴의 접두 부분에서 처리하므로 사전 표기에서 떼어 둡니다.
+      if(L==='ar'){surface=arNorm(surface.replace(/[\u064B-\u0652\u0670\u0640]/g,'')); if(/^ال/.test(a.trim())&&surface.length>4) surface=surface.slice(2);}
+      const key=normKey(surface,L);
+      if(!key) continue;
+      // 한 글자짜리 CJK 단어(鉄, 금 등)는 오검출이 많아 사용자 용어집에 있을 때만 인식합니다(태국어는 3자 미만).
+      if(CJK.has(L)&&!e.user&&[...key].length<(L==='th'?3:2)) continue;
+      const pairs=[[key,surface]];
+      if(L==='ru'&&key.length>=5&&/[аяоеиыйьуюё]$/.test(key)) pairs.push([key.slice(0,-1),surface.slice(0,-1)]);
+      if(L==='it'&&key.length>=5&&/[aeio]$/.test(key)) pairs.push([key.slice(0,-1),surface.slice(0,-1)]);
+      const sensitive=!CJK.has(L)&&!surface.includes(' ')&&/^\p{Lu}/u.test(surface);
+      for(const [k,sf] of pairs){map.set(k,e);(sensitive?cs:ci).set(k,sensitive?sf:k);}
+    }
+    const build=(m,flags)=>{
+      if(!m.size) return null;
+      const alt=[...m.entries()].sort((a,b)=>b[0].length-a[0].length).map(([,sf])=>surfacePattern(sf,L)).join('|');
+      if(CJK.has(L)) return new RegExp('('+alt+')',flags);
+      if(L==='ar') return new RegExp('(?<![\\p{L}\\p{M}\\p{N}])(?:[وف]?(?:[بك]?ال|لل|[بلك])?)('+alt+')(?:'+SUFFIX.ar+')(?![\\p{L}\\p{M}\\p{N}])',flags);
+      return new RegExp('(?<![\\p{L}\\p{N}])('+alt+')(?:'+SUFFIX[L]+')(?![\\p{L}\\p{N}])',flags);
+    };
+    out[L]={map,res:[build(ci,'giu'),build(cs,'gu')].filter(Boolean)};
+  }
+  return out;
+}
+const LATIN_BORROW=new Set(['fr','de','es','vi','it','id','ru']);
+const builtinEntries=mergeSupplements(parseBuiltin());
+let lex={};
+
+/* ───────── 숫자 인식 ───────── */
+const digit=String.raw`(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?`;
+const jaNum='[〇零一二三四五六七八九十百千万億兆京]+';
+const koNum='[영공일이삼사오육칠팔구십백천만억조]+';
+const koNative='(?:스물|스무|서른|마흔|쉰|예순|일흔|여든|아흔)(?:\\s*(?:한|두|세|네|다섯|여섯|일곱|여덟|아홉))?|열(?:\\s*(?:한|두|세|네|다섯|여섯|일곱|여덟|아홉))?|하나|둘|셋|넷|한|두|세|네|다섯|여섯|일곱|여덟|아홉';
+const units={ja:'パーセントポイント|パーセント|ポイント|米ドル|ドル|ユーロ|ウォン|円|年間|年|か月|カ月|ヶ月|月|日間|日|時|分|秒|万人|人|名|社|件|倍|割|台|歳|回|個|兆|億|万|キロ|メートル|トン|%',ko:'퍼센트포인트|퍼센트|포인트|%p|%|달러|엔화|엔|원|유로|개월|년간|년도|년|월|일간|일|시간|시|분|초|명|사람|개국|나라|개사|개|건|배|대|세|살|회|차례|번|톤|미터|킬로그램'};
+function numberRegex(lang) {
+  const jp=lang==='ja', magnitude=jp?'[千万億兆京]':'[천만억조]';
+  const spelled=jp?jaNum:koNum, point=jp?'点':'점';
+  const atom='(?:'+digit+'|'+spelled+')';
+  const body=atom+'(?:\\s*'+magnitude+'(?:\\s*'+atom+')?)*'+'(?:\\s*'+point+'\\s*'+atom+')?';
+  const unit='(?:'+units[lang]+')';
+  const left=jp?'(?<![A-Za-z0-9])':'(?<![A-Za-z0-9가-힣])';
+  const bound=jp?'(?![\\p{Script=Han}ぁ-んァ-ヶーA-Za-z0-9])':'(?=$|[\\s.,!?·)~–-]|(?:에서|으로|부터|까지|보다|이다|입니다|이고|이며|은|는|이|가|을|를|과|와|에|로|씩|만|도)(?![A-Za-z]))';
+  const spokenStandalone=jp?'(?:'+jaNum+')(?=$|[\\s。、，！？]|から|まで|です|でした|と発表)':'(?:'+koNum+'|하나|둘|셋|넷|다섯|여섯|일곱|여덟|아홉)(?=$|[\\s.,!?])';
+  const compound=body+'(?:\\s*'+unit+')'+(jp?'':'(?!(?:본|자리))');
+  const native=jp?'': '|(?:'+koNative+')\\s*'+unit+bound;
+  const scalar='(?:'+compound+'|'+digit+'(?:\\s*'+magnitude+')*'+native+'|'+spokenStandalone+')';
+  return new RegExp(left+'(?:마이너스\\s*|플러스\\s*|マイナス\\s*|プラス\\s*|[+−$¥₩-]\\s*)?'+scalar+'(?:\\s*(?:[~〜～–]|에서|から)\\s*'+scalar+')?','gu');
+}
+function zhNumberRegex(){
+  // 간체·번체 공용
+  const zn='[〇零一二两兩三四五六七八九十百千万萬亿億]+';
+  const atom='(?:'+digit+'|'+zn+')';
+  const body=atom+'(?:\\s*[万萬亿億千百](?:\\s*'+atom+')?)*(?:\\s*[点點]\\s*'+atom+')?';
+  const unit='(?:[个個]百分[点點]|百分[点點]|%|美元|日元|日圓|韩元|韓元|欧元|歐元|人民币|人民幣|新台幣|台幣|元|年|[个個]月|月|日|天|小时|小時|分钟|分鐘|秒|人|名|家|件|倍|台|岁|歲|吨|噸|公里|公斤|米)';
+  const scalar='(?:百分之\\s*'+atom+'(?:\\s*[点點]\\s*'+atom+')?|'+body+'\\s*'+unit+'|'+digit+'(?:\\s*[万萬亿億])*)';
+  return new RegExp('(?<![A-Za-z0-9])(?:[-+−$¥￥]\\s*)?'+scalar+'(?:\\s*(?:[~〜～–-]|到|至)\\s*'+scalar+')?','gu');
+}
+const NUMCFG={
+  en:{mag:'thousand|million|billion|trillion|bn|mn',unit:'percentage points?|percent|per cent|basis points?|points?|dollars?|euros?|yen|won|yuan|pounds?|people|persons?|years?|months?|weeks?|days?|hours?|minutes?|seconds?|times|tonnes?|tons?|kilometers?|kilometres?|km|meters?|metres?|kilograms?|kg|%',to:'to',spelled:'one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|a'},
+  fr:{mag:'mille|millions?|milliards?|billions?',unit:"pour cent|points? de pourcentage|points?|euros?|dollars?|yens?|wons?|yuans?|ans|années?|mois|semaines?|jours?|heures?|minutes?|secondes?|personnes?|fois|tonnes?|kilomètres?|km|mètres?|kg|%",pre:"de\\s+|d['’]\\s*",to:'à'},
+  de:{mag:'Tausend|Millionen|Million|Milliarden|Milliarde|Billionen|Billion|Mio\\.?|Mrd\\.?',unit:'Prozentpunkte?|Prozent|Punkte?|US-Dollar|Euro|Dollar|Yen|Won|Yuan|Jahren|Jahre|Jahr|Monaten|Monate|Monat|Wochen|Woche|Tagen|Tage|Tag|Stunden|Stunde|Minuten|Sekunden|Menschen|Personen|Mal|Tonnen|Tonne|Kilometer|km|Meter|kg|%',to:'bis'},
+  es:{mag:'mil millones|millones|millón|billones|billón|mil',unit:'por ciento|puntos? porcentuales|puntos?|euros?|dólares?|yenes|wones|yuanes|libras?|años?|meses|mes|semanas?|días?|horas?|minutos?|segundos?|personas?|veces|toneladas?|kilómetros?|km|metros?|kg|%',pre:'de\\s+',to:'a'},
+  ru:{mag:'тысяч[аи]?|тыс\\.?|миллион(?:а|ов)?|млн\\.?|миллиард(?:а|ов)?|млрд\\.?|триллион(?:а|ов)?|трлн\\.?',unit:'процентн(?:ых|ого|ый)\\s+пункт(?:а|ов)?|процент(?:а|ов)?|долларов|доллара|доллар|долл\\.?|евро|иен|вон|юаней|рубл(?:ей|я|ь)|руб\\.?|лет|года|год|месяц(?:а|ев)?|недел(?:ь|и|я)|дн(?:я|ей)|день|час(?:а|ов)?|минуты?|секунды?|человек|раза?|тонны?|километр(?:а|ов)?|км|метр(?:а|ов)?|кг|%',to:'до|по'},
+  it:{mag:'mila|mille|milioni|milione|miliardi|miliardo|mld|mln',unit:"per cento|punti percentuali|punti?|euro|dollari|dollaro|yen|won|yuan|anni|anno|mesi|mese|settimane|giorni|giorno|ore|ora|minuti|secondi|persone|volte|tonnellate|chilometri|km|metri|kg|%",pre:"di\\s+|d['’]\\s*",to:'a'},
+  id:{mag:'ribu|juta|miliar|milyar|triliun',unit:'poin persentase|persen|poin|dolar AS|dolar|rupiah|yen|won|euro|yuan|tahun|bulan|minggu|hari|jam|menit|detik|orang|kali|ton|kilometer|km|meter|kg|%',to:'hingga|sampai'},
+  vi:{mag:'nghìn|ngàn|triệu|tỷ|tỉ',unit:'điểm phần trăm|phần trăm|điểm|đô la Mỹ|đô la|USD|đồng|yên|won|nhân dân tệ|euro|năm|tháng|tuần|ngày|giờ|phút|giây|người|lần|tấn|ki-lô-mét|km|mét|kg|%',to:'đến|tới'}
+};
+function spacedNumberRegex(L){
+  const c=NUMCFG[L];
+  const num=String.raw`(?:\d{1,3}(?:[.,\u00a0\u202f]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?)`;
+  const mag='(?:\\s*(?:'+c.mag+'))';
+  const unit='(?:\\s*(?:'+(c.pre||'(?!)')+')?(?:'+c.unit+'))?';
+  let scalar='(?:'+num+mag+'*'+unit;
+  if(c.spelled) scalar+='|(?:'+c.spelled+')(?:[\\s-]+(?:'+c.spelled+'))*'+mag+'+'+unit;
+  scalar+=')';
+  const cur='(?:[$€£¥₩]\\s*)?';
+  return new RegExp('(?<![\\p{L}\\p{N}])(?:[-+−]\\s*)?'+cur+scalar+'(?:\\s*(?:[–~-]|'+c.to+')\\s*'+cur+scalar+')?(?![\\p{L}\\p{N}])','giu');
+}
+function thNumberRegex(){
+  const num=String.raw`(?:[\d๐-๙]{1,3}(?:,[\d๐-๙]{3})+(?:\.[\d๐-๙]+)?|[\d๐-๙]+(?:\.[\d๐-๙]+)?)`;
+  const mag='(?:\\s*(?:ล้านล้าน|พันล้าน|ล้าน|แสน|หมื่น|พัน))';
+  const unit='(?:\\s*(?:เปอร์เซ็นต์|%|ดอลลาร์สหรัฐ|ดอลลาร์|บาท|เยน|วอน|ยูโร|หยวน|ปี|เดือน|สัปดาห์|วัน|ชั่วโมง|นาที|วินาที|คน|ครั้ง|ตัน|กิโลเมตร|กม\\.?|กิโลกรัม|กก\\.?))?';
+  const scalar='(?:ร้อยละ\\s*)?'+num+mag+'*'+unit;
+  return new RegExp('(?<![0-9๐-๙A-Za-z])(?:[-+−$฿]\\s*)?'+scalar+'(?:\\s*(?:[–~-]|ถึง)\\s*'+scalar+')?','gu');
+}
+function arNumberRegex(){
+  // 대조용 정규화 문자열(arNorm)에서 실행합니다.
+  const num=String.raw`(?:[\d٠-٩]{1,3}(?:[,٬][\d٠-٩]{3})+(?:[.٫][\d٠-٩]+)?|[\d٠-٩]+(?:[.,٫][\d٠-٩]+)?)`;
+  const mag='(?:\\s*(?:الف|الاف|مليون|ملايين|مليار|مليارات|تريليون))';
+  const unit='(?:\\s*(?:في المئه|في المائه|بالمئه|بالمائه|%|٪|نقطه مئويه|دولار|دولارات|يورو|ين|وون|يوان|ريال|جنيه|درهم|سنه|سنوات|عام|اعوام|شهر|اشهر|يوم|ايام|ساعه|ساعات|شخص|اشخاص|مره|مرات|طن|كيلومتر|كم))?';
+  const scalar=num+mag+'*'+unit;
+  return new RegExp('(?<![\\p{L}\\p{N}])(?:[-+−$]\\s*)?'+scalar+'(?:\\s*(?:[–~-]|الي|حتي)\\s*'+scalar+')?(?![\\p{L}\\p{N}])','gu');
+}
+const numPatterns=Object.fromEntries(CODES.map(L=>[L,L==='ja'||L==='ko'?numberRegex(L):ZH.has(L)?zhNumberRegex():L==='th'?thNumberRegex():L==='ar'?arNumberRegex():spacedNumberRegex(L)]));
+
+/* ───────── 후보 추출 규칙 ───────── */
+const heurJK={
+  ja:[/([\p{Script=Han}]{2,8})(?=社長|総裁|首相|教授|知事|会長|大臣|選手|氏|さん)/gu,/([\p{Script=Han}ァ-ヶー・A-Za-z]{2,18}(?:大学|銀行|研究所|製作所|株式会社|財団|鉄道|電力|工業|商事|証券|新聞))/gu,/([ァ-ヶー]{2,}(?:・[ァ-ヶー]{2,})+)/gu,/([ァ-ヶー]{2,14})(?=氏|社長|首相|大統領|教授|さん)/gu],
+  ko:[/([가-힣]{2,4}(?:[ \t]+[가-힣]{2,5})?)(?=\s+(?:대통령|총재|총리|교수|장관|부회장|회장|부사장|사장|의장|위원장|대표이사|대표|최고경영자|CEO|원장|총장|감독|의원|대사|주석|총통|국왕|선수|지사|시장|박사|씨)(?:[가-힣]|\b|$|\s|[,.]))/gu,
+      // 음성 인식이 이름과 직함을 붙여 쓴 경우(이재용회장): 성씨로 시작하는 세 글자 이름만 받습니다.
+      /([가-힣]{3})(?=(?:대통령|총재|총리|교수|장관|부회장|회장|부사장|사장|의장|위원장|대표이사|최고경영자|원장|총장|감독|의원|대사|주석|선수|지사|박사)(?:[은는이가을를의와과도께]|에게|$|[\s,.]))/gu,/([가-힣A-Za-z]{2,16}(?:대학교|대학|은행|연구소|연구원|재단|증권|전자|중공업|철도|신문|공사))/gu],
+};
+const surname=/^[김이박최정강조윤장임한오서신권황안송전홍유고문양손배백허남심노하곽성차주우구민진지엄채원천방공현함변염여추도소선설마길연위표명반왕금옥]/;
+const omitWords=/^(?:株式会社|代表取締役|取締役|中央銀行|民間銀行|中央|担当|民間|韓国人|日本人|위원회|중앙은행|시중은행|금융기관|우리나라|지난해|지난달|오늘|이번|어제)$/;
+const particles=/^(?:에서|으로|에게|과의|와의|부터|까지|에서의|처럼|보다|에는|에도|이라|이다|이고|이고요|입니다|이며|라고|라는|들과|들은|은|는|이|가|을|를|에|의|도|와|과|로|만|측)/;
+const KO_TITLE=/^(?:대통령|총재|총리|교수|장관|부회장|회장|부사장|사장|의장|위원장|대표이사|대표|최고경영자|원장|총장|감독|의원|대사|주석|총통|선수|지사|시장|박사|씨|측|정부|그룹|사|도|시|국)/;
+const KO_NOT_NAME=/^(?:신임|전임|현직|명예|공동|부|수석|대한|우리|국회|상임|초대|역대|차기|당시)/;
+// 한글로 적은 외래 고유명사 후보(일론머스크, 월스트리트저널 등): 외래어에 흔한 음절이 두 개 이상이고 4음절 이상인 단어
+const KO_LOAN=/[스트크르즈브프드츠틱펙텍]/g;
+const KO_LOAN_STOP=new Set('프로젝트 플랫폼 스마트폰 인터넷 트렌드 스타트업 비즈니스 프로그램 스트레스 테스트 스포츠 브랜드 콘텐츠 프로세스 컨퍼런스 스크린 클라우드 데이터베이스 소프트웨어 하드웨어 네트워크 프레젠테이션 인프라스트럭처 리스크관리 디지털트윈 포트폴리오 아키텍처 인터페이스 텍스트 파트너십 프리미엄 스케줄 트레이드'.split(' '));
+const KO_PART=['에서는','에서도','에서의','으로는','으로도','에게서','이라는','이라고','입니다','으로','에서','에게','까지','부터','보다','처럼','라는','이다','이며','이고','과','와','은','는','이','가','을','를','의','에','도','로','만'];
+const KO_TERM_END=/(?:성|률|율|제|증|염|체|학|론|요법|세포|금속|합금|지수|물질|반응|효과|바이러스|에너지)$/;
+const KO_STOP=new Set(['가능성','필요성','중요성','방향성','적극성','경제학','문제점','관계자']);
+const JA_TERM=/(?<![\p{Script=Han}])[\p{Script=Han}]{1,6}(?:化|性|率|剤|症|炎|素|酸|学|論|療法|細胞|金属|合金|指数|物質|反応|効果)(?![\p{Script=Han}])/gu;
+const JA_KATA_STOP=new Set('ニュース テレビ メール ホテル コーヒー ビジネス サービス システム プロジェクト グループ チーム メンバー イベント ポイント パーセント センター レベル ケース スタート ルール データ ページ ニーズ スピード タイミング スケジュール テーマ イメージ メッセージ インタビュー コメント ストーリー'.split(' '));
+const ZH_TERM=/(?<![\p{Script=Han}])[\p{Script=Han}]{1,6}(?:化|性|率|剂|劑|症|炎|素|酸|学|學|论|論|疗法|療法|细胞|細胞|金属|金屬|合金|指数|指數|物质|物質|反应|反應|效应|效應|病毒)(?![\p{Script=Han}])/gu;
+const ZH_ORG=/[\p{Script=Han}]{2,10}(?:大学|大學|银行|銀行|研究所|研究院|公司|集团|集團|委员会|委員會|基金会|基金會)/gu;
+const EN_TERM=/(?<![\p{L}])[a-z]{3,}(?:ium|ology|itis|osis|emia|ectomy|scopy|flation)(?![\p{L}])/gu;
+const EN_STOP=new Set(['premium','medium','stadium','podium','millennium','consortium','auditorium','criterion']);
+const ACRO_STOP=new Set(['OK','TV','PC','AM','PM','ID','I','CEO','CFO','COO','CTO','CIO','VIP','PR','QA','FAQ']);
+const CONNECT={en:'of the and for de du von',fr:"de du des la le et d' l'",de:'von der die des und für zu',es:'de del la las los y',ru:'',vi:'',it:'di del della dei degli delle e',id:'dan'};
+const LEAD={
+  en:'the a an this that these those in on at for and but or if when as by to from with i we he she it they our my his her its their mr mrs ms dr so then also today yesterday',
+  fr:"le la les l' un une des du de en au aux et mais ou si quand ce cette ces dans pour par sur avec il elle ils elles nous on je selon",
+  de:'der die das den dem des ein eine einen einem einer im in am an auf aus bei mit nach von zu für und aber oder wenn als ich wir er sie es laut',
+  es:'el la los las un una unos unas en de del al y pero o si cuando este esta estos estas con por para sobre yo él ella ellos según',
+  ru:'в на по с и но а если когда это этот эта эти я мы он она они по',
+  vi:'tại ở và nhưng nếu khi này đó tôi chúng ta anh chị ông bà các những một theo',
+  it:"il lo la i gli le un una uno l' di del della in nel nella e ma o se quando questo questa con per su da io noi lui lei loro secondo",
+  id:'di ke dari dan tetapi atau jika ketika ini itu saya kami kita dia mereka para sang menurut pada untuk'
+};
+const wordSet=s=>new Set(s.split(' ').filter(Boolean));
+const CONNECT_SET=Object.fromEntries(Object.entries(CONNECT).map(([k,v])=>[k,wordSet(v)]));
+const LEAD_SET=Object.fromEntries(Object.entries(LEAD).map(([k,v])=>[k,wordSet(v)]));
+function capitalNames(s,lang,offer){
+  const conn=CONNECT_SET[lang], lead=LEAD_SET[lang], cap=w=>/^\p{Lu}/u.test(w);
+  const toks=[...s.matchAll(/[\p{L}\p{M}][\p{L}\p{M}\p{N}'’.-]*/gu)].map(m=>{const t=m[0].replace(/[.'’-]+$/,'');return {t,i:m.index,e:m.index+t.length};});
+  let g=[];
+  const flush=()=>{
+    while(g.length&&(lead.has(g[0].t.toLowerCase())||conn.has(g[0].t.toLowerCase()))) g.shift();
+    while(g.length&&conn.has(g.at(-1).t.toLowerCase())) g.pop();
+    const caps=g.filter(x=>cap(x.t));
+    if(caps.length&&!(lang==='de'&&caps.length<2)){
+      const start=g[0].i,end=g.at(-1).e,prev=s.slice(0,start).replace(/\s+$/,'');
+      const sentenceStart=!prev||/[.!?:;"“«…。]$/.test(prev);
+      if(!(caps.length===1&&(sentenceStart||g[0].t.length<2))) offer(start,s.slice(start,end),'n',1);
+    }
+    g=[];
+  };
+  for(const tok of toks){
+    const gapOk=g.length&&/^\s+$/.test(s.slice(g.at(-1).e,tok.i));
+    if(cap(tok.t)){ if(!gapOk) flush(); g.push(tok); }
+    else if(gapOk&&conn.has(tok.t.toLowerCase())) g.push(tok);
+    else flush();
+  }
+  flush();
+}
+let autoTerms=true;
+function heuristics(s,lang,offer){
+  for(const m of s.matchAll(/(?<![A-Za-z])[A-Z][A-Z0-9&]{1,6}(?![A-Za-z])/g)) if(/[A-Z].*[A-Z]/.test(m[0])&&!ACRO_STOP.has(m[0])) offer(m.index,m[0],'n',1);
+  if(lang==='ja'||lang==='ko') for(const pat of heurJK[lang]) for(const m of s.matchAll(pat)){
+    let name=m[1];
+    if(lang==='ko'&&name.includes(' ')){
+      const [first,last]=name.split(/\s+/);
+      if(surname.test(last)&&last.length===3 || /[은는이가를을의와과]$/.test(first)||omitWords.test(first)) name=last;
+    }
+    if(omitWords.test(name) || lang==='ko' && name==='대학원') continue;
+    if(lang==='ko'&&pat===heurJK.ko[1]&&(!surname.test(name)||KO_NOT_NAME.test(name))) continue;
+    offer(m.index+m[0].lastIndexOf(name),name,'n',1);
+  }
+  if(ZH.has(lang)) for(const m of s.matchAll(ZH_ORG)) offer(m.index,m[0],'n',1);
+  if(!CJK.has(lang)&&lang!=='ar') capitalNames(s,lang,offer);
+  if(!autoTerms) return;
+  const spec=(start,value)=>offer(start,value,'t',0,{spec:true});
+  if(lang==='ja'){
+    for(const m of s.matchAll(/(?<![ァ-ヶー・])[ァ-ヶ][ァ-ヶー]{2,}(?![ァ-ヶー・])/gu)) if(!JA_KATA_STOP.has(m[0])) spec(m.index,m[0]);
+    for(const m of s.matchAll(JA_TERM)) if([...m[0]].length>=3) spec(m.index,m[0]);
+  }else if(lang==='ko'){
+    for(const m of s.matchAll(/[가-힣]+/g)){
+      let w=m[0];
+      for(const p of KO_PART) if(w.length-p.length>=3&&w.endsWith(p)){w=w.slice(0,-p.length);break;}
+      if(w.length>=3&&KO_TERM_END.test(w)&&!KO_STOP.has(w)) spec(m.index,w);
+      else if(w.length>=4&&(w.match(KO_LOAN)||[]).length>=2&&!KO_LOAN_STOP.has(w)) offer(m.index,w,'n',0,{spec:true});
+    }
+  }else if(ZH.has(lang)){
+    for(const m of s.matchAll(ZH_TERM)) if([...m[0]].length>=3) spec(m.index,m[0]);
+  }else if(lang==='en'){
+    for(const m of s.matchAll(EN_TERM)) if(!EN_STOP.has(m[0])) spec(m.index,m[0]);
+  }
+}
+
+/* ───────── 토큰화 ───────── */
+function tokenize(raw,lang) {
+  const s=nfkc(raw), found=[];
+  const offer=(start,value,type,rank,extra={})=>found.push({start,end:start+value.length,value,type,rank,...extra});
+  const L=lex[lang], ms=lang==='ar'?arNorm(s):s;   // arNorm은 길이를 바꾸지 않으므로 위치가 그대로 맞습니다.
+  for(const re of L.res) for(const m of ms.matchAll(re)){
+    const entry=L.map.get(normKey(m[1],lang)); if(!entry) continue;
+    const name=s.slice(m.index,m.index+m[0].length),before=s[m.index-1]||'',after=s.slice(m.index+name.length);
+    if(CJK.has(lang)&&(/^[a-z0-9]/i.test(name)&&/[a-z0-9]/i.test(before) || /[a-z0-9]$/i.test(name)&&/^[a-z0-9]/i.test(after))) continue;
+    if(lang==='ko'&&(/[가-힣]/.test(before)||entry.type!=='i'&&/^[가-힣]/.test(after)&&!particles.test(after)&&!(entry.type==='n'&&KO_TITLE.test(after)))) continue;
+    // 긴 가타카나어 속의 짧은 지명 등을 잘못 뽑지 않도록 합니다.
+    if(lang==='ja'&&/^[ァ-ヶー]/.test(name)&&/[ァ-ヶー]/.test(before)||lang==='ja'&&/[ァ-ヶー]$/.test(name)&&/^[ァ-ヶー]/.test(after)) continue;
+    if(lang==='ja' && (name==='東大'&&after.startsWith('阪') || (name==='日本'||name==='韓国')&&/^(?:語|人)/.test(after))) continue;
+    offer(m.index,name,entry.type,3,{entry});
+  }
+  for(const m of ms.matchAll(numPatterns[lang])){
+    if(!m[0].trim()) continue;
+    m[0]=s.slice(m.index,m.index+m[0].length);
+    if(lang==='ko'&& /^[일이사오구공만조]$/.test(m[0])) continue;
+    // ‘일이’, ‘사이’, ‘이번’, ‘사건’처럼 숫자 글자로만 된 일반어는 제외합니다.
+    if(lang==='ko'&& /^[영공일이삼사오육칠팔구]{2}$/.test(m[0])) continue;
+    if(lang==='ko'&& /^(?:이|일|사|오|구)(?:번|회|대|세|배|건|개|명)$/.test(m[0])) continue;
+    if(lang==='ko'&& /^(?:이|일|사|오|공|구)(?:원|시|사람|로|일)$/.test(m[0]) && /^[가-힣]/.test(s.slice(m.index+m[0].length))&&!particles.test(s.slice(m.index+m[0].length))) continue;
+    offer(m.index,m[0],'num',2);
+  }
+  heuristics(s,lang,offer);
+  // 사전 항목을 포함하는 더 긴 기관명은 하나로 묶습니다.
+  const sorted=found.sort((a,b)=>b.rank-a.rank||b.value.length-a.value.length);
+  const kept=[];
+  for(const t of sorted) {
+    const overlaps=kept.filter(k=>k.start<t.end&&t.start<k.end);
+    if(!overlaps.length) kept.push(t);
+    else if(t.type==='num' && overlaps.every(k=>k.start>=t.start&&k.end<=t.end&&k.value.length<t.value.length)){
+      for(const k of overlaps) kept.splice(kept.indexOf(k),1);
+      kept.push(t);
+    }
+    else if (t.rank===1 && overlaps.every(k=>k.type==='n' && k.start>=t.start && k.end<=t.end) &&
+      overlaps.some(k=>t.value.length>k.value.length) && /(?:銀行|大学|研究所|大学校|은행|대학교|연구소|전자|银行|大学|Bank|University)$/.test(t.value)){
+      for(const k of overlaps) kept.splice(kept.indexOf(k),1);
+      kept.push(t);
+    }
+  }
+  return {s,items:kept.sort((a,b)=>a.start-b.start)};
+}
+
+/* ───────── 번역어 조회 ───────── */
+const cache=new Map(), waiting=new Map();
+let lookupTimer=null, lookupEpoch=0;
+const keyOf=(src,tgt,v)=>src+'>'+tgt+'\n'+v;
+const lookupText=(v,src)=>CJK.has(src)?v.replace(/\s+/g,''):v.replace(/\s+/g,' ').trim();
+function translationFor(t,src,tgt){
+  if(t.type==='num') return null;
+  const f=t.entry?.forms?.[tgt];
+  if(f?.length) return {text:f[0],auto:false};
+  const c=cache.get(keyOf(src,tgt,lookupText(t.value,src)));
+  return c?{text:c,auto:true}:null;
+}
+function batchLookup(items,src,tgt){
+  if(!$('online').checked) return;
+  for(const t of items){
+    if(t.type!=='n'&&t.type!=='t'||t.entry?.forms?.[tgt]?.length||t.value.length>60) continue;
+    const name=lookupText(t.value,src), k=keyOf(src,tgt,name);
+    if(!cache.has(k)&&!waiting.has(k)) waiting.set(k,{name,src,tgt});
+  }
+  if(waiting.size && lookupTimer===null) lookupTimer=setTimeout(lookupNames,240);
+}
+async function lookupNames(){
+  lookupTimer=null;
+  if(!$('online').checked) return;
+  const first=waiting.values().next().value;
+  if(!first) return;
+  const epoch=lookupEpoch,{src,tgt}=first;
+  const batch=[...waiting].filter(([,x])=>x.src===src&&x.tgt===tgt).slice(0,40);
+  for(const [k] of batch){waiting.delete(k);cache.set(k,'');}
+  try{
+    const srcWiki=LANGS[src].wiki,tgtWiki=LANGS[tgt].wiki;
+    const qs=new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',prop:'langlinks|pageprops',ppprop:'disambiguation',lllang:tgtWiki,lllimit:'max',titles:batch.map(([,x])=>x.name).join('|'),redirects:'1',converttitles:'1'});
+    const res=await fetch('https://'+srcWiki+'.wikipedia.org/w/api.php?'+qs,{signal:AbortSignal.timeout(6500),referrerPolicy:'no-referrer'});
+    if(!res.ok) throw Error();
+    const q=(await res.json()).query;
+    if(!q?.pages) throw Error();
+    if(epoch!==lookupEpoch||!$('online').checked) return;
+    const aliases=new Map([...(q.normalized||[]),...(q.converted||[]),...(q.redirects||[])].map(x=>[x.from,x.to]));
+    const found=[];
+    for(const [k,{name}] of batch){
+      let canonical=name;
+      for(let i=0;i<5&&aliases.has(canonical);i++) canonical=aliases.get(canonical);
+      const page=q.pages.find(p=>p.title===canonical),label=page?.langlinks?.[0]?.title;
+      if(label && !('disambiguation' in (page.pageprops||{}))) found.push([k,label]);
+    }
+    // 중국어 위키백과는 간체·번체가 섞여 있으므로 목표 표기(대만 번체 / 대륙 간체) 제목을 다시 받아옵니다.
+    let variants=new Map();
+    if(ZH.has(tgt)&&found.length){
+      try{
+        const vq=new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',prop:'info',inprop:'varianttitles',titles:found.map(([,l])=>l).join('|')});
+        const vr=await fetch('https://zh.wikipedia.org/w/api.php?'+vq,{signal:AbortSignal.timeout(6500),referrerPolicy:'no-referrer'});
+        const vp=(await vr.json()).query?.pages||[];
+        const want=tgt==='tw'?['zh-tw','zh-hant']:['zh-cn','zh-hans'];
+        for(const p of vp){const v=p.varianttitles||{}; const t=want.map(w=>v[w]).find(Boolean); if(t) variants.set(p.title,t);}
+      }catch{}
+    }
+    for(const [k,label] of found){
+      let text=variants.get(label)||(tgt==='tw'?toTrad(label):label);
+      cache.set(k,text.replace(/ \([^()]+\)$/,'').replace(/（[^（）]+）$/,''));
+    }
+    renderAll();
+    // 음성 인식은 ‘일론머스크’처럼 붙여 쓰는 일이 많아 제목과 띄어쓰기가 다를 수 있습니다. 못 찾은 항목은 검색으로 한 번 더 찾습니다.
+    const missed=batch.filter(([k])=>!cache.get(k)).slice(0,8);
+    for(const [k,{name}] of missed) searchFallback(k,name,src,tgt,epoch);
+  }catch{
+    // 일시적인 네트워크 오류는 다음 발화 때 다시 조회합니다.
+    for(const [k] of batch) if(!cache.get(k)) cache.delete(k);
+  }finally{
+    if(waiting.size&&lookupTimer===null&&$('online').checked) lookupTimer=setTimeout(lookupNames,300);
+  }
+}
+
+const squash=t=>t.replace(/\s*[（(][^()（）]*[)）]$/,'').replace(/[\s・·‧\-‐_]/g,'').toLowerCase();
+async function searchFallback(k,name,src,tgt,epoch){
+  try{
+    const srcWiki=LANGS[src].wiki,tgtWiki=LANGS[tgt].wiki;
+    const qs=new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',generator:'search',gsrsearch:name,gsrlimit:'5',gsrnamespace:'0',prop:'langlinks|pageprops',ppprop:'disambiguation',lllang:tgtWiki,lllimit:'max'});
+    const res=await fetch('https://'+srcWiki+'.wikipedia.org/w/api.php?'+qs,{signal:AbortSignal.timeout(6500),referrerPolicy:'no-referrer'});
+    const pages=(await res.json()).query?.pages||[];
+    if(epoch!==lookupEpoch||!$('online').checked) return;
+    // 띄어쓰기·가운뎃점만 다른 제목일 때만 받아들입니다(엉뚱한 검색 결과 방지).
+    const hit=pages.find(p=>squash(p.title)===squash(name)&&p.langlinks?.length&&!('disambiguation' in (p.pageprops||{})));
+    if(!hit) return;
+    let label=hit.langlinks[0].title;
+    if(ZH.has(tgt)){
+      try{
+        const vq=new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',prop:'info',inprop:'varianttitles',titles:label});
+        const v=((await (await fetch('https://zh.wikipedia.org/w/api.php?'+vq,{signal:AbortSignal.timeout(6500),referrerPolicy:'no-referrer'})).json()).query?.pages||[])[0]?.varianttitles||{};
+        label=(tgt==='tw'?v['zh-tw']||v['zh-hant']:v['zh-cn']||v['zh-hans'])||(tgt==='tw'?toTrad(label):label);
+      }catch{ if(tgt==='tw') label=toTrad(label); }
+    }
+    cache.set(k,label.replace(/ \([^()]+\)$/,'').replace(/（[^（）]+）$/,''));
+    renderAll();
+  }catch{}
+}
+
+/* ───────── 기계번역 (ChatGPT) ───────── */
+const LANG_EN={ko:'Korean',ja:'Japanese',en:'English',zh:'Simplified Chinese (Mainland China usage)',tw:'Traditional Chinese (Taiwan usage)',fr:'French',de:'German',es:'Spanish',ru:'Russian',ar:'Modern Standard Arabic',it:'Italian',vi:'Vietnamese',th:'Thai',id:'Indonesian'};
+const mtQueue=[]; let mtActive=0;
+const engine=()=>$('mtEngine').value;
+const CHROME_CODE={tw:'zh-Hant'};
+const chromeTr=new Map();
+// 번역 모델 내려받기에는 사용자 동작(클릭)이 필요할 수 있어, 클릭 처리 중에 미리 준비합니다.
+function getChromeTranslator(src,tgt){
+  const key=src+'>'+tgt;
+  if(chromeTr.has(key)) return chromeTr.get(key);
+  const p=(async()=>{
+    if(!('Translator' in self)) throw Error('이 브라우저에는 Chrome 내장 번역 기능이 없습니다. 데스크톱 Chrome 138 이상에서 열거나 Gemini 키를 넣어 주세요.');
+    const o={sourceLanguage:CHROME_CODE[src]||src,targetLanguage:CHROME_CODE[tgt]||tgt};
+    const av=await Translator.availability(o);
+    if(av==='unavailable') throw Error('Chrome 내장 번역은 '+LANGS[src].label+' → '+LANGS[tgt].label+' 조합을 지원하지 않습니다. Gemini 키를 넣어 주세요.');
+    return await Translator.create({...o,monitor(m){m.addEventListener('downloadprogress',e=>message('번역 모델 내려받는 중… '+Math.round(e.loaded*100)+'%',!!active));}});
+  })();
+  chromeTr.set(key,p);
+  p.then(()=>{ if(/번역 모델 내려받는 중/.test($('status').textContent)) message(active?'인식 중':'번역 모델 준비 완료',!!active); },()=>chromeTr.delete(key));
+  return p;
+}
+const needsChrome=()=>engine()==='chrome'||engine()==='gemini'&&!$('gmKey').value.trim();
+let geminiCooldown=0;
+function prepareMT(src,tgt){
+  if($('mtOn').checked&&needsChrome()) getChromeTranslator(src||$('src').value,tgt||$('tgt').value).catch(()=>{});
+}
+function requestMT(entry){
+  if(entry.mtCtrl) try{entry.mtCtrl.abort();}catch{}
+  if(needsChrome()) prepareMT(entry.lang,entry.tgt);
+  if(engine()==='openai'&&!$('mtKey').value.trim()){entry.mt={status:'error',text:'OpenAI API 키를 입력하세요(기계번역 설정).'};paintMT(entry);return;}
+  entry.mt={status:'pending',text:''};
+  mtQueue.push(entry);paintMT(entry);pumpMT();
+}
+function pumpMT(){
+  // Chrome 내장 번역은 한 번에 하나씩 처리되므로 순서대로 보냅니다.
+  while(mtActive<(needsChrome()?1:3)&&mtQueue.length){const e=mtQueue.shift();mtActive++;translateEntry(e).finally(()=>{mtActive--;pumpMT();});}
+}
+function glossaryFor(entry){
+  const out=[];
+  for(const t of entry.items){
+    if(t.type==='num') continue;
+    const tr=translationFor(t,entry.lang,entry.tgt);
+    if(tr) out.push(t.value.replace(/\s+/g,' ').trim()+' → '+tr.text);
+  }
+  return [...new Set(out)];
+}
+function mtError(status,msg,model){
+  if(status===401) return 'API 키가 올바르지 않습니다. 키를 확인하세요.';
+  if(status===404) return '모델 ‘'+model+'’을(를) 찾을 수 없습니다. 모델 이름을 확인하세요.';
+  if(status===429) return '사용 한도를 넘었거나 크레딧이 부족합니다. OpenAI 결제·한도 설정을 확인하세요.';
+  return '번역 오류('+status+') '+msg;
+}
+async function translateEntry(entry){
+  const eng=engine();
+  if(eng==='chrome') return chromeTranslate(entry);
+  if(eng==='gemini'){
+    if(!$('gmKey').value.trim()) return chromeTranslate(entry,'Chrome 번역 · Gemini 키 없음');
+    if(Date.now()<geminiCooldown) return chromeTranslate(entry,'Chrome 번역 · Gemini 한도 대기');
+    return geminiTranslate(entry);
+  }
+  return openaiTranslate(entry);
+}
+function buildPrompt(entry){
+  const gl=glossaryFor(entry);
+  const system='You are a professional conference interpreter. Translate the speaker\'s utterance from '+LANG_EN[entry.lang]+' into '+LANG_EN[entry.tgt]+'.\n'+
+    '- The text comes from live speech recognition: punctuation may be missing and some words may be misrecognized. Infer the intended meaning from context.\n'+
+    '- Keep every number, unit and amount exact, converting large-number units correctly (e.g. billion, 億, 억, 万).\n'+
+    '- Render idioms and proverbs with natural target-language equivalents, not word for word.\n'+
+    '- Use the glossary renderings below whenever those terms appear.\n'+
+    '- Output only the translation, with no notes or quotation marks.'+
+    (gl.length?'\n\nGlossary:\n'+gl.join('\n'):'');
+  const user=(entry.ctx?.length?'Previous utterances (context only, do not translate):\n'+entry.ctx.join('\n')+'\n\nUtterance to translate:\n':'')+entry.text;
+  return {system,user};
+}
+// 서버가 보내는 SSE(data: …) 줄을 하나씩 넘겨줍니다.
+async function readSSE(res,onData){
+  const reader=res.body.getReader(),dec=new TextDecoder();let buf='';
+  const flush=line=>{line=line.trim(); if(!line.startsWith('data:')) return; const d=line.slice(5).trim(); if(d&&d!=='[DONE]') try{onData(JSON.parse(d));}catch{}};
+  for(;;){
+    const {done,value}=await reader.read();
+    if(done){flush(buf);break;}
+    buf+=dec.decode(value,{stream:true});
+    let i; while((i=buf.indexOf('\n'))>=0){flush(buf.slice(0,i));buf=buf.slice(i+1);}
+  }
+}
+function finishText(entry){
+  entry.mt.text=entry.mt.text.trim();
+  entry.mt.status=entry.mt.text?'done':'error';
+  if(!entry.mt.text) entry.mt.text='번역 결과가 비어 있습니다. 클릭하면 다시 번역합니다.';
+}
+async function geminiTranslate(entry){
+  const key=$('gmKey').value.trim(), model=($('gmModel').value.trim()||'gemini-3.8-flash').replace(/^models\//,'');
+  const {system,user}=buildPrompt(entry);
+  const ctrl=new AbortController(); entry.mtCtrl=ctrl; entry.mt.engine='Gemini';
+  const timer=setTimeout(()=>ctrl.abort(),45000);
+  const call=thinking=>fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':streamGenerateContent?alt=sse',{method:'POST',signal:ctrl.signal,
+    headers:{'Content-Type':'application/json','x-goog-api-key':key},
+    body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:[{role:'user',parts:[{text:user}]}],
+      generationConfig:thinking?{thinkingConfig:{thinkingLevel:'minimal'}}:{}})});
+  try{
+    // 번역은 깊은 추론이 필요 없으므로 지연을 줄이려 ‘생각’ 단계를 최소로 요청하고, 모델이 그 설정을 받지 않으면 빼고 다시 보냅니다.
+    let res=await call(true);
+    if(res.status===400){const body=await res.clone().text(); if(/thinking/i.test(body)) res=await call(false);}
+    if(!res.ok){
+      let msg='';try{msg=(await res.json()).error?.message||'';}catch{}
+      if(res.status===429){
+        geminiCooldown=Date.now()+60000;
+        message('Gemini 무료 한도에 걸려 1분 동안 Chrome 번역으로 대체합니다.',!!active);
+        if(entry.mtCtrl===ctrl) return chromeTranslate(entry,'Chrome 번역 · Gemini 한도 대기');
+        return;
+      }
+      if(res.status===400&&/API key/i.test(msg)||res.status===403) throw Error('Gemini API 키가 올바르지 않거나 권한이 없습니다. 키를 확인하세요.');
+      if(res.status===404) throw Error('Gemini 모델 ‘'+model+'’을(를) 찾을 수 없습니다. 모델 이름을 확인하세요.');
+      throw Error('Gemini 번역 오류('+res.status+') '+msg);
+    }
+    entry.mt.text='';
+    await readSSE(res,d=>{
+      const parts=d.candidates?.[0]?.content?.parts||[];
+      for(const pt of parts) if(pt.text&&!pt.thought){entry.mt.text+=pt.text;paintMT(entry);}
+    });
+    finishText(entry);
+  }catch(e){
+    if(entry.mtCtrl!==ctrl) return;
+    entry.mt.status='error';
+    entry.mt.text=e.name==='AbortError'?'응답이 늦어 번역을 중단했습니다. 클릭하면 다시 번역합니다.':(e.message==='Failed to fetch'?'Gemini에 연결하지 못했습니다. 인터넷 연결을 확인하세요.':e.message);
+  }finally{clearTimeout(timer);paintMT(entry);}
+}
+async function openaiTranslate(entry){
+  const key=$('mtKey').value.trim(), model=$('mtModel').value.trim()||'chat-latest';
+  const {system,user}=buildPrompt(entry);
+  const ctrl=new AbortController(); entry.mtCtrl=ctrl; entry.mt.engine='ChatGPT';
+  const timer=setTimeout(()=>ctrl.abort(),45000);
+  try{
+    const res=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',signal:ctrl.signal,
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+      body:JSON.stringify({model,stream:true,messages:[{role:'system',content:system},{role:'user',content:user}]})});
+    if(!res.ok){let msg='';try{msg=(await res.json()).error?.message||'';}catch{} throw Error(mtError(res.status,msg,model));}
+    entry.mt.text='';
+    await readSSE(res,d=>{const t=d.choices?.[0]?.delta?.content; if(t){entry.mt.text+=t;paintMT(entry);}});
+    finishText(entry);
+  }catch(e){
+    if(entry.mtCtrl!==ctrl) return;
+    entry.mt.status='error';
+    entry.mt.text=e.name==='AbortError'?'응답이 늦어 번역을 중단했습니다. 클릭하면 다시 번역합니다.':(e.message==='Failed to fetch'?'OpenAI에 연결하지 못했습니다. 인터넷 연결을 확인하세요.':e.message);
+  }finally{clearTimeout(timer);paintMT(entry);}
+}
+async function chromeTranslate(entry,label='Chrome 번역'){
+  const ctrl=new AbortController(); entry.mtCtrl=ctrl; entry.mt.engine=label;
+  try{
+    const tr=await getChromeTranslator(entry.lang,entry.tgt);
+    const out=await tr.translate(entry.text,{signal:ctrl.signal});
+    if(entry.mtCtrl!==ctrl) return;
+    entry.mt.text=(out||'').trim(); entry.mt.status=entry.mt.text?'done':'error';
+    if(!entry.mt.text) entry.mt.text='번역 결과가 비어 있습니다. 클릭하면 다시 번역합니다.';
+  }catch(e){
+    if(entry.mtCtrl!==ctrl) return;
+    entry.mt.status='error';
+    entry.mt.text=e.name==='NotAllowedError'?'번역 모델을 내려받으려면 클릭이 필요합니다. 이 줄을 클릭하세요.':(e.message||'Chrome 내장 번역에 실패했습니다. 클릭하면 다시 번역합니다.');
+  }finally{paintMT(entry);}
+}
+function fillMT(d,entry){
+  const m=entry.mt, lab=document.createElement('span');
+  lab.className='lab';lab.textContent=m.engine||'ChatGPT';
+  d.classList.toggle('err',m.status==='error');d.classList.toggle('wait',m.status==='pending');
+  d.title=m.status==='error'?'클릭하면 다시 번역합니다.':'';
+  d.replaceChildren(lab,document.createTextNode(m.text||(m.status==='pending'?'번역 중…':'')));
+}
+function mtNode(entry){
+  const d=document.createElement('div');
+  d.className='mt';d.dir='auto';d.lang=LANGS[entry.tgt].html;
+  entry._mtEl=d;fillMT(d,entry);
+  d.onclick=()=>{if(entry.mt?.status==='error'){ if(needsChrome()) chromeTr.delete(entry.lang+'>'+entry.tgt); requestMT(entry);} };
+  return d;
+}
+function paintMT(entry){
+  const d=entry._mtEl;
+  if(!d||!entry.mt) return;
+  fillMT(d,entry);
+  if($('follow').checked){const pane=$('screen');pane.scrollTop=pane.scrollHeight;}
+}
+try{
+  const st=JSON.parse(localStorage.getItem('interpret-mt-v1')||'{}');
+  if(st.model) $('mtModel').value=st.model;
+  if('on' in st) $('mtOn').checked=!!st.on;
+  if(['gemini','openai','chrome'].includes(st.engine)) $('mtEngine').value=st.engine;
+  if(st.gmModel) $('gmModel').value=st.gmModel;
+  $('mtSave').checked=st.save!==false;
+  if(st.save!==false){ $('mtKey').value=localStorage.getItem('interpret-openai-key')||''; $('gmKey').value=localStorage.getItem('interpret-gemini-key')||''; }
+}catch{}
+function saveMT(){
+  try{
+    localStorage.setItem('interpret-mt-v1',JSON.stringify({on:$('mtOn').checked,engine:engine(),model:$('mtModel').value.trim(),gmModel:$('gmModel').value.trim(),save:$('mtSave').checked}));
+    if($('mtSave').checked){ localStorage.setItem('interpret-openai-key',$('mtKey').value.trim()); localStorage.setItem('interpret-gemini-key',$('gmKey').value.trim()); }
+    else { localStorage.removeItem('interpret-openai-key'); localStorage.removeItem('interpret-gemini-key'); }
+  }catch{}
+}
+function engineChanged(){const e=engine();$('openaiBox').hidden=e!=='openai';$('geminiBox').hidden=e!=='gemini';$('chromeHint').hidden=e!=='chrome';}
+for(const id of ['mtOn','mtModel','mtSave','mtKey','mtEngine','gmKey','gmModel']) $(id).addEventListener('change',saveMT);
+$('mtEngine').addEventListener('change',()=>{engineChanged();prepareMT();});
+$('mtOn').addEventListener('change',()=>prepareMT());
+engineChanged();
+
+/* ───────── 화면 ───────── */
+const records={full:[],only:[]};
+let mode='full',active=null,liveSegments=[],savedGloss='';
+const mtHistory=[];
+function keepUtterance(raw,src,tgt) {
+  const {s,items}=tokenize(raw,src);
+  const ctx=mtHistory.filter(h=>h.lang===src).slice(-2).map(h=>h.text);
+  mtHistory.push({lang:src,text:s}); if(mtHistory.length>20) mtHistory.shift();
+  if(mode==='full'||items.length||$('mtOn').checked) {
+    const entry={lang:src,tgt,text:s,items,ctx};
+    if($('mtOn').checked) requestMT(entry);
+    records[mode].push(entry);
+    const row=draw(entry); if(row) $('history').append(row);
+    batchLookup(items,src,tgt);
+  }
+}
+const TAG_OF={n:'고유',t:'용어',i:'관용'};
+function addToGlossary(t,src,tgt,text){
+  const box=$('gloss'), line=`[${TAG_OF[t.type]}] ${src}: ${lookupText(t.value,src)} = ${tgt}: ${text||''}`;
+  box.value=(box.value.trim()?box.value.replace(/\s*$/,'\n'):'')+line;
+  $('glossPanel').open=true; box.focus(); box.setSelectionRange(box.value.length,box.value.length);
+  $('dictMsg').textContent='입력란 끝에 한 줄을 추가했습니다. 번역어를 확인·수정한 뒤 ‘용어집 저장’을 누르세요.';
+}
+function marked(t,src,tgt,tr) {
+  const el=document.createElement('mark');el.className=t.type;
+  const val=document.createElement('bdi');val.textContent=t.value;el.append(val);
+  if(t.type!=='num'){
+    const sub=document.createElement('bdi');sub.lang=LANGS[tgt].html;
+    sub.className='translation'+(tr?.auto?' auto':'');
+    sub.textContent=' ('+(tr?.text||'번역 확인')+')';el.append(sub);
+    el.title=(tr?.auto?'위키백과 언어 간 링크로 자동 조회한 번역어입니다. ':tr?'':'번역어를 찾지 못했습니다. ')+'클릭하면 수업 용어집에 등록할 수 있습니다.';
+    el.tabIndex=0;
+    el.onclick=()=>addToGlossary(t,src,tgt,tr?.text);
+    el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();addToGlossary(t,src,tgt,tr?.text);}};
+  }
+  return el;
+}
+function draw(entry,interim=false){
+  const visible=[];
+  for(const t of entry.items){
+    const tr=translationFor(t,entry.lang,entry.tgt);
+    if(t.spec&&!tr) continue;            // 확인되지 않은 자동 용어 후보는 표시하지 않습니다.
+    visible.push([t,tr]);
+  }
+  if(mode==='only'&&!visible.length&&!entry.mt) return null;
+  const row=document.createElement('div');
+  row.className='entry'+(mode==='only'?' chips':'')+(interim?' pending':'');
+  row.lang=LANGS[entry.lang].html;row.dir='auto';
+  let offset=0;
+  for(const [t,tr] of visible){
+    if(mode==='full') row.append(entry.text.slice(offset,t.start));
+    row.append(marked(t,entry.lang,entry.tgt,tr));
+    offset=t.end;
+  }
+  if(mode==='full') row.append(entry.text.slice(offset));
+  if(!interim&&entry.mt) row.append(mtNode(entry));
+  return row;
+}
+function updateOutput(){
+  const pane=$('screen'),wasBottom=pane.scrollHeight-pane.scrollTop-pane.clientHeight<70;
+  const nodes=[];
+  for(const {raw,lang,tgt} of liveSegments){
+    const {s,items}=tokenize(raw,lang);
+    if(items.length||mode==='full'){const row=draw({text:s,items,lang,tgt},true); if(row) nodes.push(row);}
+  }
+  $('interim').replaceChildren(...nodes);
+  $('empty').hidden=!!(records[mode].length||nodes.length);
+  $('clear').disabled=!!active||!records[mode].length;
+  if($('follow').checked||wasBottom&&pane.scrollHeight===pane.clientHeight) pane.scrollTop=pane.scrollHeight;
+}
+function renderAll(){
+  const pane=$('screen'),top=pane.scrollTop;
+  $('history').replaceChildren(...records[mode].map(x=>draw(x)).filter(Boolean));
+  updateOutput(); if(!$('follow').checked) pane.scrollTop=top;
+}
+function message(s,live=false){$('status').textContent=s;$('dot').classList.toggle('live',live);}
+function selectMode(next){
+  if(active) return;
+  mode=next;
+  for(const id of ['full','only']) $(id).setAttribute('aria-pressed',String(id===mode));
+  $('outTitle').textContent=mode==='full'?'전체 전사':'핵심어';
+  $('modeHint').textContent=mode==='full'?'원문을 그대로 읽으며 강조된 숫자·고유명사·전문용어·관용구와 번역어를 확인하세요.':'발화 순서대로 숫자·고유명사·전문용어·관용구만 남깁니다. 인식 중인 항목은 옅게 표시됩니다.';
+  liveSegments=[];renderAll();message('대기 중');
+}
+
+/* ───────── 언어 선택 ───────── */
+for(const id of ['src','tgt']) $(id).append(...ORDER.map(c=>{const o=document.createElement('option');o.value=c;o.textContent=LANGS[c].label;return o;}));
+let prevSrc='ja',prevTgt='ko';
+try{const saved=JSON.parse(localStorage.getItem('interpret-langs-v2')||'null'); if(saved&&LANGS[saved.src]&&LANGS[saved.tgt]&&saved.src!==saved.tgt){prevSrc=saved.src;prevTgt=saved.tgt;}}catch{}
+$('src').value=prevSrc;$('tgt').value=prevTgt;
+function langsChanged(changed){
+  const src=$('src'),tgt=$('tgt');
+  if(src.value===tgt.value){ if(changed==='src') tgt.value=prevSrc; else src.value=prevTgt; }
+  prevSrc=src.value;prevTgt=tgt.value;
+  prepareMT();
+  try{localStorage.setItem('interpret-langs-v2',JSON.stringify({src:prevSrc,tgt:prevTgt}));}catch{}
+}
+$('src').onchange=()=>langsChanged('src');$('tgt').onchange=()=>langsChanged('tgt');
+$('swap').onclick=()=>{const a=$('src').value;$('src').value=$('tgt').value;$('tgt').value=a;langsChanged('swap');};
+
+/* ───────── 용어집 ───────── */
+try {savedGloss=localStorage.getItem('interpret-glossary-v2')??localStorage.getItem('interpret-names-v1')??'';} catch {}
+try {lex=buildLex([...builtinEntries,...parseGlossary(savedGloss)]);} catch {savedGloss='';lex=buildLex(builtinEntries);}
+$('gloss').value=savedGloss;
+$('full').onclick=()=>selectMode('full');$('only').onclick=()=>selectMode('only');
+$('online').onchange=()=>{
+  if(!$('online').checked){lookupEpoch++;waiting.clear();for(const [k,v] of cache) if(!v) cache.delete(k);renderAll();}
+  else for(const entry of records[mode]) batchLookup(entry.items,entry.lang,entry.tgt);
+};
+function retokenizeAll(){
+  for(const m of ['full','only']) for(const e of records[m]) {e.items=tokenize(e.text,e.lang).items;batchLookup(e.items,e.lang,e.tgt);}
+  renderAll();
+}
+$('autoTerm').onchange=()=>{autoTerms=$('autoTerm').checked;retokenizeAll();};
+$('save').onclick=()=>{
+  try {
+    const raw=$('gloss').value.trim(),next=buildLex([...builtinEntries,...parseGlossary(raw)]);
+    lex=next;savedGloss=raw;
+    let msg='현재 화면에 적용했습니다(이 브라우저에는 저장되지 않았습니다).';
+    try{localStorage.setItem('interpret-glossary-v2',raw);msg='저장했습니다. 모든 통역 방향에 적용됩니다.';}catch{}
+    $('dictMsg').textContent=msg;retokenizeAll();
+  }catch(e){$('dictMsg').textContent=e.message;}
+};
+
+/* ───────── 예문 ───────── */
+const examples={
+  ja:'日本銀行の植田和男総裁は、東京で、物価上昇率が2.5%に達したと述べました。アルミニウムや半導体への関税は諸刃の剣で、まさに氷山の一角です。急がば回れと言いますが、来年の投資額は3億5000万円を見込んでいます。',
+  ko:'한국은행은 서울에서 물가 상승률을 2.5%로 전망했습니다. 알루미늄과 반도체 관세는 양날의 검이며, 소 잃고 외양간 고치는 일이 없도록 해야 합니다. 삼성전자는 일본에 3억 5천만 엔을 투자해 공급망 재편에 박차를 가하고 있습니다.',
+  en:'The Bank of Japan said inflation reached 2.5% in Tokyo. Tariffs on aluminum and semiconductors are a double-edged sword, and this is just the tip of the iceberg. Samsung Electronics plans to invest $3.5 billion in Japan.',
+  zh:'日本银行行长植田和男在东京表示，通胀率达到2.5%。对稀土和半导体加征关税是一把双刃剑，这只是冰山一角。三星电子计划在日本投资35亿美元。',
+  fr:"La Banque du Japon a annoncé une inflation de 2,5 % à Tokyo. Les droits de douane sur l'aluminium sont une arme à double tranchant. Samsung Electronics investira 3,5 milliards de dollars au Japon.",
+  de:'Die Bank von Japan meldete eine Inflation von 2,5 Prozent in Tokio. Zölle auf Aluminium sind ein zweischneidiges Schwert. Samsung Electronics will 3,5 Milliarden Dollar in Japan investieren.',
+  es:'El Banco de Japón informó una inflación del 2,5 % en Tokio. Los aranceles al aluminio son un arma de doble filo. Samsung Electronics invertirá 3.500 millones de dólares en Japón.',
+  ru:'Банк Японии сообщил, что инфляция в Токио достигла 2,5%. Пошлины на алюминий — палка о двух концах. Samsung Electronics инвестирует 3,5 млрд долларов в Японию.',
+  tw:'日本銀行總裁植田和男在東京表示，通膨率達到2.5%。對稀土和半導體加徵關稅是一把雙面刃，這只是冰山一角。三星電子計劃在日本投資35億美元。',
+  ar:'قال بنك اليابان إن التضخم في طوكيو بلغ 2.5%. والرسوم الجمركية على الألومنيوم سلاح ذو حدين، وهذه مجرد قمة جبل الجليد. وستستثمر سامسونج للإلكترونيات 3.5 مليار دولار في اليابان.',
+  it:"La Banca del Giappone ha annunciato un'inflazione del 2,5% a Tokyo. I dazi sull'alluminio sono un'arma a doppio taglio. Samsung Electronics investirà 3,5 miliardi di dollari in Giappone.",
+  th:'ธนาคารกลางญี่ปุ่นระบุว่าอัตราเงินเฟ้อในโตเกียวแตะ 2.5% ภาษีศุลกากรต่ออะลูมิเนียมเป็นดาบสองคม และนี่เป็นเพียงยอดภูเขาน้ำแข็ง ซัมซุงอิเล็กทรอนิกส์จะลงทุน 3,500 ล้านดอลลาร์ในญี่ปุ่น',
+  id:'Bank Sentral Jepang menyatakan inflasi di Tokyo mencapai 2,5%. Tarif atas aluminium adalah pedang bermata dua dan ini baru puncak gunung es. Samsung Electronics akan berinvestasi 3,5 miliar dolar AS di Jepang.',
+  vi:'Ngân hàng Nhật Bản cho biết lạm phát tại Tokyo đạt 2,5%. Thuế quan đối với nhôm là con dao hai lưỡi. Samsung Electronics sẽ đầu tư 3,5 tỷ đô la vào Nhật Bản.'
+};
+$('demo').onclick=()=>{if(active)return;const src=$('src').value,tgt=$('tgt').value;prepareMT(src,tgt);keepUtterance(examples[src],src,tgt);updateOutput();message('예문을 표시했습니다. 전사 시작을 누르면 원음 입력을 받습니다.');};
+$('clear').onclick=()=>{if(!active&&confirm('이 화면의 전사 결과를 모두 지울까요?')){records[mode]=[];renderAll();message('화면을 비웠습니다.');}};
+
+/* ───────── 원음 입력 · 음성 인식 ───────── */
+function sourceChanged(){
+  const kind=$('source').value;
+  $('mediaBox').hidden=kind!=='file';
+  $('sourceHint').textContent={mic:'발표자 쪽 마이크를 사용하세요. 브라우저가 요청하면 마이크 접근을 허용하세요.',file:'원음 파일을 선택한 뒤 전사 시작을 누르세요. 재생되는 파일 소리를 직접 인식합니다.',tab:'전사 시작 후 원음이 있는 Chrome 탭을 선택하고 ‘탭 오디오 공유’를 켜세요. 공유가 시작되면 해당 탭에서 원음을 재생하세요.'}[kind];
+}
+$('source').onchange=()=>{$('player').pause();sourceChanged();};
+const player=$('player');
+let mediaURL='',fileContext=null,fileDestination=null;
+$('audioFile').onchange=()=>{
+  player.pause();if(mediaURL) URL.revokeObjectURL(mediaURL);
+  const file=$('audioFile').files[0];mediaURL=file?URL.createObjectURL(file):'';
+  if(file) player.src=mediaURL;else player.removeAttribute('src');
+  player.load();message(file?'파일 준비 · '+file.name:'대기 중');
+};
+const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+const errors={'not-allowed':'음성 인식 권한이 차단되었습니다. Chrome의 사이트 설정에서 권한을 확인하세요.','service-not-allowed':'브라우저가 음성 인식 서비스를 허용하지 않았습니다. 데스크톱 Chrome에서 열어 주세요.','network':'음성 인식 서비스에 연결할 수 없습니다. 인터넷 연결을 확인한 후 다시 시작하세요.','audio-capture':'마이크 입력을 열 수 없습니다. 입력 장치와 사용 권한을 확인하세요.','language-not-supported':'여기서는 선택한 원어의 음성 인식을 지원하지 않습니다.'};
+function lockUI(locked) {
+  for(const id of ['full','only','source','src','tgt','swap','start','audioFile','demo']) $(id).disabled=locked;
+  $('stop').disabled=!locked;$('clear').disabled=locked||!records[mode].length;
+}
+function finish(session,note){
+  if(active!==session) return;
+  active=null;clearTimeout(session.timer);clearTimeout(session.watch);
+  const r=session.rec;
+  if(r){r.onstart=r.onend=r.onresult=r.onerror=null;try{r.abort();}catch{}}
+  if(session.stream) session.stream.getTracks().forEach(t=>t.stop());
+  if(session.kind==='file') player.pause();
+  liveSegments=[];updateOutput();lockUI(false);message(note);
+}
+function stopSession(note){
+  const session=active;if(!session||session.stopping)return;
+  session.stopping=true;session.note=note;
+  clearTimeout(session.timer);clearTimeout(session.watch);
+  if(session.kind==='file') player.pause();
+  $('stop').disabled=true;
+  if(!session.rec){finish(session,note);return;}
+  message('마지막 발화를 확정하는 중…');
+  session.watch=setTimeout(()=>finish(session,note),2200);
+  try{session.rec.stop();}catch{finish(session,note);}
+}
+function listen(session){
+  if(active!==session||session.stopping)return;
+  const rec=new Recognition();session.rec=rec;
+  rec.lang=LANGS[session.lang].speech;rec.continuous=true;rec.interimResults=true;
+  let committed=0;
+  rec.onresult=ev=>{
+    if(active!==session||session.rec!==rec)return;
+    const pending=[];
+    for(let i=committed;i<ev.results.length;i++){
+      const result=ev.results[i],raw=result[0].transcript.trim();
+      if(result.isFinal){
+        committed=i+1;if(raw){keepUtterance(raw,session.lang,session.tgt);session.finalCount++;}
+      }else if(raw) pending.push({raw,lang:session.lang,tgt:session.tgt});
+    }
+    liveSegments=pending;updateOutput();session.emptyEnds=0;
+  };
+  rec.onstart=async()=>{
+    if(active!==session||session.stopping)return;
+    clearTimeout(session.watch);
+    message('인식 중 · '+LANGS[session.lang].label+' → '+LANGS[session.tgt].label+' · '+({file:'음성 파일',mic:'마이크',tab:'다른 탭 소리'}[session.kind]),true);
+    if(session.kind==='file' && player.paused){
+      try{await player.play();}catch{finish(session,'파일을 재생할 수 없습니다. 재생 가능한 음성 파일인지 확인하세요.');}
+    }
+  };
+  rec.onerror=ev=>{
+    if(active!==session||session.rec!==rec)return;
+    if(ev.error==='no-speech'){message('말소리를 기다리는 중…',true);return;}
+    if(ev.error==='aborted'&&session.stopping) return;
+    finish(session,errors[ev.error]||'음성 인식이 중단되었습니다. 다시 시작하세요. ('+ev.error+')');
+  };
+  rec.onend=()=>{
+    if(active!==session||session.rec!==rec)return;
+    session.rec=null;clearTimeout(session.watch);liveSegments=[];updateOutput();
+    if(session.stopping){finish(session,session.note);return;}
+    if(session.kind==='file'&&player.ended){finish(session,'파일 재생이 끝났습니다.');return;}
+    if(session.kind==='file') player.pause();
+    if(++session.emptyEnds>4){finish(session,'말소리가 감지되지 않아 멈췄습니다. 입력 소리를 확인한 뒤 다시 시작하세요.');return;}
+    message('음성 인식 재연결 중…');session.timer=setTimeout(()=>safeListen(session),160);
+  };
+  session.watch=setTimeout(()=>finish(session,'음성 인식 서비스가 응답하지 않습니다. Chrome의 인터넷 연결과 권한을 확인하세요.'),20000);
+  if(session.track) rec.start(session.track);else rec.start();
+}
+function safeListen(session){try{listen(session);}catch(e){finish(session,'음성 인식을 시작할 수 없습니다. '+e.message);}}
+async function start(){
+  if(active)return;
+  prepareMT();
+  if(!Recognition){message('음성 인식 기능이 없습니다. 파일을 데스크톱 Chrome에서 열어 주세요.');return;}
+  const kind=$('source').value;
+  if(kind==='file'&& !mediaURL){message('먼저 전사할 음성 파일을 선택하세요.');$('audioFile').focus();return;}
+  if(kind!=='mic' && !(Number(/(?:Chrome|Chromium)\/(\d+)/.exec(navigator.userAgent)?.[1])>=135 && !/Android|Mobile/.test(navigator.userAgent))){
+    message('파일·탭 직접 인식에는 데스크톱 Chrome 135 이상이 필요합니다.');return;
+  }
+  const session={kind,lang:$('src').value,tgt:$('tgt').value,emptyEnds:0,finalCount:0};
+  active=session;lockUI(true);message('원음 입력을 준비하는 중…');
+  try{
+    if(kind==='tab'){
+      if(!navigator.mediaDevices?.getDisplayMedia) throw Error('이 환경에서는 탭 소리 공유를 지원하지 않습니다.');
+      const stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
+      if(active!==session){stream.getTracks().forEach(t=>t.stop());return;}
+      session.stream=stream; session.track=stream.getAudioTracks()[0];
+      if(!session.track) throw Error('공유한 탭에 오디오가 없습니다. 다시 시작하고 ‘탭 오디오 공유’를 켜세요.');
+      stream.getTracks().forEach(t=>t.addEventListener('ended',()=>{if(active===session)stopSession('탭 공유가 종료되었습니다.');},{once:true}));
+    }else if(kind==='file'){
+      player.pause();
+      if(!fileContext){
+        fileContext=new AudioContext();
+        const src=fileContext.createMediaElementSource(player);fileDestination=fileContext.createMediaStreamDestination();
+        src.connect(fileDestination);src.connect(fileContext.destination);
+      }
+      await fileContext.resume();if(active!==session)return;
+      session.track=fileDestination.stream.getAudioTracks()[0];
+      if(player.ended||player.currentTime>=player.duration) player.currentTime=0;
+    }
+    safeListen(session);
+  }catch(e){finish(session,e.name==='NotAllowedError'?'입력 공유가 취소되었거나 차단되었습니다. 다시 시작할 수 있습니다.':e.message);}
+}
+$('start').onclick=start;$('stop').onclick=()=>stopSession('전사를 정지했습니다.');
+player.onended=()=>{if(active?.kind==='file')stopSession('파일 재생이 끝났습니다.');};
+player.onerror=()=>{if(active?.kind==='file')finish(active,'파일을 재생할 수 없습니다. 파일 형식을 확인하세요.');};
+window.addEventListener('pagehide',()=>{if(active)finish(active,'종료');});
+selectMode('full');sourceChanged();
+</script><footer style="max-width:1100px;margin:24px auto 40px;padding:0 16px;color:#536b65;font-size:13px;text-align:center;line-height:1.7">
+<a href="index.html" style="color:inherit">← 도구 목록</a> · Juliet's Lab 통역 원음 실시간 전사기 · 버전 2026-11-26 · <a href="https://github.com/juliets-lab/interpreting-tools" target="_blank" rel="noopener" style="color:inherit">GitHub</a><br>
+© 2026 이주리애 (이화여자대학교 통역번역대학원) · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" target="_blank" rel="noopener" style="color:inherit">CC BY-NC-ND 4.0</a> — 출처 표시, 비영리, 변경 금지<br>
+PC의 Chrome·Edge에서 쓰세요. 음성 인식은 브라우저의 실시간 인식을, 번역어 표시는 선택한 엔진(Gemini·OpenAI·Chrome 내장)을 씁니다. API 키는 이 기기의 브라우저에만 저장됩니다. 프로토타입이라 일부 기능에 오류가 있을 수 있습니다.</footer>
+</body></html>
