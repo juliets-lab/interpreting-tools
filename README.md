@@ -1,5 +1,7 @@
 # Juliet's Lab · 통역 자습 도구 (Interpreting Self-Study Tools)
 
+**설계·개발: 이주리애 (이화여자대학교 통역번역대학원)** · 바로 쓰기: https://juliets-lab.github.io/interpreting-tools/
+
 통역 학습자가 혼자 연습하고 자동 피드백을 받을 수 있도록 만든 브라우저용 도구 모음입니다.
 설치 없이 웹 주소로 열어 PC와 휴대폰에서 씁니다.
 
@@ -21,7 +23,12 @@
 전사·AI 피드백에 API(Google Gemini, Anthropic Claude)를 쓰는 경우에만 해당 회사로 음성 또는 텍스트가 전송되며, API 키는 사용자의 브라우저에만 저장됩니다.
 
 ## 개발
-기능·교육 설계와 피드백 기준은 Juliet's Lab에서 정했고, 코드 작성에는 생성형 AI(Anthropic Claude)를 활용했습니다.
+기능·교육 설계와 피드백 기준은 저자(이주리애)가 정했고, 코드 작성에는 생성형 AI(Anthropic Claude)를 활용했습니다.
+
+## 인용
+이주리애 (2026). *Juliet's Lab 통역 자습 도구* (버전 2026-11-27). https://github.com/juliets-lab/interpreting-tools
+
+(GitHub 오른쪽의 ‘Cite this repository’ 버튼으로 APA·BibTeX 형식을 받을 수 있습니다.)
 
 ## 이용 조건
-라이선스는 정리 중입니다. 확정 전까지 무단 복제·수정·재배포를 금합니다. 연구·수업에 이용하려면 문의해 주세요.
+© 2026 이주리애. [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko) — 출처를 밝히면 비영리 목적으로 이용·공유할 수 있으나, **상업적 이용과 수정·변형 배포는 허용하지 않습니다.** 자세한 내용은 `LICENSE`를 보세요.

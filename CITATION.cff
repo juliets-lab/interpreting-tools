@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "이 도구를 연구나 수업에 이용했다면 아래와 같이 인용해 주세요. If you use this software, please cite it as below."
+title: "Juliet's Lab Interpreting Self-Study Tools (통역 자습 도구)"
+type: software
+authors:
+  - family-names: Lee
+    given-names: Juriae
+    affiliation: "Graduate School of Translation and Interpretation, Ewha Womans University"
+version: "2026-11-27"
+date-released: "2026-11-28"
+license: CC-BY-NC-ND-4.0
+repository-code: "https://github.com/juliets-lab/interpreting-tools"
+url: "https://juliets-lab.github.io/interpreting-tools/"
+keywords:
+  - interpreting
+  - interpreter training
+  - consecutive interpreting
+  - simultaneous interpreting
+  - sight translation
+  - shadowing
+  - automatic feedback
