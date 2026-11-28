@@ -89,12 +89,12 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;paddi
 footer a{color:inherit}
 
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.tile{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-top:6px solid var(--c);border-radius:12px;padding:16px 18px}.tile:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}.tile b{font-size:19px;color:var(--c)}.tile p{margin:6px 0 0;font-size:14.5px;color:var(--sub)}</style></head><body>
-<header class="top" style="background:#1b2230"><a class="kind" href="https://juliets-lab.github.io/" style="text-decoration:none;color:inherit">← JULIET'S LAB 홈</a> <span class="kind">자습용 · 2026-11-27</span> <span class="kind" style="background:#fbbf24;color:#1b2230">Prototype</span><h1>통역 자습 도구</h1><p>연습 방식을 고르세요. 네 도구 모두 녹음 → 자동 전사 → 포즈·필러·반복 자동 측정 → AI 내용 피드백 순서로 진행됩니다.</p></header>
+<header class="top" style="background:#1b2230"><a class="kind" href="https://juliets-lab.github.io/" style="text-decoration:none;color:inherit">← JULIET'S LAB 홈</a> <span class="kind">자습용 · 2026-11-27</span> <span class="kind" style="background:#fbbf24;color:#1b2230">Prototype</span><h1>통역 자습 도구</h1><p>연습 방식을 고르세요. 각 도구는 녹음 → 자동 전사 → 포즈·필러·반복 자동 측정 → AI 내용 피드백 순서로 진행됩니다.</p></header>
 <main><div class="tiles">
 <a class="tile" style="--c:#0f766e" href="consecutive.html"><b>순차통역</b><p>음원 파일 또는 텍스트 읽어 주기(TTS)로 구간별로 듣고 통역</p></a>
 <a class="tile" style="--c:#c2410c" href="simultaneous.html"><b>동시통역</b><p>원음과 동시에 통역 녹음, 시작 지연·EVS 추정, 원음과 맞춰 듣기</p></a>
 <a class="tile" style="--c:#3730a3" href="sight.html"><b>문장구역</b><p>자동 스크롤·점진 공개·준비 시간 설정 후 원문 보며 통역</p></a>
-<a class="tile" style="--c:#6d28d9" href="shadowing.html"><b>쉐도잉</b><p>원음 따라 말하기, 억양 곡선 비교와 빠뜨린 곳 표시</p></a>
+<div class="tile" style="--c:#9ca3af;opacity:.6;cursor:default" aria-disabled="true"><b>쉐도잉 <span style="font-size:12px;font-weight:500;background:#e5e7eb;color:#4b5563;border-radius:999px;padding:2px 8px;vertical-align:2px">준비 중</span></b><p>원음 따라 말하기, 억양 곡선 비교 — 기능을 다듬고 있습니다</p></div>
 <a class="tile" style="--c:#10634f" href="live-transcriber.html"><b>실시간 전사기</b><p>원음을 실시간으로 받아 적고 숫자·고유명사·용어를 강조, 번역어 병기 (PC 전용)</p></a>
 </div>
 <p class="notice" style="margin-top:0"><b>Prototype</b> — 연구·개발 중인 도구로 계속 업데이트됩니다. 자동 전사·측정치와 AI 피드백은 학습을 돕는 참고 자료이니, 녹음을 직접 들으며 확인해 주세요.</p>
