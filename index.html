@@ -102,7 +102,10 @@ footer a{color:inherit}
 <li>전사(받아쓰기)는 Gemini API 키(무료, aistudio.google.com)를 넣으면 가장 확실하며, 필러·반복까지 그대로 적도록 지시합니다. 키가 없으면 이 화면에서 녹음할 때 Chrome·Edge의 실시간 인식을 씁니다.</li>
 <li>포즈는 소리 크기로 따로 재므로 전사와 상관없이 측정됩니다. 전사가 틀린 곳은 ‘전사 고치기’로 바로잡으면 필러·반복이 다시 집계됩니다.</li>
 <li>AI 피드백은 ‘내 AI 창에 붙여넣기’(키 불필요) 또는 Claude·Gemini API 키 중에서 고릅니다.</li>
-<li>결과는 HTML 리포트나 세션 JSON으로 저장해 두었다가 다시 열 수 있습니다. 핵심 지표는 각 도구의 ‘내 학습 기록’에 쌓입니다.</li></ul></section>
+<li>결과는 HTML 리포트나 세션 JSON으로 저장해 두었다가 다시 열 수 있습니다. 연습 기록을 기기에 따로 쌓아 두지는 않습니다.</li>
+<li>설정과 API 키(‘키 기억’을 켠 경우)는 서버가 아니라 <b>쓰는 사람의 기기(브라우저)</b>에만 저장되어 다른 사람은 볼 수 없습니다. 학교·공용 PC에서는 Chrome 시크릿 창으로 열거나, 끝난 뒤 아래 버튼으로 지우세요.</li></ul>
+<div class="row"><button class="rec" onclick="wipeAllHub()">사용 끝 — 이 기기에서 내 흔적 모두 지우기</button></div>
+<script>function wipeAllHub(){if(!confirm('이 기기에 남은 설정과 API 키를 모두 지웁니다. 되돌릴 수 없습니다. 지울까요?'))return;try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('ipSelf.'))ks.push(k);}ks.forEach(k=>localStorage.removeItem(k));}catch(e){}alert('지웠습니다. 창을 닫아도 됩니다.');}</script></section>
 <section class="card"><h2>만든 사람 · 인용</h2><p>설계·개발: <b>이주리애</b> (이화여자대학교 통역번역대학원) · Juliet's Lab</p>
 <p class="hint">연구나 수업에서 이 도구를 썼다면 다음과 같이 인용해 주세요.<br>이주리애 (2026). <i>Juliet's Lab 통역 자습 도구</i> (버전 2026-11-27). https://github.com/juliets-lab/interpreting-tools</p>
 <p class="hint">이용 조건: <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> — 출처를 밝히면 비영리 목적으로 이용·공유할 수 있으나, 상업적 이용과 수정·변형 배포는 허용하지 않습니다. 기능·교육 설계와 피드백 기준은 저자가 정했고, 코드 작성에는 생성형 AI(Anthropic Claude)를 활용했습니다.</p></section>
