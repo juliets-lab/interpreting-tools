@@ -109,7 +109,7 @@ footer a{color:inherit}
 <div class="row"><button class="rec" onclick="wipeAllHub()">사용 끝 — 이 기기에서 내 흔적 모두 지우기</button></div>
 <script>function wipeAllHub(){if(!confirm('이 기기에 남은 설정과 API 키를 모두 지웁니다. 되돌릴 수 없습니다. 지울까요?'))return;try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('ipSelf.'))ks.push(k);}ks.forEach(k=>localStorage.removeItem(k));}catch(e){}alert('지웠습니다. 창을 닫아도 됩니다.');}</script></section>
 <section class="card"><h2>개발 배경</h2><ul>
-<li><b>순차통역·동시통역</b>: 그동안 구상해 온 통역 연습·피드백 연구에 기반합니다. 여기에는 연구책임자로 수행한 한국연구재단 일반공동연구(NRF-2021S1A5A2A03062819, 2021–2024)에서 공학 연구진과 함께 개발한 TalkTrack과, 주발명자로 참여한 관련 특허의 아이디어가 포함됩니다. 이 연구와 특허는 공동연구자·공동발명자와 함께 이룬 성과입니다.</li>
+<li><b>순차통역·동시통역</b>: 개발자의 통번역 교육 연구에 기반합니다. 여기에는 연구책임자로 수행한 한국연구재단 일반공동연구(NRF-2021S1A5A2A03062819, 2021–2024)에서 공학 연구진과 함께 개발한 TalkTrack과, 주발명자로 참여한 관련 특허의 아이디어가 포함됩니다. 이 연구와 특허는 공동연구자·공동발명자와 함께 이룬 성과입니다.</li>
 <li><b>실시간 전사기·문장구역·쉐도잉</b>: 기존 연구와 국내외 유사 도구를 살펴보고, 수업에 필요한 기능을 정리했습니다.</li></ul>
 <p>사이트 내 도구는 모두 TalkTrack이나 다른 도구의 코드·데이터를 참고하거나 사용하지 않았으며, 연구자가 수업 환경에 맞게 생성형 AI(ChatGPT, Claude)를 활용해 새로 구축했습니다.</p></section>
 <section class="card"><h2>만든 사람 · 인용</h2><p>설계·개발: <b>이주리애</b> (이화여자대학교 통역번역대학원) · JULIET'S LAB</p>
