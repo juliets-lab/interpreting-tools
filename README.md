@@ -1,4 +1,6 @@
-# Juliet's Lab · 통역 자습 도구 (Interpreting Self-Study Tools)
+# JULIET'S LAB · 통역 자습 도구 (Interpreting Self-Study Tools)
+
+홈페이지: https://juliets-lab.github.io
 
 **설계·개발: 이주리애 (이화여자대학교 통역번역대학원)** · 바로 쓰기: https://juliets-lab.github.io/interpreting-tools/
 
@@ -30,7 +32,7 @@
 다섯 도구 모두 TalkTrack이나 다른 도구의 코드·데이터를 참고하거나 사용하지 않았으며, 2026년 11월 연구자가 수업 환경에 맞게 생성형 AI(ChatGPT, Claude)를 활용해 새로 구축했습니다. 기능·교육 설계와 피드백 기준은 저자(이주리애)가 정했습니다.
 
 ## 인용
-이주리애 (2026). *Juliet's Lab 통역 자습 도구* (버전 2026-11-27). https://github.com/juliets-lab/interpreting-tools
+이주리애 (2026). *JULIET'S LAB 통역 자습 도구* (버전 2026-11-27) [Computer software]. https://juliets-lab.github.io/interpreting-tools/
 
 (GitHub 오른쪽의 ‘Cite this repository’ 버튼으로 APA·BibTeX 형식을 받을 수 있습니다.)
 
