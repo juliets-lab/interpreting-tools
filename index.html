@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>통역 자습 도구</title><style>:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2230;--sub:#5b6577;--line:#dde2ea;--soft:#eef1f5;--acc:#0f766e;--acc2:#e6f4f2;--warn:#b45309;--bad:#b91c1c;--good:#15803d;
+--f-ko:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;--f-ja:'Meiryo','MS Gothic','Hiragino Sans','Noto Sans JP',sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-ko)}
+header.top{background:var(--acc);color:#fff;padding:22px max(4vw,16px) 18px}
+header.top h1{margin:0;font-size:28px;line-height:1.2}
+header.top p{margin:6px 0 0;opacity:.9;font-size:15px;max-width:760px}
+header.top .kind{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:2px 12px;font-size:13px;margin-bottom:8px}
+main{max-width:1100px;margin:0 auto;padding:18px max(3vw,12px) 60px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0}
+section.card>h2{margin:0 0 12px;font-size:19px;display:flex;align-items:center;gap:10px}
+section.card>h2 .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-size:15px;flex:none}
+h3{font-size:16px;margin:18px 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--sub)}
+label.f>input,label.f>select,label.f>textarea{font:inherit;font-size:15px;color:var(--ink)}
+input[type=text],input[type=password],input[type=number],input[type=url],select,textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;font:inherit;font-size:15px}
+textarea{width:100%;min-height:110px;resize:vertical;line-height:1.7}
+.ja{font-family:var(--f-ja)}
+button{font:inherit;font-size:15px;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:8px;padding:8px 16px;cursor:pointer;min-height:40px}
+button.ghost{background:#fff;color:var(--acc)}
+button.mini{min-height:30px;padding:3px 10px;font-size:13px}
+button.big{font-size:17px;padding:12px 26px;min-height:50px}
+button.rec{background:var(--bad);border-color:var(--bad)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:1px}
+.hint{font-size:13.5px;color:var(--sub);margin:6px 0}
+.status{font-size:14px;color:var(--acc);min-height:1.4em;margin:6px 0}
+.status.err{color:var(--bad)}
+.pill{display:inline-block;border-radius:99px;padding:1px 10px;font-size:12.5px;background:var(--soft);color:var(--sub);white-space:nowrap}
+details.box{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#fbfcfd;margin:10px 0}
+details.box>summary{cursor:pointer;font-weight:600}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:14px;text-align:center;color:var(--sub);background:#fbfcfd}
+.drop.on{border-color:var(--acc);background:var(--acc2)}
+.wave{position:relative;height:84px;background:var(--soft);border-radius:8px;cursor:pointer;margin:6px 0}
+.wave canvas{position:absolute;inset:0;width:100%;height:100%}
+.wave .lbl{position:absolute;left:6px;top:4px;font-size:12px;color:var(--sub);pointer-events:none;background:rgba(255,255,255,.85);border-radius:4px;padding:0 6px;z-index:1}
+.meter{height:10px;background:var(--soft);border-radius:5px;overflow:hidden;width:180px}
+.meter>i{display:block;height:100%;width:0;background:var(--good);transition:width .08s}
+.bigclock{font-size:34px;font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:.5px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.metric{background:var(--soft);border-radius:8px;padding:8px 10px}
+.metric b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.metric span{font-size:12.5px;color:var(--sub)}
+.metric.warn b{color:var(--warn)}
+.tx{border:1px solid var(--line);border-radius:8px;padding:10px 12px;line-height:1.9;background:#fff;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+mark.fl{background:#fde68a;border-radius:3px;padding:0 2px}
+mark.fl.maybe{background:#fef3c7;border-bottom:2px dotted #d97706}
+mark.rp{background:#fed7aa;border-radius:3px;padding:0 2px}
+.pz{display:inline-block;background:#e0e7ff;color:#3730a3;border-radius:4px;padding:0 5px;margin:0 2px;font-size:12px;cursor:pointer;vertical-align:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:3px 12px;font-size:13px;min-height:30px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.diff del{background:#fee2e2;color:#991b1b;text-decoration:line-through;text-decoration-color:#dc2626}
+.diff ins{background:#dcfce7;color:#14532d;text-decoration:none;border-bottom:2px solid #16a34a}
+.src-miss{background:#fee2e2;border-bottom:2px solid #dc2626}
+.src-ortho{background:#e0e7ff;border-bottom:2px dotted #4f46e5}
+.src-ok{color:var(--ink)}
+.tx-extra{background:#ffedd5;border-bottom:2px solid #ea580c}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+table.t th{background:var(--soft);font-weight:600;font-size:13px}
+table.t tr.click{cursor:pointer}table.t tr.click:hover{background:#f8fafc}
+.cat{display:inline-block;border-radius:5px;padding:1px 7px;font-size:12.5px;color:#fff;white-space:nowrap}
+.scorebar{display:grid;grid-template-columns:90px 1fr 34px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.scorebar .bar{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}.scorebar .bar>i{display:block;height:100%;background:var(--acc)}
+.seg{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff}
+.seg>.hd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.seg>.hd b{font-size:16px}
+.srcbox{background:#f8fafc;border-left:4px solid var(--acc);padding:8px 12px;border-radius:4px;white-space:pre-wrap;line-height:1.85}
+audio,video{max-width:100%}
+audio{width:100%;height:40px}
+.notice{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:10px 12px;font-size:14px}
+.ok{background:#f0fdf4;border:1px solid #bbf7d0}
+.hist td,.hist th{font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.hidden{display:none!important}
+footer{color:var(--sub);font-size:12.5px;text-align:center;padding:20px}
+button kbd{background:transparent;color:inherit;border-color:currentColor;opacity:.8}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:12px;background:#fff}
+@media(max-width:600px){header.top h1{font-size:22px}section.card{padding:14px}.bigclock{font-size:26px}}
+
+#segList textarea{min-height:56px}
+
+@media (hover:none){kbd{display:none}}
+@media (pointer:coarse){button{min-height:46px}button.mini{min-height:38px;padding:6px 12px}.chip{min-height:38px}}
+@media (max-width:600px){main{padding:10px 8px 40px}.row{gap:8px}button.big{width:100%}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.bigclock{font-size:24px}}
+footer a{color:inherit}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.tile{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-top:6px solid var(--c);border-radius:12px;padding:16px 18px}.tile:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}.tile b{font-size:19px;color:var(--c)}.tile p{margin:6px 0 0;font-size:14.5px;color:var(--sub)}</style></head><body>
+<header class="top" style="background:#1b2230"><span class="kind">Juliet's Lab · 자습용 · 2026-11-27</span><h1>통역 자습 도구</h1><p>연습 방식을 고르세요. 네 도구 모두 녹음 → 자동 전사 → 포즈·필러·반복 자동 측정 → AI 내용 피드백·오토 포스트에디팅 순서로 진행됩니다.</p></header>
+<main><div class="tiles">
+<a class="tile" style="--c:#0f766e" href="'+NAMES['cons']+'"><b>순차통역</b><p>음원 파일 또는 텍스트 읽어 주기(TTS)로 구간별로 듣고 통역</p></a>
+<a class="tile" style="--c:#c2410c" href="'+NAMES['sim']+'"><b>동시통역</b><p>원음과 동시에 통역 녹음, 시작 지연·EVS 추정, 원음과 맞춰 듣기</p></a>
+<a class="tile" style="--c:#3730a3" href="'+NAMES['sight']+'"><b>문장구역</b><p>자동 스크롤·점진 공개·준비 시간 설정 후 원문 보며 통역</p></a>
+<a class="tile" style="--c:#6d28d9" href="'+NAMES['shadow']+'"><b>쉐도잉</b><p>원음 따라 말하기, 억양 곡선 비교와 빠뜨린 곳 표시</p></a>
+</div>
+<section class="card"><h2>처음 쓰기 전에</h2><ul>
+<li>PC는 Chrome 또는 Edge에서 여세요. 마이크 사용을 허용하고 헤드폰을 쓰세요.</li>
+<li>휴대폰에서도 쓸 수 있습니다. 다만 휴대폰에서는 실시간 받아쓰기가 되지 않아, 전사를 하려면 설정에 Gemini API 키(무료, aistudio.google.com)를 넣어야 합니다. 유선 이어폰을 권합니다.</li>
+<li>전사(받아쓰기)는 Gemini API 키(무료, aistudio.google.com)를 넣으면 가장 확실하며, 필러·반복까지 그대로 적도록 지시합니다. 키가 없으면 이 화면에서 녹음할 때 Chrome·Edge의 실시간 인식을 씁니다.</li>
+<li>포즈는 소리 크기로 따로 재므로 전사와 상관없이 측정됩니다. 전사가 틀린 곳은 ‘전사 고치기’로 바로잡으면 필러·반복이 다시 집계됩니다.</li>
+<li>AI 피드백은 ‘내 AI 창에 붙여넣기’(키 불필요) 또는 Claude·Gemini API 키 중에서 고릅니다.</li>
+<li>결과는 HTML 리포트나 세션 JSON으로 저장해 두었다가 다시 열 수 있습니다. 핵심 지표는 각 도구의 ‘내 학습 기록’에 쌓입니다.</li></ul></section></main></body></html>
