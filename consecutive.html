@@ -528,9 +528,10 @@ async function transcribeAny(src,lang,say,an,live,onText){
   const e0=CFG.asrEngine||'auto';
   let order;
   if(e0==='auto')order=[live&&live.text?'live':null,CFG.geminiKey?'gemini':null,IS_MOBILE?null:'media'].filter(Boolean);
-  if(!order.length)throw new Error('휴대폰에서는 전사에 Gemini API 키가 필요합니다. 1단계 ‘설정’에 키를 넣거나 ‘전사 고치기’로 직접 입력하세요');
-  else if(e0==='live')order=[live&&live.text?'live':null,'media'].filter(Boolean);
-  else order=[e0];
+  else if(e0==='live')order=[live&&live.text?'live':null,IS_MOBILE?null:'media'].filter(Boolean);
+  else if(e0==='gemini')order=['gemini'];
+  else order=[live&&live.text?'live':null,CFG.geminiKey?'gemini':null,IS_MOBILE?null:'media'].filter(Boolean);
+  if(!order.length)throw new Error(IS_MOBILE?'휴대폰에서는 전사에 Gemini API 키가 필요합니다. 1단계 ‘설정’에 키를 넣거나 ‘전사 고치기’로 직접 입력하세요':'전사할 방법이 없습니다. 설정에 Gemini 키를 넣거나 ‘전사 고치기’로 직접 입력하세요');
   const errs=[];
   for(const e of order){
     try{
