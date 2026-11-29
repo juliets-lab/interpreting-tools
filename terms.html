@@ -802,7 +802,7 @@ const IN_APP=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|; wv\)|DaumApps|
 const IS_ANDROID=/Android/i.test(navigator.userAgent);
 function chromeOpenURL(){return 'intent://'+location.href.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';}
 function ttsUnsupportedMsg(){return IN_APP?'카카오톡 등 앱 안에서 연 화면에서는 읽어 주기가 되지 않습니다. 위 안내의 ‘Chrome으로 열기’를 누르거나, 메뉴(⋮)에서 ‘다른 브라우저로 열기’를 고르세요.':'이 브라우저는 읽어 주기를 지원하지 않습니다. '+(IS_ANDROID?'Chrome 앱':'Chrome·Edge·Safari')+'에서 열어 주세요.';}
-(function mobileBanner(){if(IN_APP||!IS_MOBILE||(typeof MODE!=='undefined'&&MODE==='terms'))return;const show=()=>{if(document.getElementById('mobNote'))return;const d=document.createElement('div');d.id='mobNote';
+(function mobileBanner(){if(IN_APP||!IS_MOBILE||(typeof MODE!=='undefined'&&(MODE==='terms'||MODE==='nums')))return;const show=()=>{if(document.getElementById('mobNote'))return;const d=document.createElement('div');d.id='mobNote';
 d.style.cssText='background:#e0f2fe;color:#075985;border-bottom:1px solid #7dd3fc;padding:10px 14px;font-size:14px;line-height:1.5';
 d.innerHTML='<b>현재는 PC(Chrome·Edge)용입니다.</b> 휴대폰에서는 녹음은 되지만 전사와 AI 피드백이 되지 않습니다. (설정에 Gemini API 키를 넣으면 휴대폰에서도 전사됩니다.)';
 document.body.insertBefore(d,document.body.firstChild);};if(document.body)show();else addEventListener('DOMContentLoaded',show);})();
