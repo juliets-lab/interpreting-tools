@@ -9,6 +9,14 @@ authors:
     affiliation: "Graduate School of Translation and Interpretation, Ewha Womans University"
 version: "2026-11-29"
 date-released: "2026-11-29"
+doi: "10.5281/zenodo.24651163"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24651163"
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.24651164"
+    description: "Version 2026-11-29"
 license: CC-BY-NC-ND-4.0
 abstract: >-
   Browser-based tools for interpreter training and computer-assisted
