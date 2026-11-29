@@ -7,9 +7,24 @@ authors:
     given-names: Juriae
     orcid: "https://orcid.org/0000-0003-1030-4385"
     affiliation: "Graduate School of Translation and Interpretation, Ewha Womans University"
-version: "2026-11-27"
-date-released: "2026-11-28"
+version: "2026-11-29"
+date-released: "2026-11-29"
 license: CC-BY-NC-ND-4.0
+abstract: >-
+  Browser-based tools for interpreter training and computer-assisted
+  interpreting (CAI), designed by Juriae Lee (Graduate School of Translation
+  and Interpretation, Ewha Womans University). Interpreter training tools:
+  consecutive, simultaneous and sight interpreting practice with recording,
+  automatic transcription, automatic measurement of pauses, fillers and
+  repetitions, and AI content feedback; terminology flashcards (nouns, verbs,
+  idioms) generated from a source text; and number interpreting practice
+  (units, decimals, large numbers, currencies). CAI tool: a live transcriber
+  that highlights numbers, proper nouns and terms. The tools run in the
+  browser without installation; recordings stay on the user's device
+  unless the user chooses an external AI API for transcription or feedback.
+  Code was written with the assistance of generative AI (ChatGPT,
+  Claude); functional and pedagogical design and feedback criteria are by
+  the author. Prototype.
 repository-code: "https://github.com/juliets-lab/interpreting-tools"
 url: "https://juliets-lab.github.io/interpreting-tools/"
 keywords:
@@ -20,3 +35,6 @@ keywords:
   - sight translation
   - shadowing
   - automatic feedback
+  - terminology
+  - numbers
+  - computer-assisted interpreting
