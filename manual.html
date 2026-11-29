@@ -1,0 +1,400 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>사용설명서 · 통역 연습 및 보조 도구</title><style>:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2230;--sub:#5b6577;--line:#dde2ea;--soft:#eef1f5;--acc:#0f766e;--acc2:#e6f4f2;--warn:#b45309;--bad:#b91c1c;--good:#15803d;
+--f-ko:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;--f-ja:'Meiryo','MS Gothic','Hiragino Sans','Noto Sans JP',sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-ko)}
+header.top{background:var(--acc);color:#fff;padding:22px max(4vw,16px) 18px}
+header.top h1{margin:0;font-size:28px;line-height:1.2}
+header.top p{margin:6px 0 0;opacity:.9;font-size:15px;max-width:760px}
+header.top .kind{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:2px 12px;font-size:13px;margin-bottom:8px}
+main{max-width:1100px;margin:0 auto;padding:18px max(3vw,12px) 60px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0}
+section.card>h2{margin:0 0 12px;font-size:19px;display:flex;align-items:center;gap:10px}
+section.card>h2 .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-size:15px;flex:none}
+h3{font-size:16px;margin:18px 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--sub)}
+label.f>input,label.f>select,label.f>textarea{font:inherit;font-size:15px;color:var(--ink)}
+input[type=text],input[type=password],input[type=number],input[type=url],select,textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;font:inherit;font-size:15px}
+textarea{width:100%;min-height:110px;resize:vertical;line-height:1.7}
+.ja{font-family:var(--f-ja)}
+button{font:inherit;font-size:15px;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:8px;padding:8px 16px;cursor:pointer;min-height:40px}
+button.ghost{background:#fff;color:var(--acc)}
+button.mini{min-height:30px;padding:3px 10px;font-size:13px}
+button.big{font-size:17px;padding:12px 26px;min-height:50px}
+button.rec{background:var(--bad);border-color:var(--bad)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:1px}
+.hint{font-size:13.5px;color:var(--sub);margin:6px 0}
+.status{font-size:14px;color:var(--acc);min-height:1.4em;margin:6px 0}
+.status.err{color:var(--bad)}
+.pill{display:inline-block;border-radius:99px;padding:1px 10px;font-size:12.5px;background:var(--soft);color:var(--sub);white-space:nowrap}
+details.box{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#fbfcfd;margin:10px 0}
+details.box>summary{cursor:pointer;font-weight:600}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:14px;text-align:center;color:var(--sub);background:#fbfcfd}
+.drop.on{border-color:var(--acc);background:var(--acc2)}
+.wave{position:relative;height:84px;background:var(--soft);border-radius:8px;cursor:pointer;margin:6px 0}
+.wave canvas{position:absolute;inset:0;width:100%;height:100%}
+.wave .lbl{position:absolute;left:6px;top:4px;font-size:12px;color:var(--sub);pointer-events:none;background:rgba(255,255,255,.85);border-radius:4px;padding:0 6px;z-index:1}
+.meter{height:10px;background:var(--soft);border-radius:5px;overflow:hidden;width:180px}
+.meter>i{display:block;height:100%;width:0;background:var(--good);transition:width .08s}
+.bigclock{font-size:34px;font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:.5px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.metric{background:var(--soft);border-radius:8px;padding:8px 10px}
+.metric b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.metric span{font-size:12.5px;color:var(--sub)}
+.metric.warn b{color:var(--warn)}
+.tx{border:1px solid var(--line);border-radius:8px;padding:10px 12px;line-height:1.9;background:#fff;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+mark.fl{background:#fde68a;border-radius:3px;padding:0 2px}
+mark.fl.maybe{background:#fef3c7;border-bottom:2px dotted #d97706}
+mark.rp{background:#fed7aa;border-radius:3px;padding:0 2px}
+.pz{display:inline-block;background:#e0e7ff;color:#3730a3;border-radius:4px;padding:0 5px;margin:0 2px;font-size:12px;cursor:pointer;vertical-align:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:3px 12px;font-size:13px;min-height:30px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.diff del{background:#fee2e2;color:#991b1b;text-decoration:line-through;text-decoration-color:#dc2626}
+.diff ins{background:#dcfce7;color:#14532d;text-decoration:none;border-bottom:2px solid #16a34a}
+.src-miss{background:#fee2e2;border-bottom:2px solid #dc2626}
+.src-ortho{background:#e0e7ff;border-bottom:2px dotted #4f46e5}
+.src-ok{color:var(--ink)}
+.tx-extra{background:#ffedd5;border-bottom:2px solid #ea580c}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+table.t th{background:var(--soft);font-weight:600;font-size:13px}
+table.t tr.click{cursor:pointer}table.t tr.click:hover{background:#f8fafc}
+.cat{display:inline-block;border-radius:5px;padding:1px 7px;font-size:12.5px;color:#fff;white-space:nowrap}
+.scorebar{display:grid;grid-template-columns:90px 1fr 34px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.scorebar .bar{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}.scorebar .bar>i{display:block;height:100%;background:var(--acc)}
+.seg{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff}
+.seg>.hd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.seg>.hd b{font-size:16px}
+.srcbox{background:#f8fafc;border-left:4px solid var(--acc);padding:8px 12px;border-radius:4px;white-space:pre-wrap;line-height:1.85}
+audio,video{max-width:100%}
+audio{width:100%;height:40px}
+.notice{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:10px 12px;font-size:14px}
+.ok{background:#f0fdf4;border:1px solid #bbf7d0}
+.hist td,.hist th{font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.hidden{display:none!important}
+footer{color:var(--sub);font-size:12.5px;text-align:center;padding:20px}
+button kbd{background:transparent;color:inherit;border-color:currentColor;opacity:.8}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:12px;background:#fff}
+@media(max-width:600px){header.top h1{font-size:22px}section.card{padding:14px}.bigclock{font-size:26px}}
+
+#segList textarea{min-height:56px}
+
+@media (hover:none){kbd{display:none}}
+@media (pointer:coarse){button{min-height:46px}button.mini{min-height:38px;padding:6px 12px}.chip{min-height:38px}}
+@media (max-width:600px){main{padding:10px 8px 40px}.row{gap:8px}button.big{width:100%}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.bigclock{font-size:24px}}
+footer a{color:inherit}
+
+.man{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 28px 24px;line-height:1.75}.man h2{font-size:22px;margin:34px 0 8px;padding-top:14px;border-top:2px solid var(--line);scroll-margin-top:12px}.man h2:first-of-type{border-top:0}.man h3{font-size:17px;margin:20px 0 6px}.man li{margin:3px 0}.man blockquote{margin:10px 0;padding:8px 14px;background:#fff7ed;border-left:4px solid #f59e0b;border-radius:6px}.man blockquote p{margin:0}.man code{background:#f3f4f6;padding:1px 5px;border-radius:4px}.man .open a{display:inline-block;background:#e6f4f2;color:#0f766e;text-decoration:none;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}.man hr{border:0;border-top:1px solid var(--line);margin:28px 0 10px}
+@media print{header.top,footer,.man .open{display:none}.man{border:0;padding:0}.man h2{break-after:avoid}.man h3{break-after:avoid}}</style></head><body>
+<header class="top" style="background:#1b2230"><a class="kind" href="index.html" style="text-decoration:none;color:inherit">← 도구 목록</a> <span class="kind">버전 2026-11-29</span><h1>사용설명서</h1><p>JULIET'S LAB 통역 연습 및 보조 도구 · 학생용 사용법과 교수자용 활용 방법</p></header>
+<main><article class="man">
+<p>이 설명서는 JULIET'S LAB 통역 연습 및 보조 도구 6가지의 사용법을 정리한 것입니다. 앞부분은 처음 쓰는 학생을 위한 사용법이고, 마지막에 교수자용 활용 방법을 덧붙였습니다.</p>
+<ul>
+<li><strong>통역 연습 도구:</strong> <a href="#cons">순차통역</a> · <a href="#sim">동시통역</a> · <a href="#sight">문장구역</a> · <a href="#terms">전문용어 연습</a> · <a href="#nums">숫자 연습</a></li>
+<li><strong>통역 보조 도구(CAI):</strong> <a href="#live">실시간 전사기</a></li>
+<li><a href="#teacher">교수자용 활용 방법</a> · <a href="#trouble">문제가 생겼을 때</a></li>
+</ul>
+<h2 id="common">시작하기 전에 (모든 도구 공통)</h2>
+
+<h3>준비물</h3>
+<ul>
+<li><strong>PC의 Chrome 또는 Edge</strong> 브라우저를 쓰세요. 순차통역·동시통역·문장구역·실시간 전사기는 현재 PC에서만 제대로 동작합니다. 전문용어·숫자 연습은 휴대폰 Chrome·Safari에서도 쓸 수 있습니다.</li>
+<li><strong>헤드폰</strong>을 쓰세요. 스피커로 들으면 원음이 함께 녹음되어 분석이 부정확해집니다.</li>
+<li>처음 녹음할 때 브라우저가 <strong>마이크 사용 허용</strong>을 물으면 ‘허용’을 누르세요.</li>
+<li>카카오톡 등 앱 안에서 링크를 열면 읽어 주기·녹음이 되지 않을 수 있습니다. 화면 위에 안내가 뜨면 Chrome(또는 Safari)으로 다시 여세요.</li>
+</ul>
+<h3>화면 구성</h3>
+<p>순차통역·동시통역·문장구역은 모두 세 단계로 되어 있습니다.</p>
+<ol>
+<li><strong>연습 자료</strong> — 원문(음원 파일 또는 텍스트)과 언어를 정합니다.</li>
+<li><strong>연습</strong> — ‘연습 시작’을 누르고 통역합니다. 내 통역이 녹음됩니다.</li>
+<li><strong>결과와 자동 피드백</strong> — 녹음이 글자로 바뀌고(전사), 포즈·필러·반복이 자동으로 표시됩니다. 원하면 AI 내용 피드백을 받습니다.</li>
+</ol>
+<h3>전사(받아쓰기) 방법</h3>
+<p>‘설정 — 음성 전사 · AI 피드백’을 열면 전사 방법을 고를 수 있습니다.</p>
+<ul>
+<li><strong>자동(기본값):</strong> API 키가 없어도 Chrome·Edge의 실시간 인식으로 받아 적습니다.</li>
+<li><strong>Gemini만:</strong> Gemini API 키를 넣으면 “어, 음” 같은 필러와 반복까지 그대로 적습니다. 필러를 정확히 세고 싶을 때 권합니다. 키는 aistudio.google.com에서 무료로 받을 수 있고, ‘Gemini 키 시험’으로 바로 확인할 수 있습니다.</li>
+<li>포즈는 전사와 상관없이 소리 크기로 따로 잽니다.</li>
+<li>전사가 틀린 곳은 결과 화면의 <strong>‘전사 고치기’</strong>로 바로잡으세요. 필러·반복이 다시 집계됩니다.</li>
+</ul>
+<h3>AI 내용 피드백 받는 법 (키 없이)</h3>
+<p>기본값은 <strong>‘내 AI 창에 붙여넣기’</strong>입니다. API 키 없이, 평소 쓰는 ChatGPT·Claude·Gemini 창을 이용합니다.</p>
+<ol>
+<li>결과 화면에서 <strong>‘AI 내용 피드백·오토 포스트에디팅’</strong>을 누릅니다.</li>
+<li><strong>‘채점 지시문 복사’</strong>를 누릅니다.</li>
+<li>내 AI 창(ChatGPT 등)에 붙여 넣고 보냅니다.</li>
+<li>AI의 답을 전부 복사해 도구의 입력란에 붙여 넣고 <strong>‘피드백 받기’</strong>를 누릅니다.</li>
+</ol>
+<p>설정에서 사용 방식을 ‘Claude API’나 ‘Gemini API’로 바꾸고 키를 넣으면 버튼 하나로 바로 받을 수 있습니다. 이때는 녹음이나 텍스트가 해당 회사(Google·Anthropic)로 전송됩니다.</p>
+<p>피드백은 누락·오역·표현·문법·첨가·숫자·고유명사로 나눠 지적합니다. 음성인식이 잘못 적은 것으로 보이는 차이는 <strong>‘인식오류의심’</strong>으로 따로 두고 집계에서 뺍니다. 함께 나오는 점수(1~5)는 AI가 추정한 참고용입니다.</p>
+<h3>결과 저장과 다시 보기</h3>
+<ul>
+<li><strong>결과 리포트 저장 (HTML):</strong> 결과 화면을 파일 하나로 저장합니다. 과제로 제출하거나 나중에 브라우저로 열어 볼 수 있습니다.</li>
+<li><strong>세션 저장 (JSON):</strong> 녹음·전사·피드백을 통째로 저장합니다. 나중에 화면 아래 <strong>‘저장한 세션 다시 열기’</strong>로 불러오면 그대로 다시 볼 수 있습니다.</li>
+<li>이 도구는 연습 기록을 기기에 따로 쌓아 두지 않습니다. 남기고 싶은 결과는 꼭 파일로 저장하세요.</li>
+</ul>
+<h3>공용 PC에서 쓴 뒤</h3>
+<p>학교·공용 PC에서 썼다면 끝나고 화면 아래 <strong>‘사용 끝 — 이 기기에서 내 흔적 모두 지우기’</strong>를 누르세요. 설정, API 키, 전문용어 카드, 화면의 녹음·결과가 모두 지워집니다. Chrome 시크릿 창으로 여는 방법도 있습니다. 설정과 API 키(‘키 기억’을 켠 경우)는 서버가 아니라 쓰는 사람의 브라우저에만 저장됩니다.</p>
+<h2 id="cons">1. 순차통역</h2><p class="open"><a href="consecutive.html">이 도구 열기 →</a></p>
+
+<p>원문을 구간별로 듣고 노트테이킹한 뒤, 구간이 끝나면 신호음 다음에 통역합니다. 구간마다 통역 시작까지 걸린 시간·포즈·필러·반복을 잽니다.</p>
+<h3>① 자료 준비 — 두 가지 방법</h3>
+<p><strong>가. 음원 파일로 연습</strong></p>
+<ol>
+<li>자료 이름, 원문 언어, 통역 언어를 고릅니다.</li>
+<li><strong>‘음원 파일로 연습’</strong> → <strong>‘파일 선택’</strong>으로 음성·영상 파일을 엽니다.</li>
+<li>구간을 나눕니다.<ul>
+<li>재생(<strong>P</strong> 키 또는 ▶)하면서 끊고 싶은 곳에서 <strong>‘여기서 자르기’(S 키)</strong>를 누릅니다.</li>
+<li>또는 목표 구간 길이(초)를 정하고 <strong>‘포즈 기준 자동 분할 제안’</strong>을 누릅니다.</li>
+<li>파형의 빨간 선이 자르는 곳입니다. 잘못 잘랐으면 ‘자른 곳 모두 지우기’로 다시 합니다.</li>
+</ul>
+</li>
+<li>(선택) 구간별 원문을 넣으면 AI 내용 피드백을 받을 수 있습니다.<ul>
+<li><strong>‘전체 원문 붙여 넣어 나누기’</strong>: 빈 줄(엔터 두 번)로 단락을 나눠 붙여 넣으면 단락 순서대로 구간에 들어갑니다.</li>
+<li><strong>‘원음에서 구간 원문 받아 적기 (Gemini)’</strong>: Gemini 키가 있으면 원음을 받아 적어 채웁니다.</li>
+</ul>
+</li>
+</ol>
+<p><strong>나. 텍스트를 읽어 주기 (TTS, 무료)</strong></p>
+<ol>
+<li><strong>‘텍스트를 읽어 주기’</strong>를 누르고 사설·연설문 같은 원문을 붙여 넣습니다.</li>
+<li>끊을 곳을 정합니다. 커서를 두고 <strong>‘커서 위치에서 나누기 ( // )’</strong>를 누르거나, <strong>‘문단마다 나누기’</strong>, ‘문장마다 나누기’를 씁니다.</li>
+<li>읽는 음성과 읽기 속도를 고르고 <strong>‘처음 두 문장 들어 보기’</strong>로 확인합니다.</li>
+<li><strong>‘이 텍스트로 구간 만들기’</strong>를 누릅니다. 원문이 이미 있으니 AI 내용 피드백도 바로 받을 수 있습니다.</li>
+</ol>
+<blockquote>
+<p>일본어 등의 음성이 없다고 나오면 Microsoft Edge로 여세요. 자연스러운 음성을 무료로 쓸 수 있습니다.</p>
+</blockquote>
+<h3>② 연습 설정 (선택)</h3>
+<p>‘연습 설정’에서 바꿀 수 있습니다.</p>
+<ul>
+<li>통역 전에 구간 다시 듣기 허용</li>
+<li>통역 끝나면 다음 구간 자동 재생</li>
+<li>연습 중 영상 가리기(소리만)</li>
+<li>연습 중 내 말 실시간 전사 보기</li>
+<li>포즈 기준(몇 초 이상 무음을 포즈로 볼지, 기본 1초)</li>
+</ul>
+<h3>③ 연습</h3>
+<ol>
+<li><strong>‘연습 시작’</strong>을 누릅니다.</li>
+<li>구간을 들으며 노트테이킹합니다.</li>
+<li>구간이 끝나면 신호음이 나고 녹음이 시작됩니다. 통역합니다.</li>
+<li>통역을 마치면 <strong>Space</strong>를 누릅니다. 다음 구간으로 넘어갑니다.</li>
+<li>중간에 그만두려면 ‘연습 중단’을 누릅니다.</li>
+</ol>
+<h3>④ 결과 보기</h3>
+<ul>
+<li><strong>구간별 요약 표:</strong> 원문 길이, 통역 길이, 통역 시작까지 걸린 시간, 포즈 수, 최장 포즈, 필러, 반복·말 고침. 행을 누르면 그 구간으로 갑니다.</li>
+<li><strong>구간별 전사:</strong> 노란색 = 필러, 점선 = 필러 가능성, 주황색 = 반복·말 고침.</li>
+<li><strong>포즈 위치:</strong> 누르면 그 부분의 내 녹음을 들을 수 있습니다.</li>
+<li>원문이 있으면 <strong>AI 내용 피드백</strong>을 받습니다(<a href="#common">받는 법</a> 참고).</li>
+</ul>
+<h2 id="sim">2. 동시통역</h2><p class="open"><a href="simultaneous.html">이 도구 열기 →</a></p>
+
+<p>원음을 들으면서 동시에 통역하고 녹음합니다. 끝나면 원음과 내 통역을 맞춰 들으며 지연(EVS)을 확인할 수 있습니다.</p>
+<h3>① 자료 준비</h3>
+<p><strong>가. 음원 파일로 연습</strong></p>
+<ol>
+<li>자료 이름, 원문 언어, 통역 언어를 고릅니다.</li>
+<li><strong>‘음원 파일로 연습’</strong> → <strong>‘파일 선택’</strong>으로 음성·영상 파일을 엽니다.</li>
+<li>(선택) 내용 피드백을 받으려면 원문 텍스트가 필요합니다. 원문을 붙여 넣거나 <strong>‘텍스트 파일 불러오기’</strong>를 씁니다. 원문이 없으면 연습 후 <strong>‘원음에서 원문 받아 적기’</strong>로 채울 수 있습니다.</li>
+</ol>
+<p><strong>나. 텍스트를 읽어 주기 (TTS, 무료)</strong></p>
+<ol>
+<li><strong>‘텍스트를 읽어 주기’</strong>를 누르고 원문을 붙여 넣습니다.</li>
+<li>읽는 음성·속도를 고르고 ‘처음 두 문장 들어 보기’로 확인합니다.</li>
+<li><strong>‘이 텍스트로 연습 준비’</strong>를 누릅니다. 브라우저가 쉬지 않고 읽어 주고, 그동안 통역이 녹음됩니다.</li>
+</ol>
+<h3>② 연습 설정 (선택)</h3>
+<ul>
+<li>원음 재생 속도(0.8~1.2배)</li>
+<li>시작 전 카운트다운(없음·1초·3초, 기본 1초)</li>
+<li>원음이 끝나면 3초 뒤 자동 종료</li>
+<li>연습 중 원문 보이기(원고 있는 동시통역 연습)</li>
+<li>연습 중 내 말 실시간 전사 보기, 포즈 기준</li>
+</ul>
+<h3>③ 연습</h3>
+<ol>
+<li>헤드폰을 쓰고 <strong>‘연습 시작’</strong>을 누릅니다.</li>
+<li>녹음이 켜지고 카운트다운 뒤 원음이 나옵니다. 들으면서 통역합니다.</li>
+<li>끝나면 <strong>‘끝내기’(Esc)</strong>를 누릅니다. ‘원음이 끝나면 자동 종료’를 켜 두었다면 저절로 끝납니다.</li>
+</ol>
+<h3>④ 결과 보기</h3>
+<ul>
+<li>내 통역 전사, 포즈·필러·반복, 시작 지연과 <strong>평균 지연(EVS) 추정</strong>(참고용)</li>
+<li><strong>원음과 내 통역 맞춰 듣기:</strong> ‘처음부터 함께 재생’으로 원음과 내 통역을 겹쳐 들을 수 있습니다. 음원 파일로 연습했을 때 쓸 수 있습니다.</li>
+<li><strong>‘↺ 같은 자료로 처음부터 다시 하기’</strong>로 바로 재도전할 수 있습니다.</li>
+<li>원문이 있으면 <strong>AI 내용 피드백</strong>을 받습니다.</li>
+</ul>
+<h2 id="sight">3. 문장구역</h2><p class="open"><a href="sight.html">이 도구 열기 →</a></p>
+
+<p>원문을 눈으로 보면서 소리 내어 통역합니다. 원문이 흘러가는 속도와 준비 시간을 정해 압박을 조절할 수 있습니다.</p>
+<h3>① 자료 준비</h3>
+<ol>
+<li>자료 이름, 원문 언어, 통역 언어를 고릅니다.</li>
+<li>원문을 입력란에 붙여 넣거나 <strong>‘파일 선택’</strong>으로 텍스트 파일(.txt)을 엽니다.</li>
+</ol>
+<h3>② 연습 설정</h3>
+<ul>
+<li><strong>준비 시간:</strong> 없음·30초·1분·2분·3분. ‘준비 시간에 원문 보기’를 켜면 미리 읽을 수 있습니다.</li>
+<li><strong>원문 표시 방식</strong><ul>
+<li>자동 스크롤: 원문이 위로 흐릅니다. 속도(글자/분)를 정합니다.</li>
+<li>전체 한 번에 표시: 직접 스크롤하며 읽습니다.</li>
+<li>앞에서부터 일정 속도로 공개: 정해진 속도로 글자가 나타납니다(속도 압박 연습). 처음 보이는 글자 수를 정할 수 있습니다.</li>
+</ul>
+</li>
+<li>제한 시간(초, 0이면 없음), 글자 크기</li>
+<li>연습 중 내 말 실시간 전사 보기, 포즈 기준</li>
+</ul>
+<h3>③ 연습</h3>
+<ol>
+<li><strong>‘연습 시작’</strong>을 누릅니다.</li>
+<li>준비 시간이 있으면 원문을 읽어 둡니다. 일찍 시작하려면 <strong>‘준비 끝, 바로 시작’</strong>.</li>
+<li>신호음과 함께 녹음이 시작됩니다. 원문을 보며 소리 내어 통역합니다.</li>
+<li>끝나면 <strong>‘끝내기’(Esc)</strong>. 제한 시간을 정했다면 저절로 끝납니다.</li>
+</ol>
+<h3>④ 결과 보기</h3>
+<p>전사, 포즈·필러·반복이 표시되고, 원문이 있으니 바로 <strong>AI 내용 피드백</strong>을 받을 수 있습니다.</p>
+<h2 id="terms">4. 전문용어 연습</h2><p class="open"><a href="terms.html">이 도구 열기 →</a></p>
+
+<p>기사·연설문 같은 원문을 넣으면 AI가 명사·동사·관용구를 골라 플래시카드를 만듭니다. 카드를 듣고 바로 옮겨 말하는 연습을 합니다. 녹음은 하지 않습니다.</p>
+<h3>① 카드 만들기</h3>
+<ol>
+<li>자료 이름, 원문 언어, 번역 언어, 분류별 최대 개수를 정합니다.</li>
+<li>원문을 붙여 넣거나 <strong>‘텍스트 파일 불러오기’</strong>를 씁니다.</li>
+<li><strong>‘명사·동사·관용구 카드 만들기’</strong>를 누릅니다.</li>
+<li>
+<p>키 없이 쓰는 경우(기본값):</p>
+<ol>
+<li><strong>‘지시문 복사’</strong>를 누릅니다.</li>
+<li>내 AI 창(ChatGPT·Claude·Gemini)에 붙여 넣고 보냅니다.</li>
+<li>AI의 답을 전부 복사해 입력란에 붙여 넣고 <strong>‘카드 불러오기’</strong>를 누릅니다.</li>
+</ol>
+<p>‘설정 — AI로 카드 만들기’에서 ‘카드를 만들 AI’를 Gemini나 Claude로 바꾸고 키를 넣으면 버튼 하나로 바로 만들어집니다.</p>
+</li>
+<li>
+<p>전에 저장한 카드가 있으면 <strong>‘저장한 카드 파일 열기’</strong>로 바로 불러올 수 있습니다.</p>
+</li>
+</ol>
+<h3>② 카드 확인·고치기</h3>
+<p>AI가 고른 카드는 틀릴 수 있습니다. ‘카드 고치기 · 저장’ 표에서 표현·읽기·번역어·메모를 확인하고 고치거나 지우세요. <strong>‘카드 추가’</strong>로 직접 넣을 수도 있습니다. 고친 내용은 바로 연습에 반영됩니다.</p>
+<h3>③ 플래시카드 연습</h3>
+<ol>
+<li>분류(전체·명사·동사·관용구)와 방향(원어 → 번역어, 번역어 → 원어)을 고릅니다. ‘섞기’, ‘읽기 표시’를 켜고 끌 수 있습니다.</li>
+<li><strong>‘▶ 시작’</strong>을 누릅니다.</li>
+<li><strong>자동으로 넘기기(기본값):</strong> 카드를 읽어 주면 바로 소리 내어 옮겨 말합니다. 잠시 뒤 정답이 나오고 다음 카드로 넘어갑니다.<ul>
+<li>‘정답까지(초)’, ‘정답 보여 주는 시간(초)’, 읽기 속도를 바꿀 수 있습니다.</li>
+<li>기다리지 않고 정답을 보려면 카드를 누릅니다.</li>
+<li>몰랐던 카드는 <strong>‘← 다시 볼래요’</strong>를 누르세요. 다시 볼 목록에 들어갑니다. 그냥 넘어간 카드는 ‘알아요’로 셉니다.</li>
+</ul>
+</li>
+<li>자동 넘기기를 끄면 직접 넘깁니다. 키보드: Space 뒤집기 · → 알아요 · ← 다시 볼래요 · Enter 듣기.</li>
+<li>한 바퀴가 끝나면 <strong>‘다시 볼 것만 한 번 더’</strong> 또는 ‘처음부터’를 고릅니다.</li>
+</ol>
+<h3>④ 저장</h3>
+<ul>
+<li><strong>카드 파일 저장 (JSON):</strong> 다시 열거나 다른 사람에게 나눠 줄 수 있습니다.</li>
+<li><strong>엑셀용 저장 (CSV):</strong> 엑셀에서 용어집으로 볼 수 있습니다.</li>
+<li>마지막으로 만든 카드 한 벌은 브라우저에 남아, 다시 열면 이어서 쓸 수 있습니다.</li>
+</ul>
+<h2 id="nums">5. 숫자 연습</h2><p class="open"><a href="numbers.html">이 도구 열기 →</a></p>
+
+<p>단위·소수점·큰 수가 섞인 숫자를 듣고 바로 옮겨 말합니다. 문제는 매번 무작위로 만들어집니다. 녹음은 하지 않습니다.</p>
+<h3>① 설정</h3>
+<ol>
+<li><strong>들려줄 언어</strong>와 <strong>옮겨 말할 언어</strong>를 고릅니다. 프랑스어를 고르면 유로가 자동으로 켜집니다.</li>
+<li>문제 수(10·20·30·50)를 고릅니다.</li>
+<li><strong>숫자 종류</strong>를 고릅니다: 보통 수(11~9,999), 큰 수(만·억·조 / million·billion), 소수점, 퍼센트, 통화 단위(원·엔·달러·위안·유로).</li>
+<li>‘답 보기까지(초)’와 읽기 속도를 정합니다. 처음에는 길게, 익숙해지면 짧게 하세요.</li>
+<li>‘들을 때 제시어 글자도 보기’를 켜면 들으면서 숫자 글자도 함께 봅니다. 듣기 연습이 목적이면 꺼 두세요.</li>
+</ol>
+<h3>② 연습</h3>
+<ol>
+<li><strong>‘▶ 시작’</strong>을 누릅니다.</li>
+<li>숫자를 읽어 줍니다. 들리면 바로 옮겨 말합니다.</li>
+<li><strong>자동으로 다음 문제(기본값):</strong> 잠시 뒤 정답이 숫자로 나오고 다음 문제로 넘어갑니다. 틀렸으면 정답이 보이는 동안 <strong>‘← 틀렸어요’</strong>를 누르세요. 누르지 않으면 맞은 것으로 셉니다.</li>
+<li>자동을 끄면 직접 채점합니다. 키보드: Space 답 보기·맞았어요 · ← 틀렸어요 · Enter 다시 듣기.</li>
+<li>다시 들으려면 ‘🔊 다시 듣기’, 바로 답을 보려면 ‘답 바로 보기’, 그만하려면 ‘그만하기’.</li>
+</ol>
+<h3>③ 결과</h3>
+<p>맞은 수와 틀린 문제 목록이 나옵니다. <strong>‘틀린 것만 다시’</strong>로 틀린 문제만 다시 풀거나, <strong>‘새 문제로’</strong> 새로 시작합니다.</p>
+<h2 id="live">6. 실시간 전사기 (통역 보조 도구)</h2><p class="open"><a href="live-transcriber.html">이 도구 열기 →</a></p>
+
+<p>원음을 실시간으로 받아 적고 숫자·고유명사·전문용어·관용구를 강조해 보여 줍니다. 통역하면서 화면을 보조 자료로 쓰는 도구입니다. PC의 Chrome·Edge 전용입니다.</p>
+<h3>① 준비</h3>
+<ol>
+<li><strong>원어</strong>(원음 언어)와 <strong>목표어</strong>(번역어 표시)를 고릅니다. ⇄로 맞바꿀 수 있습니다.</li>
+<li><strong>원음 입력</strong>을 고릅니다.<ul>
+<li>마이크: 발표자 쪽 마이크를 씁니다.</li>
+<li>음성 파일: 파일을 재생하며 받아 적습니다.</li>
+<li>다른 탭 소리: 유튜브·화상회의 등 다른 탭의 소리를 받아 적습니다. 화면 공유 창에서 그 탭을 고르고 ‘탭 오디오 공유’를 켠 뒤, 그 탭에서 원음을 재생하세요.</li>
+</ul>
+</li>
+<li>처음이라면 <strong>‘예문으로 보기’</strong>로 화면이 어떻게 보이는지 확인해 보세요.</li>
+</ol>
+<h3>② 사용</h3>
+<ol>
+<li><strong>‘전사 시작’</strong>을 누릅니다. 브라우저가 요청하면 마이크 접근을 허용합니다.</li>
+<li>화면 보기를 고릅니다.<ul>
+<li><strong>전체 전사 · 하이라이트:</strong> 받아 적은 원문 전체에 숫자·고유명사·용어·관용구가 강조됩니다.</li>
+<li><strong>핵심어만:</strong> 강조된 항목만 모아 보여 줍니다.</li>
+</ul>
+</li>
+<li>‘최신 발화 따라가기’를 켜면 새 발화가 나올 때 화면이 따라 내려갑니다.</li>
+<li>끝나면 <strong>‘정지’</strong>. 화면을 지우려면 ‘이 화면 비우기’.</li>
+</ol>
+<h3>③ 기계번역 (선택)</h3>
+<p>‘기계번역’을 열고 <strong>‘확정된 발화마다 기계번역을 바로 아래에 표시’</strong>를 켭니다. 번역 엔진은 세 가지입니다.</p>
+<ul>
+<li><strong>Gemini:</strong> 무료 키 필요</li>
+<li><strong>ChatGPT:</strong> OpenAI API 키 필요(유료)</li>
+<li><strong>Chrome 내장 번역:</strong> 키 불필요. 원문이 외부로 전송되지 않지만 품질이 낮고, 데스크톱 Chrome 138 이상에서만 됩니다.</li>
+</ul>
+<p>Gemini·ChatGPT에는 화면에 잡힌 고유명사·용어·관용구의 번역어를 용어집으로 함께 보내 번역어를 맞춥니다. 번역 오류가 난 줄은 누르면 다시 번역합니다.</p>
+<h3>④ 수업 용어집</h3>
+<ul>
+<li>전사 화면에서 강조된 단어를 누르면 ‘수업 용어집’ 입력란에 한 줄이 추가됩니다. 번역어를 확인·수정하고 <strong>‘용어집 저장’</strong>을 누르세요.</li>
+<li>사전에 없는 고유명사·용어는 위키백과에서 번역어를 찾아볼 수 있습니다(설정에서 켜기). 이때 후보 단어만 위키백과로 전송됩니다. 자동으로 찾은 번역어는 점선 밑줄로 표시되니 반드시 확인하세요.</li>
+</ul>
+<blockquote>
+<p>강조와 번역어는 통역을 돕는 참고 정보입니다. 음성인식과 자동 조회는 틀릴 수 있습니다.</p>
+</blockquote>
+<h2 id="teacher">교수자용 활용 방법</h2>
+
+<h3>과제로 내기</h3>
+<ul>
+<li><strong>순차통역·동시통역·문장구역:</strong> 학생에게 같은 자료(음원 파일 또는 원문 텍스트)를 주고 연습하게 한 뒤, 결과 화면의 <strong>‘결과 리포트 저장 (HTML)’</strong> 파일을 LMS로 제출받습니다. 리포트에는 전사, 포즈·필러·반복 수치, AI 피드백(받은 경우)이 담깁니다. 녹음까지 확인하려면 <strong>세션 파일(JSON)</strong>을 함께 받아 ‘저장한 세션 다시 열기’로 엽니다.</li>
+<li><strong>원문 텍스트를 미리 나눠 주기:</strong> 순차통역 ‘텍스트를 읽어 주기’용 원문에 <code>//</code>를 넣어 끊을 곳을 정해 두면, 모든 학생이 같은 구간으로 연습합니다.</li>
+<li><strong>문장구역:</strong> 표시 방식과 속도(글자/분)를 과제 조건으로 정해 주면 난이도를 맞출 수 있습니다.</li>
+</ul>
+<h3>전문용어 카드 나눠 주기</h3>
+<ol>
+<li>다음 시간 자료로 카드를 만들고 번역어를 확인·수정합니다.</li>
+<li><strong>‘카드 파일 저장 (JSON)’</strong>으로 저장해 LMS에 올립니다.</li>
+<li>학생은 <strong>‘저장한 카드 파일 열기’</strong>로 같은 카드를 불러와 연습합니다. AI 없이도 됩니다.</li>
+</ol>
+<h3>숫자 연습</h3>
+<p>수업 시작 5분 워밍업으로 쓰기 좋습니다. 언어 조합과 숫자 종류(예: 큰 수 + 통화)를 정해 주고, 화면을 함께 보며 돌아가며 말하게 할 수 있습니다.</p>
+<h3>실시간 전사기</h3>
+<p>동시통역 실습 때 부스 옆 화면에 띄워 두면 숫자·고유명사를 확인하는 CAI 도구 사용을 체험시킬 수 있습니다. 수업 용어집을 미리 넣어 두면 번역어가 맞춰집니다.</p>
+<h3>수치를 볼 때 유의할 점</h3>
+<p>포즈·필러·반복 수치와 AI 피드백·점수는 학습을 돕는 참고 자료입니다. 음성인식 오류가 섞일 수 있으니 평가에 쓸 때는 녹음을 직접 들어 확인해 주세요.</p>
+<h2 id="trouble">문제가 생겼을 때</h2>
+
+<ul>
+<li><strong>읽어 주는 목소리가 없거나 어색해요:</strong> Microsoft Edge로 여세요. 일본어·중국어 등의 자연스러운 음성을 무료로 쓸 수 있습니다.</li>
+<li><strong>휴대폰에서 전사·피드백이 안 돼요:</strong> 순차통역·동시통역·문장구역·실시간 전사기는 현재 PC용입니다. 휴대폰에서는 녹음까지만 됩니다.</li>
+<li><strong>카카오톡에서 열었더니 안 돼요:</strong> 앱 안 브라우저에서는 읽어 주기·녹음이 막힐 수 있습니다. Chrome 또는 Safari로 여세요.</li>
+<li><strong>필러가 너무 적게 잡혀요:</strong> 실시간 인식은 “어, 음”을 빼고 적는 경향이 있습니다. Gemini 키를 넣고 전사 방법을 ‘Gemini만’으로 고르세요.</li>
+<li><strong>원음까지 녹음돼요:</strong> 헤드폰을 쓰세요.</li>
+<li><strong>AI 피드백 붙여넣기가 실패해요:</strong> AI의 답을 처음부터 끝까지 빠짐없이 복사했는지 확인하세요.</li>
+<li><strong>결과가 사라졌어요:</strong> 이 도구는 기록을 따로 쌓아 두지 않습니다. 결과는 HTML이나 JSON 파일로 꼭 저장하세요.</li>
+</ul>
+<hr />
+<p>이주리애 (2026). <em>JULIET'S LAB 통역 연습 및 보조 도구</em> (버전 2026-11-29) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24651163</p></article></main>
+<footer><a href="https://juliets-lab.github.io/">← JULIET'S LAB 홈</a> · <a href="index.html">도구 목록</a> · 인쇄하면 PDF로 저장할 수 있습니다 (Ctrl+P)</footer></body></html>

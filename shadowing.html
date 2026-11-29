@@ -91,7 +91,7 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;paddi
 footer a{color:inherit}
 
 :root{--acc:#6d28d9;--acc2:#f3efff}</style></head><body>
-<header class="top"><span class="kind">자습용 · 쉐도잉</span> <span class="kind" style="background:#fbbf24;color:#1b2230">Prototype</span><h1>쉐도잉 자습</h1><p>원음을 들으며 바로 따라 말합니다. 끝나면 원음과 내 억양(음높이) 곡선을 겹쳐 비교하고, 원문 대비 빠뜨린 곳·필러·반복·따라가기 지연을 보여 줍니다.</p></header>
+<header class="top"><span class="kind">자습용 · 쉐도잉</span> <span class="kind" style="background:#fbbf24;color:#1b2230">Prototype</span> <a class="kind" href="manual.html#common" style="text-decoration:none;color:inherit;background:rgba(255,255,255,.22)">📖 사용설명서</a><h1>쉐도잉 자습</h1><p>원음을 들으며 바로 따라 말합니다. 끝나면 원음과 내 억양(음높이) 곡선을 겹쳐 비교하고, 원문 대비 빠뜨린 곳·필러·반복·따라가기 지연을 보여 줍니다.</p></header>
 <main>
 <section class="card" id="s1"><h2><span class="n">1</span>연습 자료</h2>
 <div class="grid2"><label class="f">자료 이름<input type="text" id="title" placeholder="예: 인공지능"></label><div class="row"><label class="f">원문 언어<select id="srcLang"></select></label><label class="f" id="tgtWrap">통역 언어<select id="tgtLang"></select></label></div></div>
@@ -133,7 +133,7 @@ footer a{color:inherit}
 <p class="hint">결과 화면의 ‘세션 저장(JSON)’으로 받아 둔 파일을 열면 녹음·전사·피드백을 다시 볼 수 있습니다. 이 도구는 연습 기록을 기기에 따로 쌓아 두지 않습니다.</p>
 <div class="row"><button class="ghost" id="loadJson">저장한 세션 다시 열기</button><input type="file" id="jsonFile" accept=".json,application/json" hidden></div>
 <div id="hist"></div></section>
-</main><footer><a href="https://juliets-lab.github.io/">← JULIET'S LAB 홈</a> · <a href="index.html">도구 목록</a> · JULIET'S LAB 통역 연습 및 보조 도구 · 버전 2026-11-29<br>© 2026 이주리애 (이화여자대학교 통역번역대학원) · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> — 출처 표시, 비영리, 변경 금지<br>Chrome 또는 Edge에서 여세요. 녹음과 포즈 분석은 이 PC 안에서 처리됩니다. 전사는 실시간 인식(PC Chrome·Edge) 또는 Gemini를 씁니다.</footer>
+</main><footer><a href="https://juliets-lab.github.io/">← JULIET'S LAB 홈</a> · <a href="index.html">도구 목록</a> · <a href="manual.html#common">사용설명서</a> · JULIET'S LAB 통역 연습 및 보조 도구 · 버전 2026-11-29<br>© 2026 이주리애 (이화여자대학교 통역번역대학원) · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> — 출처 표시, 비영리, 변경 금지<br>Chrome 또는 Edge에서 여세요. 녹음과 포즈 분석은 이 PC 안에서 처리됩니다. 전사는 실시간 인식(PC Chrome·Edge) 또는 Gemini를 씁니다.</footer>
 <script>const MODE='shadow';
 /* ===== 통역 연습 및 보조 도구 공통 엔진 (2026-11-29) ===== */
 const $=id=>document.getElementById(id);

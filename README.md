@@ -3,6 +3,7 @@
 [![DOI](https://zenodo.org/badge/github/1475188029.svg)](https://doi.org/10.5281/zenodo.24651163)
 
 홈페이지: https://juliets-lab.github.io
+사용설명서: https://juliets-lab.github.io/interpreting-tools/manual.html
 
 **설계·개발: 이주리애 (이화여자대학교 통역번역대학원)** · 바로 쓰기: https://juliets-lab.github.io/interpreting-tools/
 
