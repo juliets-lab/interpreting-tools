@@ -5,6 +5,8 @@
 홈페이지: https://juliets-lab.github.io
 사용설명서: https://juliets-lab.github.io/interpreting-tools/manual.html
 
+화면 오른쪽 위의 **한국어 | English** 버튼으로 모든 도구와 사용설명서를 영어로 볼 수 있습니다. (English interface available via the language switch at the top right.)
+
 **설계·개발: 이주리애 (이화여자대학교 통역번역대학원)** · 바로 쓰기: https://juliets-lab.github.io/interpreting-tools/
 
 통역 학습자가 혼자 연습하고 자동 피드백을 받을 수 있도록 만든 브라우저용 도구 모음입니다.
