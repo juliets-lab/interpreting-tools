@@ -88,18 +88,20 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;paddi
 @media (max-width:600px){main{padding:10px 8px 40px}.row{gap:8px}button.big{width:100%}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.bigclock{font-size:24px}}
 footer a{color:inherit}
 
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.tile{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-top:6px solid var(--c);border-radius:12px;padding:16px 18px}.tile:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}.tile b{font-size:19px;color:var(--c)}.tile p{margin:6px 0 0;font-size:14.5px;color:var(--sub)}</style></head><body>
-<header class="top" style="background:#1b2230"><a class="kind" href="https://juliets-lab.github.io/" style="text-decoration:none;color:inherit">← JULIET'S LAB 홈</a> <span class="kind">자습용 · 2026-11-27</span> <span class="kind" style="background:#fbbf24;color:#1b2230">Prototype</span><h1>통역 자습 도구</h1><p>연습 방식을 고르세요. 순차통역·동시통역·문장구역은 녹음 → 자동 전사 → 포즈·필러·반복 자동 측정 → AI 내용 피드백 순서로 진행되고, 전문용어·숫자는 읽어 주는 문제를 듣고 바로 말하는 플래시카드 연습입니다. 실시간 전사기는 원음을 받아 적어 보여 주는 보조 도구입니다.</p></header>
-<main><div class="tiles">
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.tile{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-top:6px solid var(--c);border-radius:12px;padding:16px 18px}.tile:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}.tile b{font-size:19px;color:var(--c)}.tile p{margin:6px 0 0;font-size:14.5px;color:var(--sub)}.part{font-size:19px;margin:22px 0 10px}.part:first-child{margin-top:4px}.part span{font-size:14px;font-weight:400;color:var(--sub);margin-left:6px}</style></head><body>
+<header class="top" style="background:#1b2230"><a class="kind" href="https://juliets-lab.github.io/" style="text-decoration:none;color:inherit">← JULIET'S LAB 홈</a> <span class="kind">자습용 · 2026-11-27</span> <span class="kind" style="background:#fbbf24;color:#1b2230">Prototype</span><h1>통역 자습 도구</h1><p>연습 방식을 고르세요. 순차통역·동시통역·문장구역은 녹음 → 자동 전사 → 포즈·필러·반복 자동 측정 → AI 내용 피드백 순서로 진행되고, 전문용어·숫자는 읽어 주는 문제를 듣고 바로 말하는 플래시카드 연습입니다. 통역 보조 도구(CAI)인 실시간 전사기는 원음을 받아 적어 보여 줍니다.</p></header>
+<main><h2 class="part">통역 연습 도구 <span>Interpreter Training</span></h2><div class="tiles">
 <a class="tile" style="--c:#0f766e" href="consecutive.html"><b>순차통역</b><p>음원 파일 또는 텍스트 읽어 주기(TTS)로 구간별로 듣고 통역</p></a>
 <a class="tile" style="--c:#c2410c" href="simultaneous.html"><b>동시통역</b><p>원음과 동시에 통역 녹음, 시작 지연·EVS 추정, 원음과 맞춰 듣기</p></a>
 <a class="tile" style="--c:#3730a3" href="sight.html"><b>문장구역</b><p>자동 스크롤·점진 공개·준비 시간 설정 후 원문 보며 통역</p></a>
-<a class="tile" style="--c:#10634f" href="live-transcriber.html"><b>실시간 전사기</b><p>원음을 실시간으로 받아 적고 숫자·고유명사·용어를 강조, 번역어 병기 (PC 전용)</p></a>
 <a class="tile" style="--c:#0f766e" href="terms.html"><b>전문용어</b><p>원문에서 명사·동사·관용구 카드를 만들어 양방향 플래시카드·순발력 연습</p></a>
 <a class="tile" style="--c:#9a3412" href="numbers.html"><b>숫자</b><p>단위·소수점·큰 수가 섞인 숫자를 듣고 바로 옮겨 말하기</p></a>
 <div class="tile" style="--c:#9ca3af;opacity:.6;cursor:default" aria-disabled="true"><b>쉐도잉 <span style="font-size:12px;font-weight:500;background:#e5e7eb;color:#4b5563;border-radius:999px;padding:2px 8px;vertical-align:2px">준비 중</span></b><p>원음 따라 말하기, 억양 곡선 비교 — 기능을 다듬고 있습니다</p></div>
 </div>
-<p class="notice" style="margin-top:0"><b>Prototype</b> — 연구·개발 중인 도구로 계속 업데이트됩니다. 자동 전사·측정치와 AI 피드백은 학습을 돕는 참고 자료이니, 녹음을 직접 들으며 확인해 주세요.</p>
+<h2 class="part">통역 보조 도구 <span>Computer-Assisted Interpreting (CAI)</span></h2><div class="tiles">
+<a class="tile" style="--c:#10634f" href="live-transcriber.html"><b>실시간 전사기</b><p>원음을 실시간으로 받아 적고 숫자·고유명사·용어를 강조, 번역어 병기 (PC 전용)</p></a>
+</div>
+<p class="notice" style="margin-top:18px"><b>Prototype</b> — 연구·개발 중인 도구로 계속 업데이트됩니다. 자동 전사·측정치와 AI 피드백은 학습을 돕는 참고 자료이니, 녹음을 직접 들으며 확인해 주세요.</p>
 <section class="card"><h2>처음 쓰기 전에</h2><ul>
 <li>PC는 Chrome 또는 Edge에서 여세요. 마이크 사용을 허용하고 헤드폰을 쓰세요.</li>
 <li><b>순차통역·동시통역·문장구역·실시간 전사기는 현재 PC용입니다.</b> 휴대폰에서는 녹음은 되지만 전사와 AI 피드백이 되지 않습니다. <b>전문용어·숫자</b>는 녹음 없이 읽어 주기로 연습하므로 휴대폰 Chrome·Safari에서도 쓸 수 있습니다(카카오톡 등 앱 안에서 연 화면은 읽어 주기가 안 될 수 있습니다).</li>
