@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전문용어 연습</title><style>:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2230;--sub:#5b6577;--line:#dde2ea;--soft:#eef1f5;--acc:#0f766e;--acc2:#e6f4f2;--warn:#b45309;--bad:#b91c1c;--good:#15803d;
+--f-ko:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;--f-ja:'Meiryo','MS Gothic','Hiragino Sans','Noto Sans JP',sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-ko)}
+header.top{background:var(--acc);color:#fff;padding:22px max(4vw,16px) 18px}
+header.top h1{margin:0;font-size:28px;line-height:1.2}
+header.top p{margin:6px 0 0;opacity:.9;font-size:15px;max-width:760px}
+header.top .kind{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:2px 12px;font-size:13px;margin-bottom:8px}
+main{max-width:1100px;margin:0 auto;padding:18px max(3vw,12px) 60px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0}
+section.card>h2{margin:0 0 12px;font-size:19px;display:flex;align-items:center;gap:10px}
+section.card>h2 .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-size:15px;flex:none}
+h3{font-size:16px;margin:18px 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--sub)}
+label.f>input,label.f>select,label.f>textarea{font:inherit;font-size:15px;color:var(--ink)}
+input[type=text],input[type=password],input[type=number],input[type=url],select,textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;font:inherit;font-size:15px}
+textarea{width:100%;min-height:110px;resize:vertical;line-height:1.7}
+.ja{font-family:var(--f-ja)}
+button{font:inherit;font-size:15px;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:8px;padding:8px 16px;cursor:pointer;min-height:40px}
+button.ghost{background:#fff;color:var(--acc)}
+button.mini{min-height:30px;padding:3px 10px;font-size:13px}
+button.big{font-size:17px;padding:12px 26px;min-height:50px}
+button.rec{background:var(--bad);border-color:var(--bad)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f59e0b;outline-offset:1px}
+.hint{font-size:13.5px;color:var(--sub);margin:6px 0}
+.status{font-size:14px;color:var(--acc);min-height:1.4em;margin:6px 0}
+.status.err{color:var(--bad)}
+.pill{display:inline-block;border-radius:99px;padding:1px 10px;font-size:12.5px;background:var(--soft);color:var(--sub);white-space:nowrap}
+details.box{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#fbfcfd;margin:10px 0}
+details.box>summary{cursor:pointer;font-weight:600}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:14px;text-align:center;color:var(--sub);background:#fbfcfd}
+.drop.on{border-color:var(--acc);background:var(--acc2)}
+.wave{position:relative;height:84px;background:var(--soft);border-radius:8px;cursor:pointer;margin:6px 0}
+.wave canvas{position:absolute;inset:0;width:100%;height:100%}
+.wave .lbl{position:absolute;left:6px;top:4px;font-size:12px;color:var(--sub);pointer-events:none;background:rgba(255,255,255,.85);border-radius:4px;padding:0 6px;z-index:1}
+.meter{height:10px;background:var(--soft);border-radius:5px;overflow:hidden;width:180px}
+.meter>i{display:block;height:100%;width:0;background:var(--good);transition:width .08s}
+.bigclock{font-size:34px;font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:.5px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.metric{background:var(--soft);border-radius:8px;padding:8px 10px}
+.metric b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.metric span{font-size:12.5px;color:var(--sub)}
+.metric.warn b{color:var(--warn)}
+.tx{border:1px solid var(--line);border-radius:8px;padding:10px 12px;line-height:1.9;background:#fff;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+mark.fl{background:#fde68a;border-radius:3px;padding:0 2px}
+mark.fl.maybe{background:#fef3c7;border-bottom:2px dotted #d97706}
+mark.rp{background:#fed7aa;border-radius:3px;padding:0 2px}
+.pz{display:inline-block;background:#e0e7ff;color:#3730a3;border-radius:4px;padding:0 5px;margin:0 2px;font-size:12px;cursor:pointer;vertical-align:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:3px 12px;font-size:13px;min-height:30px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.diff del{background:#fee2e2;color:#991b1b;text-decoration:line-through;text-decoration-color:#dc2626}
+.diff ins{background:#dcfce7;color:#14532d;text-decoration:none;border-bottom:2px solid #16a34a}
+.src-miss{background:#fee2e2;border-bottom:2px solid #dc2626}
+.src-ortho{background:#e0e7ff;border-bottom:2px dotted #4f46e5}
+.src-ok{color:var(--ink)}
+.tx-extra{background:#ffedd5;border-bottom:2px solid #ea580c}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+table.t th{background:var(--soft);font-weight:600;font-size:13px}
+table.t tr.click{cursor:pointer}table.t tr.click:hover{background:#f8fafc}
+.cat{display:inline-block;border-radius:5px;padding:1px 7px;font-size:12.5px;color:#fff;white-space:nowrap}
+.scorebar{display:grid;grid-template-columns:90px 1fr 34px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.scorebar .bar{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}.scorebar .bar>i{display:block;height:100%;background:var(--acc)}
+.seg{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff}
+.seg>.hd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.seg>.hd b{font-size:16px}
+.srcbox{background:#f8fafc;border-left:4px solid var(--acc);padding:8px 12px;border-radius:4px;white-space:pre-wrap;line-height:1.85}
+audio,video{max-width:100%}
+audio{width:100%;height:40px}
+.notice{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:10px 12px;font-size:14px}
+.ok{background:#f0fdf4;border:1px solid #bbf7d0}
+.hist td,.hist th{font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.hidden{display:none!important}
+footer{color:var(--sub);font-size:12.5px;text-align:center;padding:20px}
+button kbd{background:transparent;color:inherit;border-color:currentColor;opacity:.8}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:12px;background:#fff}
+@media(max-width:600px){header.top h1{font-size:22px}section.card{padding:14px}.bigclock{font-size:26px}}
+
+#segList textarea{min-height:56px}
+
+@media (hover:none){kbd{display:none}}
+@media (pointer:coarse){button{min-height:46px}button.mini{min-height:38px;padding:6px 12px}.chip{min-height:38px}}
+@media (max-width:600px){main{padding:10px 8px 40px}.row{gap:8px}button.big{width:100%}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.bigclock{font-size:24px}}
+footer a{color:inherit}
+
+:root{--acc:#0f766e;--acc2:#115e59}</style></head><body>
+<header class="top"><span class="kind">자습용 · 용어</span> <span class="kind" style="background:#fbbf24;color:#1b2230">Prototype</span><h1>전문용어 연습</h1><p>원문을 넣으면 AI가 명사·동사·관용구를 골라 플래시카드를 만듭니다. 원어↔번역어 양방향으로 연습하고, 읽어 주는 카드를 듣고 바로 옮겨 말하는 순발력 연습도 할 수 있습니다.</p></header>
+<main>
+<section class="card" id="s1"><h2><span class="n">1</span>원문 넣고 카드 만들기</h2>
+<div class="grid2"><label class="f">자료 이름<input type="text" id="title" placeholder="예: 인공지능"></label>
+<div class="row"><label class="f">원문 언어<select id="srcLang"></select></label><label class="f">번역 언어<select id="tgtLang"></select></label><label class="f">분류별 최대 개수<input type="number" id="nEach" value="15" min="5" max="40" style="width:90px"></label></div></div>
+<div class="row" style="margin-top:10px"><button class="mini ghost" id="txtPick">텍스트 파일 불러오기</button><input type="file" id="txtFile" accept=".txt,text/plain" hidden>
+<button class="mini ghost" id="openJson">저장한 카드 파일 열기</button><input type="file" id="deckFile" accept=".json,application/json" hidden></div>
+<textarea id="srcText" style="min-height:180px" placeholder="기사·연설문 같은 원문을 붙여 넣으세요. AI가 명사·동사·관용구를 골라 카드로 만듭니다."></textarea>
+<div id="aiCfg"></div>
+<div class="row"><button id="mk">명사·동사·관용구 카드 만들기</button></div>
+<p class="status" id="mkSt" role="status"></p>
+<div id="manual" class="hidden">
+<ol class="hint" style="margin:6px 0 8px 18px;padding:0">
+<li>카드 만들기 지시문을 복사합니다: <button class="mini" id="cpPrompt">지시문 복사</button></li>
+<li>평소 쓰는 AI 창에 붙여 넣고 보내세요: <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a> · <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> · <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a></li>
+<li>AI 답의 코드 블록 오른쪽 위 ‘복사’ 버튼으로 답을 복사해 아래 칸에 붙여 넣고 ‘카드 불러오기’를 누르세요.</li></ol>
+<textarea id="pasteBox" placeholder="AI가 돌려준 답을 여기에 붙여 넣으세요"></textarea>
+<div class="row"><button class="ghost" id="loadPaste">카드 불러오기</button></div>
+<p class="hint">키 없이 쓰는 방법입니다. 설정에서 ‘카드를 만들 AI’를 Gemini나 Claude로 바꾸고 키를 넣으면 버튼 하나로 바로 만들어집니다.</p>
+</div></section>
+
+<section class="card hidden" id="s3"><h2><span class="n">2</span>플래시카드 연습</h2>
+<p class="hint" id="deckInfo"></p>
+<div class="row" id="catTabs"><button class="chip" data-c="all" aria-pressed="true">전체</button><button class="chip" data-c="nouns" aria-pressed="false">명사</button><button class="chip" data-c="verbs" aria-pressed="false">동사</button><button class="chip" data-c="idioms" aria-pressed="false">관용구</button></div>
+<div class="row" id="dirTabs" style="margin-top:6px"><button class="chip" data-d="st" aria-pressed="true">원어 → 번역어</button><button class="chip" data-d="ts" aria-pressed="false">번역어 → 원어</button>
+<label class="f" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="shuf" checked> 섞기</label>
+<label class="f" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="showRd" checked> 읽기 표시</label></div>
+<p class="hint" id="prog"></p>
+<div id="card" class="tcard" role="button" tabindex="0" aria-label="카드 (누르면 뒤집기)"></div>
+<div class="row" id="cardBtns"><button class="ghost" id="no">← 다시 볼래요</button><button id="flip">뒤집기</button><button class="ghost" id="yes">알아요 →</button><button class="ghost" id="hear">🔊 듣기</button></div>
+<p class="hint">키보드: Space 뒤집기 · → 알아요 · ← 다시 볼래요 · Enter 듣기</p>
+<div id="endBox" class="notice hidden"><b id="endMsg"></b><div class="row" style="margin-top:8px"><button id="again">다시 볼 것만 한 번 더</button><button class="ghost" id="restart">처음부터</button></div></div>
+<details class="box"><summary>듣고 바로 말하기 (순발력 연습)</summary>
+<p class="hint">카드를 소리 내어 읽어 주면, 정해 둔 시간 안에 바로 옮겨 말합니다. 시간이 지나면 답이 나오고 다음 카드로 넘어갑니다.</p>
+<div class="row"><label class="f">답 보기까지(초)<input type="number" id="wait" value="3" min="1" max="10" step="0.5" style="width:80px"></label>
+<label class="f">읽기 속도<select id="rate"><option value="0.8">0.8배</option><option value="1" selected>1.0배</option><option value="1.2">1.2배</option></select></label>
+<button id="autoBtn">▶ 듣고 바로 말하기 시작</button></div><p class="status" id="autoSt"></p></details>
+</section>
+
+<section class="card hidden" id="s2"><h2><span class="n">3</span>카드 고치기 · 저장</h2>
+<p class="hint">AI가 고른 카드는 틀릴 수 있습니다. 번역어를 확인하고 고치거나 지우세요. 고친 내용은 바로 연습에 반영됩니다.</p>
+<div style="overflow-x:auto;max-height:420px;overflow-y:auto"><table class="t"><thead><tr><th>분류</th><th>표현</th><th>읽기</th><th>번역어</th><th>메모</th><th></th></tr></thead><tbody id="listBody"></tbody></table></div>
+<div class="row" style="margin-top:8px"><select id="addCat"><option value="nouns">명사</option><option value="verbs">동사</option><option value="idioms">관용구</option></select><button class="mini ghost" id="addCard">카드 추가</button></div>
+<div class="row" style="margin-top:10px"><button class="ghost" id="saveJson">카드 파일 저장 (JSON · 다시 열기·나눠 주기)</button><button class="ghost" id="saveCsv">엑셀용 저장 (CSV)</button><button class="ghost" id="clearDeck">카드 모두 지우기</button></div>
+<div id="wipeBox"></div></section>
+<style>.tcard{min-height:220px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06);padding:26px 22px;margin:10px 0;text-align:center;cursor:pointer;user-select:none}
+.tcat{font-size:12px;color:var(--sub);letter-spacing:.08em}.tfront{font-size:clamp(26px,5vw,40px);font-weight:700;margin-top:14px;line-height:1.35;word-break:keep-all}
+.trd{font-size:16px;color:var(--sub);margin-top:4px}.tback{font-size:clamp(22px,4vw,32px);font-weight:700;color:var(--acc);line-height:1.4;word-break:keep-all}
+.tnote{margin-top:8px;font-size:15px}.tex{margin-top:6px;font-size:14px;color:var(--sub)}.tcard hr{border:0;border-top:1px dashed var(--line);margin:16px 0}</style>
+
+
+</main><footer><a href="https://juliets-lab.github.io/">← JULIET'S LAB 홈</a> · <a href="index.html">도구 목록</a> · JULIET'S LAB 통역 자습 도구 · 버전 2026-11-27<br>© 2026 이주리애 (이화여자대학교 통역번역대학원) · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> — 출처 표시, 비영리, 변경 금지<br>Chrome 또는 Edge에서 여세요. 녹음과 포즈 분석은 이 PC 안에서 처리됩니다. 전사는 실시간 인식(PC Chrome·Edge) 또는 Gemini를 씁니다.</footer>
+<script>const MODE='terms';
+/* ===== 통역 자습 도구 공통 엔진 (2026-11-27) ===== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>{t=isFinite(+t)?Math.max(0,+t||0):0;const m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(1);};
+const fmtS=t=>(Math.round((+t||0)*10)/10).toFixed(1)+'초';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function h(tag,attrs,...kids){const e=document.createElement(tag);if(attrs)for(const[k,v]of Object.entries(attrs)){if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k==='html')e.innerHTML=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v);}for(const k of kids.flat()){if(k==null||k===false)continue;e.append(k instanceof Node?k:document.createTextNode(String(k)));}return e;}
+function setStatus(id,msg,err){const e=$(id);if(!e)return;e.textContent=msg||'';e.classList.toggle('err',!!err);}
+function download(blob,name){const a=h('a',{href:URL.createObjectURL(blob),download:name});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);}
+const readText=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result));r.onerror=rej;r.readAsText(f,'utf-8');});
+const blobToDataURL=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b);});
+const dataURLToBlob=async u=>(await fetch(u)).blob();
+const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes());};
+const store={get(k,d){try{const v=localStorage.getItem('ipSelf.'+k);return v==null?d:JSON.parse(v);}catch{return d;}},set(k,v){try{localStorage.setItem('ipSelf.'+k,JSON.stringify(v));}catch{}},del(k){try{localStorage.removeItem('ipSelf.'+k);}catch{}}};
+
+/* ---------- 언어 ---------- */
+const LANGS={ja:{name:'일본어',whisper:'japanese',speech:'ja-JP'},ko:{name:'한국어',whisper:'korean',speech:'ko-KR'},en:{name:'영어',whisper:'english',speech:'en-US'},fr:{name:'프랑스어',whisper:'french',speech:'fr-FR'},zh:{name:'중국어',whisper:'chinese',speech:'zh-CN'}};
+function langOptions(sel,def){sel.innerHTML=Object.entries(LANGS).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join('');sel.value=def;}
+const noSpaceLang=l=>l==='ja'||l==='zh';
+
+/* ---------- 오디오 디코딩·분석 ---------- */
+async function decodeMono(blob,sr=16000){
+  const ctx=new OfflineAudioContext(1,1,sr);
+  const buf=await ctx.decodeAudioData(await blob.arrayBuffer());
+  const out=new Float32Array(buf.length);
+  for(let c=0;c<buf.numberOfChannels;c++){const d=buf.getChannelData(c);for(let i=0;i<d.length;i++)out[i]+=d[i]/buf.numberOfChannels;}
+  return {samples:out,sr,duration:out.length/sr};
+}
+/* 20ms 프레임 에너지로 발화·무음 구간을 찾는다. 포즈 = 첫 발화와 마지막 발화 사이의 무음 */
+function analyzeSpeech(samples,sr,opt={}){
+  const minPause=opt.minPause??1.0,step=0.02,hop=Math.max(1,Math.round(sr*step)),n=Math.floor(samples.length/hop);
+  const db=new Float32Array(n);
+  for(let i=0;i<n;i++){let s=0;const o=i*hop;for(let j=0;j<hop;j++){const x=samples[o+j];s+=x*x;}db[i]=10*Math.log10(s/hop+1e-10);}
+  const sorted=Float32Array.from(db).sort(),pct=p=>sorted[Math.min(n-1,Math.max(0,Math.floor(p*(n-1))))]??-100;
+  const floor=pct(0.1),peak=pct(0.97);
+  const thr=Math.min(peak-15,Math.max(floor+6,floor+(peak-floor)*(opt.sens??0.32),-62));
+  const v=new Uint8Array(n);for(let i=0;i<n;i++)v[i]=db[i]>thr?1:0;
+  const fill=(val,maxLen)=>{let i=0;while(i<n){if(v[i]===val){let j=i;while(j<n&&v[j]===val)j++;if(i>0&&j<n&&(j-i)<=maxLen)for(let k=i;k<j;k++)v[k]=1-val;i=j;}else i++;}};
+  fill(0,Math.round(0.15/step));fill(1,Math.round(0.06/step));
+  const segs=[];{let i=0;while(i<n){if(v[i]){let j=i;while(j<n&&v[j])j++;segs.push({s:+(i*step).toFixed(2),e:+(j*step).toFixed(2)});i=j;}else i++;}}
+  const duration=samples.length/sr,pauses=[];
+  for(let k=1;k<segs.length;k++){const g=segs[k].s-segs[k-1].e;if(g>=minPause)pauses.push({start:segs[k-1].e,end:segs[k].s,dur:+g.toFixed(2)});}
+  const speech=segs.reduce((a,s)=>a+s.e-s.s,0),onset=segs.length?segs[0].s:null,offset=segs.length?segs[segs.length-1].e:null;
+  const W=1200,env=new Array(Math.min(W,n)).fill(0),per=n/env.length;
+  for(let i=0;i<env.length;i++){let m=-200;for(let k=Math.floor(i*per);k<Math.floor((i+1)*per);k++)if(db[k]>m)m=db[k];env[i]=Math.max(0,Math.min(1,(m-floor)/Math.max(10,peak-floor)));}
+  const span=onset==null?0:offset-onset;
+  return {duration:+duration.toFixed(2),segs,pauses,onset,offset,speech:+speech.toFixed(2),span:+span.toFixed(2),
+    pauseTotal:+pauses.reduce((a,p)=>a+p.dur,0).toFixed(2),longest:pauses.reduce((a,p)=>Math.max(a,p.dur),0),
+    env:env.map(x=>+x.toFixed(3)),silentRecording:peak-floor<8,minPause};
+}
+/* 파형 그리기 (pauses, markers, regions, cursor) */
+function makeWave(parent,{label,onSeek}={}){
+  const box=h('div',{class:'wave'}),cv=h('canvas'),lb=h('span',{class:'lbl'},label||'');box.append(cv,lb);parent.append(box);
+  const st={env:[],duration:1,pauses:[],markers:[],regions:[],cursor:null};
+  const draw=()=>{const r=box.getBoundingClientRect(),dpr=devicePixelRatio||1;cv.width=Math.max(1,r.width*dpr);cv.height=Math.max(1,r.height*dpr);const g=cv.getContext('2d'),W=cv.width,H=cv.height,x=t=>t/st.duration*W;
+    g.clearRect(0,0,W,H);
+    for(const rg of st.regions){g.fillStyle=rg.color||'rgba(15,118,110,.08)';g.fillRect(x(rg.s),0,Math.max(1,x(rg.e)-x(rg.s)),H);}
+    g.fillStyle='rgba(99,102,241,.22)';for(const p of st.pauses)g.fillRect(x(p.start),0,Math.max(1,x(p.end)-x(p.start)),H);
+    const n=st.env.length;if(n){g.fillStyle=getComputedStyle(document.body).getPropertyValue('--acc')||'#0f766e';const bw=W/n;for(let i=0;i<n;i++){const a=st.env[i]*(H*0.42);g.fillRect(i*bw,H/2-a,Math.max(1,bw*0.8),a*2+1);}}
+    g.fillStyle='#dc2626';for(const m of st.markers)g.fillRect(x(m)-1*dpr,0,2*dpr,H);
+    if(st.cursor!=null){g.fillStyle='#111827';g.fillRect(x(st.cursor),0,1.5*dpr,H);}
+  };
+  new ResizeObserver(draw).observe(box);
+  box.addEventListener('click',e=>{const r=box.getBoundingClientRect();onSeek&&onSeek((e.clientX-r.left)/r.width*st.duration);});
+  return {el:box,set(o){Object.assign(st,o);draw();},label(t){lb.textContent=t;},draw,st};
+}
+
+/* ---------- 녹음 ---------- */
+class Recorder{
+  async open(meterEl){
+    clearTimeout(this._idle);this.meterEl=meterEl||this.meterEl;
+    if(this.stream&&this.stream.getAudioTracks().some(t=>t.readyState==='live'))return;
+    this.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:true}});
+    if(meterEl){try{this.ac=new AudioContext();const mEl=()=>this.meterEl;const an=this.ac.createAnalyser();an.fftSize=1024;this.ac.createMediaStreamSource(this.stream).connect(an);const buf=new Float32Array(an.fftSize);
+      const loop=()=>{if(!this.stream)return;an.getFloatTimeDomainData(buf);let s=0;for(const x of buf)s+=x*x;const db=10*Math.log10(s/buf.length+1e-10);const m=mEl();if(m)m.style.width=Math.max(0,Math.min(100,(db+60)*1.8))+'%';requestAnimationFrame(loop);};loop();}catch{}}
+  }
+  start(){this.chunks=[];const types=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'];const t=types.find(x=>window.MediaRecorder&&MediaRecorder.isTypeSupported(x));
+    this.mr=new MediaRecorder(this.stream,t?{mimeType:t}:undefined);this.mr.ondataavailable=e=>{if(e.data&&e.data.size)this.chunks.push(e.data);};this.mr.start(250);this.t0=performance.now();}
+  elapsed(){return this.t0?(performance.now()-this.t0)/1000:0;}
+  stop(){return new Promise(res=>{if(!this.mr||this.mr.state==='inactive')return res(null);this.mr.onstop=()=>res(new Blob(this.chunks,{type:this.mr.mimeType||'audio/webm'}));this.mr.stop();});}
+  close(){clearTimeout(this._idle);if(this.stream)this.stream.getTracks().forEach(t=>t.stop());this.stream=null;try{this.ac&&this.ac.close();}catch{}}
+  /* 바로 끄지 않고 2분 동안 마이크를 열어 두어 다음 연습이 곧바로 시작되게 한다 */
+  release(){clearTimeout(this._idle);this._idle=setTimeout(()=>this.close(),120000);}
+}
+function beep(f=880,d=0.15){try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.value=0.12;o.connect(g).connect(a.destination);o.start();o.stop(a.currentTime+d);o.onended=()=>a.close();}catch{}}
+async function countdown(el,n=3){for(let i=n;i>0;i--){el.textContent=String(i);beep(660,0.08);await sleep(1000);}el.textContent='';}
+
+/* ---------- 음성인식 (Whisper, 브라우저 안에서 실행) ---------- */
+function asrWorkerMain(){
+  let pp,cur='';
+  self.onmessage=async({data:{samples,language,model}})=>{
+    try{
+      const base='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2/dist/';
+      if(!pp||cur!==model){
+        const {pipeline,env}=await import(base+'transformers.min.js');
+        env.allowLocalModels=false;env.backends.onnx.wasm.numThreads=1;env.backends.onnx.wasm.wasmPaths=base;
+        const opts={device:'wasm',dtype:'q8',progress_callback:e=>{if(e.status==='progress')self.postMessage({progress:e.progress||0,file:e.file||''});}};
+        cur=model;pp=pipeline('automatic-speech-recognition','onnx-community/'+model,opts).catch(()=>pipeline('automatic-speech-recognition','onnx-community/whisper-base',opts));
+      }
+      const asr=await pp,o={language,task:'transcribe',repetition_penalty:1,no_repeat_ngram_size:0};
+      let out;try{out=await asr(samples,{...o,return_timestamps:true});}catch{out=await asr(samples,o);}
+      self.postMessage({text:out.text,chunks:(out.chunks||[]).map(c=>({t:c.timestamp?.[0]??0,text:c.text}))});
+    }catch(e){self.postMessage({error:e.message||'음성인식 모델을 실행하지 못했습니다.'});}
+  };
+}
+let _asrW,_asrQ=Promise.resolve();
+function asrRun(samples,language,onProg){
+  if(!_asrW)_asrW=new Worker(URL.createObjectURL(new Blob(['('+asrWorkerMain.toString()+')()'],{type:'text/javascript'})));
+  const model=store.get('asrModel','whisper-small');
+  return new Promise((res,rej)=>{_asrW.onmessage=({data})=>{if(data.progress!=null){onProg&&onProg(data);return;}if(data.error)rej(new Error(data.error));else res(data);};_asrW.onerror=e=>rej(new Error(e.message||'작업자 오류'));_asrW.postMessage({samples,language,model});});
+}
+/* 발화 구간만 잘라 25초 이하 조각으로 전사 → 무음 구간 환각을 줄인다 */
+function asrPieces(samples,sr,segs){
+  const pieces=[];let cur=null;
+  for(const s of segs){if(cur&&s.s-cur.e<0.6&&s.e-cur.s<=25){cur.e=s.e;continue;}if(cur)pieces.push(cur);cur={s:s.s,e:s.e};}
+  if(cur)pieces.push(cur);
+  const out=[];for(const p of pieces){let a=p.s;while(p.e-a>25.5){out.push({s:a,e:a+25});a+=25;}out.push({s:a,e:p.e});}
+  return out.filter(p=>p.e-p.s>=0.25).map(p=>{const a=Math.max(0,Math.floor((p.s-0.2)*sr)),b=Math.min(samples.length,Math.ceil((p.e+0.25)*sr));return {start:a/sr,samples:samples.slice(a,b)};});
+}
+async function transcribe(blobOrDecoded,lang,statusId,analysis){
+  const say=typeof statusId==='function'?statusId:m=>setStatus(statusId,m);
+  const d=blobOrDecoded.samples?blobOrDecoded:await decodeMono(blobOrDecoded);
+  const an=analysis||analyzeSpeech(d.samples,d.sr);
+  const parts=asrPieces(d.samples,d.sr,an.segs);if(!parts.length)throw new Error('인식할 발화가 없습니다. 녹음 음량을 확인하세요.');
+  const job=_asrQ.then(async()=>{
+    const texts=[],segs=[];let i=0;
+    for(const p of parts){i++;say(`음성인식 중… ${i}/${parts.length} (처음 한 번은 모델 내려받기로 몇 분 걸릴 수 있습니다)`);
+      const r=await asrRun(p.samples,LANGS[lang].whisper,pr=>say(`음성인식 모델 내려받는 중… ${Math.round(pr.progress)}% (최초 1회, 이후 캐시)`));
+      const t=(r.text||'').trim();if(!t)continue;texts.push(t);
+      const ch=(r.chunks||[]).filter(c=>String(c.text).trim());
+      if(ch.length)for(const c of ch)segs.push({t:+(p.start+(+c.t||0)).toFixed(2),text:String(c.text).trim()});else segs.push({t:+p.start.toFixed(2),text:t});
+    }
+    return {text:texts.join(noSpaceLang(lang)?'':' ').replace(/\s+/g,' ').trim(),segs};
+  });
+  _asrQ=job.catch(()=>{});return job;
+}
+
+/* ---------- 필러·반복 탐지 ---------- */
+const FILLERS={
+  ko:{sure:/^(어+|음+|으+음*|아+|에+|흠+|엄+|에또|어음|음음|그+으+)$/,maybe:['그','저','저기','뭐','이제','막','약간','그러니까','뭐랄까','그냥','있잖아요','그게']},
+  en:{sure:/^(um+|uh+|er+|erm|ah+|hmm+|uhm)$/i,maybe:['like','well','so','actually','basically','you know','i mean']},
+  fr:{sure:/^(eu+h+|heu+|euh+|hum+|hm+|ben|bah|beh|mmh+|ah+)$/i,maybe:['bon','alors','donc','voilà','voila','enfin','quoi','genre','bref','disons']},
+};
+const JA_SURE=/(え[ーっ〜～]*と|えっと|え[ー〜～]+|あ[ー〜～]{1,}|う[ー〜～]+ん|うーん|ん[ー〜～]+|あの[ー〜～]+|その[ー〜～]+|ま[ー〜～]+|ええと)/g;
+const JA_MAYBE=/(?:^|[、。，,\s])(あの|その|まあ|なんか|こう|ですね)(?=[、，,\s])/g;
+const ZH_SURE=/(嗯+|呃+|啊+|那个那个)/g;
+const JA_REDUP=new Set(['いろいろ','それぞれ','だんだん','ますます','まだまだ','どんどん','ときどき','たまたま','そろそろ','わざわざ','なかなか','ぎりぎり','ばらばら','いよいよ','しばしば','ひとびと','ちょうちょう','もともと']);
+function tokenize(text){const toks=[];const re=/\S+/g;let m;while((m=re.exec(text))){const raw=m[0],core=raw.replace(/^[\s"'“”‘’(（「『\[]+|[\s"'“”‘’)）」』\].,!?…。、，~〜～ー:;]+$/g,'');toks.push({raw,core:core.toLowerCase(),i:m.index,end:m.index+raw.length});}return toks;}
+/* 반환: [{s,e,kind:'filler'|'filler?'|'rep'|'restart',text}] (text 내 위치) */
+function textMarks(text,lang){
+  const marks=[];if(!text)return marks;
+  if(lang==='ja'||lang==='zh'){
+    const sure=lang==='ja'?JA_SURE:ZH_SURE;let m;sure.lastIndex=0;
+    while((m=sure.exec(text)))marks.push({s:m.index,e:m.index+m[0].length,kind:'filler',text:m[0]});
+    if(lang==='ja'){JA_MAYBE.lastIndex=0;while((m=JA_MAYBE.exec(text))){const s=m.index+m[0].indexOf(m[1]);if(!marks.some(k=>s>=k.s&&s<k.e))marks.push({s,e:s+m[1].length,kind:'filler?',text:m[1]});}}
+    const rep=/([぀-ヿ㐀-鿿A-Za-z0-9]{2,10}?)([、，,\s・]?)\1/g;rep.lastIndex=0;
+    while((m=rep.exec(text))){const unit=m[1],sep=m[2],w=unit+unit;if(!sep&&(unit.length<3||JA_REDUP.has(w))){rep.lastIndex=m.index+1;continue;}if(/^[ー〜～]+$/.test(unit)||marks.some(k=>m.index<k.e&&m.index+m[0].length>k.s&&k.kind!=='filler?')){rep.lastIndex=m.index+1;continue;}
+      marks.push({s:m.index,e:m.index+m[0].length,kind:'rep',text:m[0]});}
+  }else{
+    const t=tokenize(text),F=FILLERS[lang]||FILLERS.ko;
+    t.forEach((k,i)=>{if(!k.core)return;if(F.sure.test(k.core))marks.push({s:k.i,e:k.end,kind:'filler',text:k.raw});else if(F.maybe.includes(k.core)&&(/[,，…]$/.test(k.raw)||(t[i+1]&&t[i+1].core===k.core)))marks.push({s:k.i,e:k.end,kind:'filler?',text:k.raw});});
+    const isF=k=>F.sure.test(k.core);
+    for(let i=0;i+1<t.length;i++){const a=t[i],b=t[i+1];if(!a.core||!b.core||isF(a)||isF(b))continue;
+      if(a.core===b.core){marks.push({s:a.i,e:b.end,kind:'rep',text:a.raw+' '+b.raw});continue;}
+      const pre=(x,y)=>{let n=0;while(n<x.length&&n<y.length&&x[n]===y[n])n++;return n;};
+      const cp=pre(a.core,b.core);
+      if(lang==='ko'&&((a.core.length<=2&&b.core.length>a.core.length&&b.core.startsWith(a.core))||(cp>=2&&cp>=Math.min(a.core.length,b.core.length)-1)))
+        marks.push({s:a.i,e:b.end,kind:'restart',text:a.raw+' '+b.raw});
+      if(i+3<t.length&&a.core===t[i+2].core&&b.core===t[i+3].core&&a.core!==b.core)marks.push({s:a.i,e:t[i+3].end,kind:'rep',text:text.slice(a.i,t[i+3].end)});
+    }
+  }
+  marks.sort((x,y)=>x.s-y.s||y.e-x.e);
+  const out=[];for(const m of marks){const last=out[out.length-1];if(last&&m.s<last.e)continue;out.push(m);}return out;
+}
+const wordLang=l=>l==='en'||l==='fr';
+function countChars(text,lang){if(!text)return 0;if(wordLang(lang))return (text.match(/[A-Za-zÀ-ÖØ-öø-ÿŒœ0-9'’-]+/g)||[]).length;return (text.match(/[぀-ヿ㐀-鿿가-힣A-Za-z0-9]/g)||[]).length;}
+const unitName=l=>wordLang(l)?'단어':(l==='ko'?'음절':'자');
+function renderMarked(text,marks,onWord){
+  let html='',p=0;for(const m of marks){html+=esc(text.slice(p,m.s));const cls=m.kind==='filler'?'fl':m.kind==='filler?'?'fl maybe':'rp';const tip={filler:'필러','filler?':'필러 가능성(문맥 확인)',rep:'반복 발화',restart:'말 고침·재시작'}[m.kind];html+=`<mark class="${cls}" title="${tip}">${esc(text.slice(m.s,m.e))}</mark>`;p=m.e;}
+  return html+esc(text.slice(p));
+}
+
+/* ---------- 차이 비교 (LCS) ---------- */
+function lcsOps(a,b){
+  const n=a.length,m=b.length;
+  if(n*m>16e6){return [{t:'-',s:a.join?a.join(''):a},{t:'+',s:b.join?b.join(''):b}];}
+  let pre=0;while(pre<n&&pre<m&&a[pre]===b[pre])pre++;const suf=0;
+  const A=a.slice(pre,n-suf),B=b.slice(pre,m-suf),N=A.length,M=B.length,W=M+1,dp=new Uint16Array((N+1)*W);
+  for(let i=N-1;i>=0;i--)for(let j=M-1;j>=0;j--)dp[i*W+j]=A[i]===B[j]?dp[(i+1)*W+j+1]+1:Math.max(dp[(i+1)*W+j],dp[i*W+j+1]);
+  const ops=[],push=(t,s)=>{const l=ops[ops.length-1];if(l&&l.t===t)l.s+=s;else ops.push({t,s});};
+  const J=x=>typeof x==='string'?x:x;
+  for(let k=0;k<pre;k++)push('=',J(a[k]));
+  let i=0,j=0;while(i<N&&j<M){if(A[i]===B[j]){push('=',A[i]);i++;j++;}else if(dp[(i+1)*W+j]>=dp[i*W+j+1]){push('-',A[i]);i++;}else{push('+',B[j]);j++;}}
+  while(i<N)push('-',A[i++]);while(j<M)push('+',B[j++]);
+  for(let k=n-suf;k<n;k++)push('=',J(a[k]));
+  return ops;
+}
+/* 짧은 일치 조각을 변경에 흡수해 읽기 좋게 */
+function cleanupOps(ops,minEq=2){
+  let changed=true;while(changed){changed=false;
+    for(let i=1;i<ops.length-1;i++){const o=ops[i];if(o.t==='='&&[...o.s.trim()].length<minEq&&ops[i-1].t!=='='&&ops[i+1].t!=='='){ops.splice(i,1,{t:'-',s:o.s},{t:'+',s:o.s});changed=true;break;}}
+    const g=[];let del='',ins='';const flush=()=>{if(del)g.push({t:'-',s:del});if(ins)g.push({t:'+',s:ins});del=ins='';};
+    for(const o of ops){if(o.t==='-')del+=o.s;else if(o.t==='+')ins+=o.s;else{flush();const l=g[g.length-1];if(l&&l.t==='=')l.s+=o.s;else g.push({t:'=',s:o.s});}}flush();
+    if(g.length!==ops.length)changed=changed||false;ops=g;}
+  return ops;
+}
+function diffHTML(a,b,lang){
+  const ops=cleanupOps(lcsOps([...a],[...b]),noSpaceLang(lang)?2:2);
+  return ops.map(o=>o.t==='='?esc(o.s):o.t==='-'?`<del>${esc(o.s)}</del>`:`<ins>${esc(o.s)}</ins>`).join('');
+}
+
+/* ---------- 쉐도잉: 원문 대 전사 일치 ---------- */
+function normWithMap(text){
+  const chars=[],map=[];
+  [...text].forEach((c,idx)=>{let x=c.normalize('NFKC').toLowerCase();if(/[\s\p{P}\p{S}ー]/u.test(x))return;const code=x.charCodeAt(0);if(code>=0x30a1&&code<=0x30f6)x=String.fromCharCode(code-0x60);chars.push(x);map.push(idx);});
+  return {chars,map};
+}
+function shadowCompare(source,transcript){
+  const S=normWithMap(source),T=normWithMap(transcript);
+  const ops=cleanupOps(lcsOps(S.chars,T.chars),3);
+  const srcState=new Array([...source].length).fill('ok');let si=0,eq=0,miss=0,ortho=0,extra=0;const missList=[],extraList=[];
+  for(let k=0;k<ops.length;k++){const o=ops[k],len=[...o.s].length;
+    if(o.t==='='){eq+=len;si+=len;}
+    else if(o.t==='-'){const nx=ops[k+1],isRep=nx&&nx.t==='+',il=isRep?[...nx.s].length:0;
+      const orth=isRep&&len<=8&&il<=10&&il>=Math.ceil(len*0.4);
+      const startOrig=S.map[si],endOrig=S.map[si+len-1];
+      for(let q=si;q<si+len;q++)srcState[S.map[q]]=orth?'ortho':(len>=2?'miss':'ok');
+      if(orth)ortho+=len;else if(len>=2){miss+=len;missList.push([...source].slice(startOrig,endOrig+1).join(''));}
+      si+=len;if(isRep){if(!orth&&il>=2){extra+=il;extraList.push(nx.s);}k++;}}
+    else{if(len>=2){extra+=len;extraList.push(o.s);}}
+  }
+  const total=S.chars.length||1;
+  let html='',cur=null,buf='';const arr=[...source];
+  arr.forEach((c,i)=>{const st=srcState[i];if(st!==cur){if(buf)html+=cur==='ok'?esc(buf):`<span class="src-${cur}">${esc(buf)}</span>`;buf='';cur=st;}buf+=c;});
+  if(buf)html+=cur==='ok'?esc(buf):`<span class="src-${cur}">${esc(buf)}</span>`;
+  return {coverage:Math.round(eq/total*1000)/10,missRate:Math.round(miss/total*1000)/10,orthoRate:Math.round(ortho/total*1000)/10,missList,extraList,html,total};
+}
+
+/* ---------- AI 설정·호출 ---------- */
+const CATS=['누락','오역','표현','문법','첨가','숫자·고유명사','인식오류의심','기타'];
+const CAT_COLOR={'누락':'#b91c1c','오역':'#c2410c','표현':'#7c3aed','문법':'#0369a1','첨가':'#a16207','숫자·고유명사':'#be185d','인식오류의심':'#64748b','기타':'#475569'};
+/* ---------- 설정 (전사·AI) ---------- */
+const CFG=Object.assign({asrEngine:'auto',aiProvider:'manual',claudeModel:'claude-sonnet-5-5',geminiModel:'gemini-3.8-flash',geminiAsrModel:'gemini-3.8-flash',remember:false},store.get('cfg',{}));
+if(CFG.asrEngine==='whisper')CFG.asrEngine='auto';
+for(const k of ['geminiModel','geminiAsrModel'])if(/^gemini-(1|2)\./.test(CFG[k]||''))CFG[k]='gemini-3.8-flash';
+CFG.geminiKey=store.get('key.gemini','')||'';CFG.claudeKey=store.get('key.claude','')||'';
+function saveCfg(){const {geminiKey,claudeKey,...rest}=CFG;store.set('cfg',rest);if(CFG.remember){store.set('key.gemini',geminiKey);store.set('key.claude',claudeKey);}else{store.del('key.gemini');store.del('key.claude');}}
+function aiSettingsUI(parent){
+  const box=h('details',{class:'box'});
+  box.innerHTML=`<summary>설정 — 음성 전사 · AI 피드백</summary>
+  <p class="notice" id="cfgNote" style="margin-top:10px"></p>
+  <h3>음성 전사</h3>
+  <div class="grid2">
+   <label class="f">전사 방법<select id="cfAsr"><option value="auto">자동 (실시간 인식 → Gemini 키가 있으면 Gemini → 재생하며 실시간 인식)</option><option value="live">실시간 인식만 (Chrome·Edge, 키 불필요)</option><option value="gemini">Gemini만 (필러·반복까지 그대로 적기, API 키 필요)</option></select></label>
+   <label class="f">Gemini API 키 (전사·AI 피드백 공용)<input type="password" id="cfGk" autocomplete="off" placeholder="aistudio.google.com 에서 무료 발급"></label>
+   <label class="f">Gemini 전사 모델<input type="text" id="cfGam"></label>
+   <div class="row"><button class="mini ghost" id="cfTest" type="button">Gemini 키 시험</button><span class="status" id="cfTestSt"></span></div>
+  </div>
+  <h3>AI 내용 피드백</h3>
+  <div class="grid2">
+   <label class="f">사용 방식<select id="cfProv"><option value="manual">내 AI 창에 붙여넣기 (키 불필요)</option><option value="claude">Claude API</option><option value="gemini">Gemini API (위 키 사용)</option></select></label>
+   <label class="f" id="cfCkW">Claude API 키<input type="password" id="cfCk" autocomplete="off"></label>
+   <label class="f" id="cfMW">피드백 모델<input type="text" id="cfM"></label>
+  </div>
+  <label class="f" style="flex-direction:row;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="cfRem"> 이 PC 브라우저에 키 기억 (공용 PC에서는 끄세요)</label>
+  <p class="hint">API를 쓰면 녹음 또는 텍스트가 해당 회사(Google·Anthropic)로 전송됩니다. 키는 HTML 파일에 저장되지 않습니다.</p>`;
+  parent.append(box);
+  const q=id=>box.querySelector('#'+id);
+  const note=()=>{const n=q('cfgNote');if(IS_MOBILE){n.textContent=CFG.geminiKey?'휴대폰에서는 녹음이 끝나면 Gemini가 받아 적습니다.':'현재는 PC용입니다. 휴대폰에서는 실시간 받아쓰기가 되지 않아, 전사를 하려면 아래에 Gemini API 키(무료)를 넣어야 합니다. 키가 없어도 녹음·포즈 분석은 됩니다.';n.classList.toggle('ok',!!CFG.geminiKey);return;}n.textContent=CFG.geminiKey?'Gemini 키가 있어 녹음이 끝나면 Gemini가 받아 적습니다(필러·반복까지, 실시간 표시는 없음, 마이크 허용 창도 반복되지 않음).':'말하는 동안 Chrome·Edge 실시간 인식이 화면에 바로 받아 적습니다(키 불필요). 원음 파일은 재생하면서 받아 적습니다(재생 시간만큼 걸림). 실시간 인식은 “어, 음” 같은 필러를 빼고 적는 경향이 있어, 필러까지 정확히 세려면 Gemini 키를 넣고 전사 방법을 ‘Gemini만’으로 고르세요.';n.classList.add('ok');};
+  q('cfAsr').value=CFG.asrEngine;q('cfGk').value=CFG.geminiKey;q('cfGam').value=CFG.geminiAsrModel;
+  q('cfProv').value=CFG.aiProvider;q('cfCk').value=CFG.claudeKey;q('cfRem').checked=!!CFG.remember;
+  const sync=()=>{const p=CFG.aiProvider;q('cfCkW').classList.toggle('hidden',p!=='claude');q('cfMW').classList.toggle('hidden',p==='manual');q('cfM').value=p==='gemini'?CFG.geminiModel:CFG.claudeModel;note();};
+  sync();
+  q('cfAsr').onchange=()=>{CFG.asrEngine=q('cfAsr').value;saveCfg();};
+  q('cfGk').onchange=()=>{CFG.geminiKey=q('cfGk').value.trim();saveCfg();note();};
+  q('cfTest').onclick=async()=>{const st=q('cfTestSt');st.classList.remove('err');if(!CFG.geminiKey){st.textContent='키를 먼저 넣으세요.';st.classList.add('err');return;}st.textContent='시험 중…';try{const t=await geminiTest();st.textContent='연결됨 (응답: '+t+')';}catch(e){st.textContent='실패: '+e.message;st.classList.add('err');}};
+  q('cfGam').onchange=()=>{CFG.geminiAsrModel=q('cfGam').value.trim()||'gemini-3.8-flash';saveCfg();};
+  q('cfProv').onchange=()=>{CFG.aiProvider=q('cfProv').value;saveCfg();sync();};
+  q('cfCk').onchange=()=>{CFG.claudeKey=q('cfCk').value.trim();saveCfg();};
+  q('cfM').onchange=()=>{if(CFG.aiProvider==='gemini')CFG.geminiModel=q('cfM').value.trim();else CFG.claudeModel=q('cfM').value.trim();saveCfg();};
+  q('cfRem').onchange=()=>{CFG.remember=q('cfRem').checked;saveCfg();};
+  return {get provider(){return CFG.aiProvider;},get model(){return CFG.aiProvider==='gemini'?CFG.geminiModel:CFG.claudeModel;},get key(){return CFG.aiProvider==='gemini'?CFG.geminiKey:CFG.claudeKey;},open(){box.open=true;box.scrollIntoView({behavior:'smooth'});}};
+}
+async function geminiCall(model,parts,json=true,_retry){
+  try{return await geminiCall0(model,parts,json);}catch(e){const m=/use (?:models\/)?(gemini-[\w.-]+)/i.exec(e.message);
+    if(!_retry&&m&&m[1]!==model){for(const k of ['geminiModel','geminiAsrModel'])if(CFG[k]===model)CFG[k]=m[1];saveCfg();return geminiCall(m[1],parts,json,true);}throw e;}
+}
+async function geminiCall0(model,parts,json=true){
+  if(!CFG.geminiKey)throw new Error('Gemini API 키가 없습니다. 설정에 넣으세요.');
+  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(CFG.geminiKey),{method:'POST',headers:{'content-type':'application/json'},
+    body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{temperature:0,...(json?{responseMimeType:'application/json'}:{})}})});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j?.error?.message||'HTTP '+r.status)+' (모델: '+model+')');
+  const t=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');if(!t)throw new Error('빈 응답'+(j.candidates?.[0]?.finishReason?' ('+j.candidates[0].finishReason+')':''));return t;
+}
+async function callAI(ai,prompt){
+  if(ai.provider==='claude'){
+    if(!CFG.claudeKey)throw new Error('Claude API 키가 없습니다.');
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':CFG.claudeKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:ai.model||'claude-sonnet-5-5',max_tokens:8000,messages:[{role:'user',content:prompt}]})});
+    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j?.error?.message||'HTTP '+r.status);return (j.content||[]).map(c=>c.text||'').join('');
+  }
+  if(ai.provider==='gemini')return geminiCall(ai.model||'gemini-3.8-flash',[{text:prompt}]);
+  throw new Error('manual');
+}
+/* ---------- 전사: Gemini / 실시간 인식 / Whisper ---------- */
+function encodeWav(samples,sr){const n=samples.length,buf=new ArrayBuffer(44+n*2),v=new DataView(buf);const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++){const x=Math.max(-1,Math.min(1,samples[i]));v.setInt16(44+i*2,x<0?x*32768:x*32767,true);}return new Blob([buf],{type:'audio/wav'});}
+const FILLER_EX={ja:'えー、あの、えっと、まあ、その',ko:'어, 음, 그, 저, 이제',en:'um, uh, er, like',fr:'euh, ben, bah, bon',zh:'嗯, 呃, 那个, 就是'};
+async function geminiTranscribe(src,lang,say,an,clean){
+  const d=src.samples?src:await decodeMono(src);an=an||analyzeSpeech(d.samples,d.sr);
+  /* 4분 이하 조각으로, 되도록 무음에서 자른다 */
+  const MAX=240,cuts=[0];let last=0;
+  while(d.duration-last>MAX){let best=last+MAX,bg=0;for(let k=1;k<an.segs.length;k++){const a=an.segs[k-1].e,b=an.segs[k].s,m=(a+b)/2;if(m>last+MAX*0.6&&m<last+MAX&&b-a>bg){bg=b-a;best=m;}}cuts.push(best);last=best;}
+  cuts.push(d.duration);
+  const segs=[],texts=[];
+  for(let c=0;c+1<cuts.length;c++){
+    say(`Gemini로 전사 중… ${cuts.length>2?(c+1)+'/'+(cuts.length-1)+' 조각 ':''}(보통 10~60초)`);
+    const a=Math.floor(cuts[c]*d.sr),b=Math.floor(cuts[c+1]*d.sr);
+    const wav=encodeWav(d.samples.subarray(a,b),d.sr),b64=(await blobToDataURL(wav)).split(',')[1];
+    const prompt=clean?`Transcribe this ${LANGS[lang].name==='일본어'?'Japanese':LANGS[lang].name==='한국어'?'Korean':LANGS[lang].name==='영어'?'English':LANGS[lang].name==='프랑스어'?'French':'Chinese'} speech accurately in its original language, as a clean script for interpretation training. Do NOT translate or summarize. Use correct punctuation and standard orthography (kanji/kana as normally written). Omit only meaningless fillers (e.g. ${FILLER_EX[lang]}); keep all content words, numbers and proper nouns exactly. Write [?] for unintelligible parts.
+Start a new segment at each sentence. "start" is the start time in seconds (number) from the beginning of this audio.
+Output JSON only: {"segments":[{"start":0.0,"text":"..."}]}`:`Transcribe this ${LANGS[lang].name==='일본어'?'Japanese':LANGS[lang].name==='한국어'?'Korean':LANGS[lang].name==='영어'?'English':LANGS[lang].name==='프랑스어'?'French':'Chinese'} speech VERBATIM in its original language. Do NOT translate, summarize, or correct anything.
+Rules:
+- Keep every filler word exactly as spoken (e.g. ${FILLER_EX[lang]}), every repetition, false start, cut-off word and self-correction (e.g. a cut-off word followed by its corrected form).
+- Do not fix grammar or word choice. Write numbers as spoken.
+- Write [?] for unintelligible parts. Do not write anything for silence or background noise. If there is no speech, return an empty list.
+- Start a new segment at each pause or sentence boundary. "start" is the start time in seconds (number) from the beginning of this audio.
+Output JSON only: {"segments":[{"start":0.0,"text":"..."}]}`;
+    const out=await geminiCall(CFG.geminiAsrModel||'gemini-3.8-flash',[{inline_data:{mime_type:'audio/wav',data:b64}},{text:prompt}]);
+    let j;try{const t=out.replace(/```(?:json)?/g,'');j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));}catch{throw new Error('Gemini 응답을 읽지 못했습니다.');}
+    for(const s of j.segments||[]){const tx=String(s.text||'').trim();if(!tx)continue;let st=Number(s.start);if(!isFinite(st)&&typeof s.start==='string'){const m=s.start.match(/(\d+):(\d+(?:\.\d+)?)/);st=m?+m[1]*60+ +m[2]:0;}segs.push({t:+(cuts[c]+(st||0)).toFixed(2),text:tx});texts.push(tx);}
+  }
+  if(!texts.length)throw new Error('인식된 발화가 없습니다.');
+  return {text:texts.join(noSpaceLang(lang)?'':' ').replace(/\s+/g,' ').trim(),segs};
+}
+const SRcls=window.SpeechRecognition||window.webkitSpeechRecognition;
+const chromeVer=()=>Number(/(?:Chrome|Chromium)\/(\d+)/.exec(navigator.userAgent)?.[1]||0);
+const SR_ERR={'not-allowed':'음성 인식 권한이 막혀 있습니다(Chrome 사이트 설정에서 마이크 허용)','service-not-allowed':'브라우저가 음성 인식 서비스를 허용하지 않습니다(데스크톱 Chrome에서 여세요)','network':'음성 인식 서비스에 연결할 수 없습니다(인터넷 확인)','language-not-supported':'이 언어는 실시간 인식을 지원하지 않습니다','audio-capture':'입력 소리를 가져오지 못했습니다'};
+/* Chrome·Edge 실시간 음성 인식. track을 주면(Chrome 135+) 그 소리를, 없으면 마이크를 받아 적는다 */
+class LiveASR{
+  start(lang,clock,opts={}){this.segs=[];this.interim='';this.on=true;this.err='';this.lang=lang;this.opts=opts;this.clock=clock;
+    if(!SRcls){this.err='이 브라우저에는 실시간 인식 기능이 없습니다(Chrome·Edge 필요)';return this;}
+    this._run();return this;}
+  _run(){if(!this.on)return;let r;try{r=new SRcls();}catch(e){this.err=e.message;return;}this.r=r;
+    r.lang=LANGS[this.lang].speech;r.continuous=true;r.interimResults=true;let committed=0,st=null;
+    r.onstart=()=>{this.opts.onStart&&this.opts.onStart();};
+    r.onresult=ev=>{if(this.r!==r)return;const pend=[];
+      for(let i=committed;i<ev.results.length;i++){const res=ev.results[i],raw=res[0].transcript.trim();if(st==null)st=Math.max(0,this.clock()-1);
+        if(res.isFinal){committed=i+1;if(raw)this.segs.push({t:+st.toFixed(2),text:raw});st=null;}else if(raw)pend.push(raw);}
+      this.interim=pend.join(' ');this.opts.onUpdate&&this.opts.onUpdate(this);};
+    r.onerror=ev=>{if(ev.error==='no-speech'||ev.error==='aborted')return;this.err=SR_ERR[ev.error]||ev.error;if(['not-allowed','service-not-allowed','language-not-supported','audio-capture'].includes(ev.error))this.on=false;this.opts.onUpdate&&this.opts.onUpdate(this);};
+    r.onend=()=>{if(this.r!==r)return;this.r=null;this.interim='';this.opts.onEnd&&this.opts.onEnd();if(this._stopRes){const f=this._stopRes;this._stopRes=null;f();return;}if(this.on)setTimeout(()=>this._run(),160);};
+    try{if(this.opts.track)r.start(this.opts.track);else r.start();}catch(e){if(this.opts.track&&!this.opts.fileOnly){try{this.opts.track=null;r.start();return;}catch{}}this.err=e.message;this.on=false;}}
+  stop(){this.on=false;return new Promise(res=>{if(!this.r)return res(this.result());const done=()=>res(this.result());this._stopRes=done;setTimeout(()=>{if(this._stopRes===done){this._stopRes=null;try{this.r&&this.r.abort();}catch{}done();}},2500);try{this.r.stop();}catch{this._stopRes=null;done();}});}
+  abort(){this.on=false;const r=this.r;this.r=null;try{r&&r.abort();}catch{}return this.text();}
+  text(){const j=noSpaceLang(this.lang)?'':' ';return (this.segs.map(s=>s.text).join(j)+(this.interim?j+this.interim:'')).trim();}
+  result(){return {text:this.segs.map(s=>s.text).join(noSpaceLang(this.lang)?'':' ').trim(),segs:this.segs.slice(),err:this.err};}
+}
+/* 녹음 파일·원음 파일을 재생하면서 실시간 인식으로 받아 적는다(처음 버전 전사기와 같은 방식, 재생 시간만큼 걸림) */
+async function mediaLiveTranscribe(blob,lang,say,onText,knownDur){
+  if(!SRcls)throw new Error('이 브라우저에는 실시간 인식 기능이 없습니다(Chrome·Edge 필요)');
+  if(chromeVer()<135)throw new Error('파일을 실시간으로 받아 적으려면 데스크톱 Chrome 135 이상이 필요합니다');
+  const a=new Audio(URL.createObjectURL(blob));a.preload='auto';
+  const ac=new AudioContext(),node=ac.createMediaElementSource(a),dest=ac.createMediaStreamDestination();node.connect(dest);
+  /* 스피커로는 내보내지 않는다: 연습 전에 원음을 미리 듣지 않도록 소리 없이 받아 적는다 */
+  await ac.resume();
+  let ended=false;const tick=setInterval(()=>say(`소리 없이 실시간 전사 중… ${fmt(a.currentTime)} / ${fmt(isFinite(a.duration)?a.duration:(knownDur||0))} (재생 시간만큼 걸립니다)`),250);
+  const live=new LiveASR().start(lang,()=>a.currentTime,{track:dest.stream.getAudioTracks()[0],fileOnly:true,onStart:()=>{if(!ended)a.play().catch(()=>{});},onEnd:()=>{if(!ended)a.pause();},onUpdate:l=>onText&&onText(l.text())});
+  if(!live.on&&live.err){clearInterval(tick);ac.close();throw new Error(IS_MOBILE?'이 휴대폰 브라우저는 녹음 파일 받아 적기를 지원하지 않습니다('+live.err+')':live.err);}
+  await new Promise(res=>{a.onended=res;a.onerror=res;const chk=setInterval(()=>{if(!live.on&&live.err){clearInterval(chk);res();}},300);a.addEventListener('ended',()=>clearInterval(chk));});
+  ended=true;clearInterval(tick);const out=await live.stop();a.pause();try{ac.close();}catch{}
+  if(!out.text)throw new Error(out.err||'인식된 말이 없습니다');
+  return out;
+}
+/* 휴대폰(시험 기능): 녹음이 끝난 뒤 녹음 파일을 소리 없이 재생하며 실시간 인식으로 받아 적는다. 마이크를 쓰지 않으므로 녹음과 충돌하지 않는다. Chrome 135 이상 */
+function mobileMediaOK(){return false;/* 2026-11-29 안드로이드 Chrome에서 실패 확인 → 사용 안 함 */}
+const ENG_NAME={gemini:'Gemini',live:'실시간 인식',media:'재생하며 실시간 인식',whisper:'Whisper'};
+/* 전사 순서: 녹음 중 받아 둔 실시간 인식 → (Gemini 키가 있으면) Gemini → 재생하며 실시간 인식 */
+async function transcribeAny(src,lang,say,an,live,onText){
+  const e0=CFG.asrEngine||'auto';
+  let order;
+  if(e0==='auto')order=[live&&live.text?'live':null,CFG.geminiKey?'gemini':null,(IS_MOBILE&&!mobileMediaOK())?null:'media'].filter(Boolean);
+  else if(e0==='live')order=[live&&live.text?'live':null,(IS_MOBILE&&!mobileMediaOK())?null:'media'].filter(Boolean);
+  else if(e0==='gemini')order=['gemini'];
+  else order=[live&&live.text?'live':null,CFG.geminiKey?'gemini':null,(IS_MOBILE&&!mobileMediaOK())?null:'media'].filter(Boolean);
+  if(!order.length)throw new Error(IS_MOBILE?'휴대폰에서는 녹음과 실시간 인식을 함께 쓸 수 없어서, 전사에 Gemini API 키(무료)가 필요합니다. 1단계 ‘설정’에 키를 넣고 ‘다시 전사’를 누르세요':'전사할 방법이 없습니다. 설정에 Gemini 키를 넣거나 ‘전사 고치기’로 직접 입력하세요');
+  const errs=[];
+  for(const e of order){
+    try{
+      if(e==='live')return {text:live.text,segs:live.segs,engine:'실시간 인식',notes:errs};
+      if(e==='gemini'){const o=await geminiTranscribe(src,lang,say,an);return {...o,engine:'Gemini',notes:errs};}
+      if(e==='media'){const b=src instanceof Blob?src:encodeWav(src.samples,src.sr);const o=await mediaLiveTranscribe(b,lang,say,onText,an&&an.duration);return {...o,engine:'실시간 인식(재생)',notes:errs};}
+      if(e==='whisper'){const o=await transcribe(src,lang,say,an);return {...o,engine:'Whisper'};}
+    }catch(err){errs.push(ENG_NAME[e]+': '+err.message);say(ENG_NAME[e]+' 실패 ('+err.message+') — 다음 방법으로 시도합니다.');await sleep(1200);}
+  }
+  throw new Error(errs.join(' / ')||'전사 방법이 없습니다');
+}
+/* AI 창에서 복사한 JSON은 따옴표·줄바꿈·쉼표가 깨져 있는 일이 많아 고쳐서 읽는다 */
+function repairJSON(t){
+  let out='',inS=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(!inS){if(c==='"'){inS=true;out+=c;}else out+=c;continue;}
+    if(c==='\\'){out+=c+(t[i+1]??'');i++;continue;}
+    if(c==='"'){let k=i+1;while(k<t.length&&/\s/.test(t[k]))k++;const nx=t[k];if(nx===undefined||/[,}\]:]/.test(nx)){inS=false;out+=c;}else out+='\\"';continue;}
+    if(c==='\n'){out+='\\n';continue;}if(c==='\r')continue;if(c==='\t'){out+='\\t';continue;}
+    out+=c;}
+  return out.replace(/,\s*([}\]])/g,'$1');
+}
+function parseAIJSON(text){
+  let t=String(text||'').replace(/```(?:json|JSON)?/g,'').replace(/^\uFEFF/,'');const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('JSON을 찾지 못했습니다. AI 답의 { 부터 } 까지 전부 복사했는지 확인하세요.');
+  t=t.slice(a,b+1);let j,err;
+  for(const f of [x=>x,repairJSON,x=>repairJSON(x.replace(/[“”]/g,'"'))]){try{j=JSON.parse(f(t));break;}catch(e){err=err||e;}}
+  if(!j)throw new Error('AI 답의 형식이 깨져 있습니다('+err.message+'). AI 창에서 답 오른쪽 위의 ‘복사’ 버튼으로 다시 복사해 보세요.');
+  j.edits=Array.isArray(j.edits)?j.edits.filter(e=>e&&typeof e==='object'):[];j.omissions=Array.isArray(j.omissions)?j.omissions:[];
+  if(typeof j.post_edit==='string')j.post_edit=[{segment:1,text:j.post_edit}];if(!Array.isArray(j.post_edit))j.post_edit=[];
+  for(const e of j.edits){if(!CATS.includes(e.category))e.category='기타';e.segment=+e.segment||1;}
+  return j;
+}
+const MODE_NOTE={
+  sim:'동시통역이므로 실시간 처리의 제약을 고려하세요. 의미 손실 없는 압축·생략(전략적 생략)은 누락으로 보지 말고 note에서 긍정적으로 언급할 수 있습니다. 핵심 정보(주장, 숫자, 고유명사, 인과·대조 관계)의 누락은 반드시 지적하세요.',
+  cons:'순차통역이므로 구간별로 원문 정보가 얼마나 완전하게 전달되었는지(완전성), 논리 관계 재구성, 숫자·고유명사 정확성을 중점적으로 보세요. 구간 번호(segment)를 반드시 표시하세요.',
+  sight:'문장구역(시역)이므로 원문 어순에 끌려간 부자연스러운 구조, 문장 끝맺음 처리, 정보 누락을 중점적으로 보세요.',
+  shadow:'쉐도잉(같은 언어 따라 말하기)입니다. 원문과 다른 부분을 누락·오류·첨가 중심으로 지적하세요.'
+};
+function buildPrompt({mode,src,tgt,segments,metrics}){
+  const S=LANGS[src].name,T=LANGS[tgt].name,name={sim:'동시통역',cons:'순차통역',sight:'문장구역(시역)',shadow:'쉐도잉'}[mode];
+  const body=segments.map(s=>`### 구간 ${s.n}${s.time?' ('+s.time+')':''}\n[원문]\n${s.source||'(원문 없음)'}\n[학생 전사문]\n${s.transcript||'(발화 없음)'}`).join('\n\n');
+  return `당신은 ${S}→${T} ${name} 교육을 담당하는 통번역대학원 교수입니다. 학생의 자습 결과를 원문과 대조해 엄밀하고 근거 있는 피드백을 작성하세요.
+
+[원칙]
+1. 학생 전사문은 자동 음성인식 결과입니다. 동음이의어, 한자·가나 표기 차이, 띄어쓰기처럼 소리로는 맞게 말했을 가능성이 높은 차이는 category를 "인식오류의심"으로 분류하고 평가·점수에서 제외하세요.
+2. 문법 오류(조사·어미·활용·호응)와 표현 문제(어휘 선택·자연스러움·문체·경어)는 반드시 구분해 각각 "문법", "표현"으로 분류하세요. 의미가 달라진 경우는 "오역", 원문에 없는 정보를 덧붙인 경우는 "첨가", 숫자·고유명사·단위 오류는 "숫자·고유명사"로 분류하세요.
+3. ${MODE_NOTE[mode]}
+4. 오토 포스트에디팅: 각 구간마다 학생의 통역을 바탕으로 오역·누락을 바로잡고 어색한 표현과 문법을 고친 "최소 수정본"을 쓰세요. 새로 번역하지 말고 학생의 문장 구조와 어휘를 가능한 한 유지하며, 필러와 반복 발화는 삭제합니다.
+5. edits의 "student"에는 학생 전사문에 실제로 있는 구절을 그대로 복사하세요(누락이라 해당 구절이 없으면 빈 문자열).
+6. 칭찬은 구체적인 근거가 있을 때만 쓰고, 과장하지 마세요.
+
+[자동 측정 유창성 지표 — 참고]
+${metrics}
+
+[자료]
+${body}
+
+[출력] 아래 형식의 JSON 하나만 \`\`\`json 코드 블록 안에 출력하세요. 다른 설명은 쓰지 마세요. 문자열 안에서 큰따옴표(")는 쓰지 말고 「」나 ‘’를 쓰세요. 줄바꿈 없이 한 문자열은 한 줄로 쓰세요.
+{"post_edit":[{"segment":1,"text":"구간 1 최소 수정본"}],
+"edits":[{"segment":1,"student":"학생 구절","revised":"수정 구절","category":"누락|오역|표현|문법|첨가|숫자·고유명사|인식오류의심|기타","source":"관련 원문 구절","note":"이유 1~2문장(한국어)","severity":1}],
+"omissions":[{"segment":1,"source":"빠진 원문 구절","importance":"핵심|부수"}],
+"scores":{"정확성":1,"완전성":1,"표현":1,"전달력":1},
+"strengths":["근거 있는 강점"],"improvements":["다음 연습에서 고칠 점(구체적 방법 포함)"],
+"overall":"총평 3~5문장"}
+severity는 1(경미)~3(심각), scores는 1~5점입니다.`;
+}
+/* AI 패널: 실행 버튼 + 붙여넣기 + 결과 표시 */
+function aiPanel(parent,{ai,getInput,onResult}){
+  const wrap=h('div');parent.append(wrap);
+  const st=h('p',{class:'status',role:'status'});
+  let lastPrompt='';
+  const run=h('button',{onclick:async()=>{const inp=getInput();if(!inp)return;const prompt=buildPrompt(inp);lastPrompt=prompt;
+    if(ai.provider==='manual'){manual.classList.remove('hidden');try{await navigator.clipboard.writeText(prompt);st.textContent='① 채점 지시문을 복사했습니다. 아래 순서대로 하세요.';}catch{pa.value=prompt;pa.select();st.textContent='자동 복사가 막혀 아래 칸에 프롬프트를 넣었습니다. Ctrl+C로 복사한 뒤 칸을 비우고 답을 붙여 넣으세요.';}return;}
+    if(!ai.key){ai.open();st.textContent='API 키를 입력하세요.';return;}
+    run.disabled=true;st.classList.remove('err');st.textContent='AI가 원문과 대조하는 중… (30초~2분)';
+    try{const fb=parseAIJSON(await callAI(ai,prompt));onResult(fb);st.textContent='AI 피드백을 받았습니다.';}catch(e){st.classList.add('err');st.textContent='API 실패: '+e.message+' — 아래 방법으로 내 AI 창에서 받을 수 있습니다.';manual.classList.remove('hidden');}finally{run.disabled=false;}}},'AI 내용 피드백·오토 포스트에디팅');
+  const manual=h('div',{class:'hidden'}),pa=h('textarea',{placeholder:'AI가 돌려준 답을 여기에 붙여 넣으세요'});
+  const link=(u,t)=>h('a',{href:u,target:'_blank',rel:'noopener'},t);
+  manual.append(h('ol',{class:'hint',style:'margin:6px 0 8px 18px;padding:0'},
+    h('li',null,'채점 지시문(원문·내 통역·채점 기준)을 복사합니다: ',h('button',{class:'mini',onclick:async()=>{try{await navigator.clipboard.writeText(lastPrompt);st.textContent='채점 지시문을 복사했습니다. AI 창에 붙여 넣으세요.';st.classList.remove('err');}catch{pa.value=lastPrompt;pa.select();st.textContent='자동 복사가 막혀 아래 칸에 넣었습니다. Ctrl+C로 복사한 뒤 칸을 비우세요.';}}},'채점 지시문 복사')),
+    h('li',null,'평소 쓰는 AI 창을 열어 붙여 넣고(Ctrl+V) 보내세요: ',link('https://claude.ai/new','Claude'),' · ',link('https://chatgpt.com/','ChatGPT'),' · ',link('https://gemini.google.com/app','Gemini')),
+    h('li',null,'AI 답의 코드 블록 오른쪽 위 ‘복사’ 버튼으로 답을 복사해 아래 칸에 붙여 넣고 ‘피드백 받기’를 누르면, 이 화면에 오류 표와 수정본이 나옵니다.')),
+    h('p',{class:'hint'},'키 없이 쓰는 방법입니다. 설정에서 ‘AI 내용 피드백’을 Claude API나 Gemini API로 바꾸고 키를 넣으면 이 과정 없이 버튼 하나로 바로 나옵니다.'),pa,h('div',{class:'row'},h('button',{class:'ghost',onclick:()=>{try{const fb=parseAIJSON(pa.value);onResult(fb);st.textContent='피드백을 불러왔습니다.';manual.classList.add('hidden');pa.value='';st.classList.remove('err');}catch(e){st.classList.add('err');st.textContent='읽지 못했습니다: '+e.message;}}},'피드백 받기')));
+  wrap.append(h('div',{class:'row'},run,h('span',{class:'hint'},'원문이 있어야 내용 피드백을 받을 수 있습니다.')),st,manual);
+}
+function renderAI(parent,fb,{results,lang,onSeek}){
+  parent.innerHTML='';
+  const counts={};for(const c of CATS)counts[c]=0;for(const e of fb.edits)counts[e.category]++;
+  const om=fb.omissions.length;
+  const head=h('div');
+  if(fb.scores&&typeof fb.scores==='object'){const sc=h('div',{style:'max-width:420px'});for(const[k,v]of Object.entries(fb.scores)){const n=Math.max(0,Math.min(5,+v||0));sc.append(h('div',{class:'scorebar'},h('span',null,k),h('div',{class:'bar'},h('i',{style:`width:${n*20}%`})),h('b',null,String(n))));}head.append(h('h3',null,'AI 추정 점수 (참고용, 1~5)'),sc);}
+  if(fb.overall)head.append(h('h3',null,'총평'),h('p',null,fb.overall));
+  const lst=(t,a)=>Array.isArray(a)&&a.length?[h('h3',null,t),h('ul',null,a.map(x=>h('li',null,String(x))))]:[];
+  head.append(...lst('잘한 점',fb.strengths),...lst('다음 연습에서 고칠 점',fb.improvements));
+  parent.append(head);
+  /* 오류 유형 집계 */
+  const valid=fb.edits.filter(e=>e.category!=='인식오류의심').length;
+  parent.append(h('h3',null,`오류 유형별 집계 (인식오류의심 ${counts['인식오류의심']}건은 제외, 총 ${valid}건 · 누락 목록 ${om}건)`));
+  const chips=h('div',{class:'chips'});let filter=null;
+  const tb=h('tbody');
+  const paint=()=>{tb.innerHTML='';for(const e of fb.edits){if(filter&&e.category!==filter)continue;
+    const tr=h('tr',{class:'click',title:'클릭하면 해당 위치의 녹음을 재생합니다'},
+      h('td',null,results.length>1?String(e.segment):''),
+      h('td',null,h('span',{class:'cat',style:`background:${CAT_COLOR[e.category]}`},e.category)),
+      h('td',{class:'diff'},h('del',null,e.student||'(없음)'),' → ',h('ins',null,e.revised||'(삭제)')),
+      h('td',null,e.source||''),h('td',null,(e.note||'')+(e.severity?` (심각도 ${e.severity})`:'')));
+    tr.onclick=()=>onSeek&&onSeek(e.segment,e.student);tb.append(tr);}
+    for(const c of chips.children)c.setAttribute('aria-pressed',String((c.dataset.c||null)===filter));};
+  chips.append(h('button',{class:'chip','data-c':'',onclick:()=>{filter=null;paint();}},`전체 ${fb.edits.length}`));
+  for(const c of CATS)if(counts[c])chips.append(h('button',{class:'chip','data-c':c,onclick:()=>{filter=c;paint();}},`${c} ${counts[c]}`));
+  chips.firstChild.dataset.c='';
+  parent.append(chips,h('div',{style:'overflow-x:auto'},h('table',{class:'t'},h('thead',null,h('tr',null,h('th',null,results.length>1?'구간':''),h('th',null,'유형'),h('th',null,'학생 → 수정'),h('th',null,'원문'),h('th',null,'설명'))),tb)));
+  paint();
+  if(om){parent.append(h('h3',null,'누락된 원문 정보'),h('ul',null,fb.omissions.map(o=>h('li',null,(results.length>1?`[구간 ${o.segment||1}] `:'')+(o.importance?`(${o.importance}) `:'')+(o.source||o.text||'')))));}
+  /* 오토 포스트에디팅 */
+  parent.append(h('h3',null,'오토 포스트에디팅 — 내 통역 대비 최소 수정본'),h('p',{class:'hint'},'빨간 취소선은 지워진 부분, 초록 밑줄은 고쳐 넣은 부분입니다. 필러·반복도 지워집니다.'));
+  for(const r of results){const pe=fb.post_edit.find(p=>(+p.segment||1)===r.n);if(!pe)continue;
+    const box=h('div',{class:'seg'});box.append(h('div',{class:'hd'},h('b',null,results.length>1?`구간 ${r.n}`:'전체')));
+    const d=h('div',{class:'tx diff'+(noSpaceLang(lang)?' ja':'')});d.innerHTML=diffHTML(r.transcript||'',pe.text||'',lang);
+    const clean=h('div',{class:'tx hidden'+(noSpaceLang(lang)?' ja':'')},pe.text||'');
+    box.append(h('div',{class:'row',style:'margin-bottom:6px'},h('button',{class:'mini ghost',onclick:()=>{d.classList.toggle('hidden');clean.classList.toggle('hidden');}},'수정 표시 / 수정본만 보기 전환')),d,clean);parent.append(box);}
+}
+
+/* ---------- 유창성 지표 표시 ---------- */
+function fluencyStats(an,text,lang,extra={}){
+  const marks=textMarks(text,lang),fill=marks.filter(m=>m.kind==='filler').length,maybe=marks.filter(m=>m.kind==='filler?').length,rep=marks.filter(m=>m.kind==='rep'||m.kind==='restart').length;
+  const mins=Math.max(an.span||an.duration,1)/60,chars=countChars(text,lang);
+  return {marks,fill,maybe,rep,chars,rate:an.speech?Math.round(chars/(an.speech/60)):0,artRate:Math.round(chars/mins),pauses:an.pauses.length,pauseTotal:an.pauseTotal,longest:an.longest,onset:an.onset,
+    phon:an.span?Math.round(an.speech/an.span*100):0,fillPerMin:Math.round(fill/mins*10)/10,repPerMin:Math.round(rep/mins*10)/10,pausePerMin:Math.round(an.pauses.length/mins*10)/10,...extra};
+}
+function metricsBox(st,lang,opts={}){
+  const M=(v,l,warn)=>h('div',{class:'metric'+(warn?' warn':'')},h('b',null,v),h('span',null,l));
+  const g=h('div',{class:'metrics'});
+  if(opts.onsetLabel!==false&&st.onset!=null)g.append(M(fmtS(st.onset),opts.onsetLabel||'발화 시작까지',st.onset>(opts.onsetWarn??3)));
+  if(!opts.noPause)g.append(M(String(st.pauses),`포즈 (${opts.minPause??1}초 이상)`,st.pausePerMin>4),M(fmtS(st.longest),'최장 포즈',st.longest>3),M(fmtS(st.pauseTotal),'포즈 합계'));
+  g.append(M(String(st.fill),`필러 (분당 ${st.fillPerMin})`,st.fillPerMin>3),M(String(st.maybe),'필러 가능성'),M(String(st.rep),`반복·말 고침 (분당 ${st.repPerMin})`,st.repPerMin>2),
+    M(st.phon+'%','발화 비율 (발화/전체)'),M(String(st.rate),`발화 속도 (${unitName(lang)}/분)`));
+  for(const x of opts.extra||[])g.append(M(x[0],x[1],x[2]));
+  return g;
+}
+function metricsText(st,lang){return `- 포즈(${st.minPause||1}초 이상) ${st.pauses}회, 최장 ${st.longest}초, 합계 ${st.pauseTotal}초\n- 필러 ${st.fill}회(분당 ${st.fillPerMin}), 반복·말 고침 ${st.rep}회\n- 발화 비율 ${st.phon}%, 발화 속도 ${st.rate}${unitName(lang)}/분${st.onset!=null?`\n- 발화 시작까지 ${st.onset}초`:''}`;}
+
+/* ---------- 결과 카드 (구간 1개) ---------- */
+/* r: {n,label,blob,url,an,transcript,asrSegs,source,time,stats} */
+function resultCard(parent,r,{lang,minPause,onChange,onsetLabel,onsetWarn,extraMetrics,statusId,noPause,who}){
+  who=who||'통역';
+  const box=h('div',{class:'seg'});parent.append(box);
+  const audio=h('audio',{controls:true,src:r.url,preload:'metadata'});audio._blob=r.blob;
+  const wave=makeWave(box,{label:noPause?'내 '+who:'내 '+who+' · 보라색 = 포즈',onSeek:t=>{audio.currentTime=t;audio.play();}});
+  box.prepend(h('div',{class:'hd'},h('b',null,r.label||'내 통역'),h('span',{class:'pill'},'녹음 '+fmt(r.an.duration))));
+  box.append(audio);
+  audio.ontimeupdate=()=>wave.set({cursor:audio.currentTime});
+  wave.set({env:r.an.env,duration:r.an.duration,pauses:noPause?[]:r.an.pauses});
+  if(r.an.silentRecording)box.append(h('p',{class:'notice'},'녹음에서 목소리를 거의 찾지 못했습니다. 마이크 선택과 음량을 확인하세요.'));
+  if(r.source)box.append(h('details',{class:'box'},h('summary',null,'원문 보기'),h('div',{class:'srcbox'+(noSpaceLang(r.srcLang)?' ja':'')},r.source)));
+  const mWrap=h('div');box.append(mWrap);
+  const pzWrap=h('div',{class:'chips'});if(!noPause)box.append(h('h3',null,'포즈 위치 (클릭해서 듣기)'),pzWrap);
+  const view=h('div',{class:'tx'+(noSpaceLang(lang)?' ja':'')}),ta=h('textarea',{class:'hidden'+(noSpaceLang(lang)?' ja':''),rows:6});
+  const st=h('p',{class:'status',id:statusId||undefined});
+  const btnEdit=h('button',{class:'mini ghost',onclick:()=>{if(ta.classList.contains('hidden')){ta.value=r.transcript||'';ta.classList.remove('hidden');view.classList.add('hidden');btnEdit.textContent='수정 완료 · 다시 분석';}else{r.transcript=ta.value.trim();ta.classList.add('hidden');view.classList.remove('hidden');btnEdit.textContent='전사 고치기';paint();onChange&&onChange();}}},'전사 고치기');
+  const btnAsr=h('button',{class:'mini ghost',onclick:()=>doAsr()},'다시 전사');
+  const engTag=h('span',{class:'pill'},r.asrEngine?'전사: '+r.asrEngine:'');
+  box.append(h('h3',null,'내 '+who+' 전사 ',h('span',{class:'pill'},'노랑=필러 · 점선=필러 가능성 · 주황=반복·말 고침'),' ',engTag),h('p',{class:'hint'},'실시간 인식은 “어, 음” 같은 필러를 지우고 적는 경향이 있습니다(Gemini 전사는 필러까지 적도록 지시합니다). 녹음을 들으며 빠진 곳을 ‘전사 고치기’로 넣으면 집계가 다시 계산됩니다.'),h('div',{class:'row'},btnEdit,btnAsr),st,view,ta);
+  function paint(){
+    r.stats=fluencyStats(r.an,r.transcript||'',lang);r.stats.minPause=minPause;
+    mWrap.innerHTML='';mWrap.append(metricsBox(r.stats,lang,{minPause,onsetLabel,onsetWarn,noPause,extra:extraMetrics?extraMetrics(r):[]}));engTag.textContent=r.asrEngine?'전사: '+r.asrEngine:'';
+    view.innerHTML=r.transcript?renderMarked(r.transcript,r.stats.marks):'<span class="hint">아직 전사가 없습니다. ‘다시 전사’를 누르거나 ‘전사 고치기’로 직접 입력하세요.</span>';
+    pzWrap.innerHTML='';if(!r.an.pauses.length)pzWrap.append(h('span',{class:'hint'},'기준 이상의 포즈가 없습니다.'));
+    for(const p of r.an.pauses)pzWrap.append(h('button',{class:'chip',onclick:()=>{audio.currentTime=Math.max(0,p.start-1.5);audio.play();}},`${fmt(p.start)} · ${p.dur.toFixed(1)}초`));
+  }
+  async function doAsr(){btnAsr.disabled=true;st.classList.remove('err');
+    try{const out=await transcribeAny(r.blob||r.decoded,lang,m=>{st.textContent=m;},r.an,r.live,t=>{view.textContent=t;});r.transcript=out.text;r.asrSegs=out.segs;r.asrEngine=out.engine;st.textContent=out.engine+'(으)로 전사했습니다.'+(out.notes&&out.notes.length?' (먼저 시도한 방법 실패: '+out.notes.join(' / ')+')':'')+' 잘못 적힌 곳은 ‘전사 고치기’로 바로잡으세요.';paint();onChange&&onChange();}
+    catch(e){st.classList.add('err');st.textContent='전사 실패 — '+e.message+(/전사 고치기/.test(e.message)?'':' · ‘전사 고치기’로 직접 입력할 수도 있습니다.');}finally{btnAsr.disabled=false;}}
+  paint();
+  return {box,audio,paint,doAsr,seekText(q){if(!q){audio.play();return;}const probe=q.replace(/\s+/g,'').slice(0,6);let t=0;
+      if(r.asrSegs&&r.asrSegs.length){const hit=r.asrSegs.find(s=>s.text.replace(/\s+/g,'').includes(probe.slice(0,4)));if(hit)t=hit.t;else{const i=(r.transcript||'').indexOf(q.slice(0,5));if(i>=0)t=i/(r.transcript.length||1)*r.an.duration;}}
+      else{const i=(r.transcript||'').indexOf(q.slice(0,5));if(i>=0)t=i/(r.transcript.length||1)*r.an.duration;}
+      audio.currentTime=Math.max(0,t-1);audio.play();box.scrollIntoView({behavior:'smooth',block:'center'});}};
+}
+
+/* ---------- 학습 기록 (이 브라우저) ---------- */
+function addHistory(entry){const a=store.get('history',[]);a.unshift(entry);store.set('history',a.slice(0,200));}
+function historyUI(parent,mode){store.del('history');return {paint(){}};
+
+  const wrap=h('div');parent.append(wrap);
+  const paint=()=>{const a=store.get('history',[]).filter(x=>x.mode===mode);wrap.innerHTML='';
+    if(!a.length){wrap.append(h('p',{class:'hint'},'아직 기록이 없습니다. 분석을 마치면 핵심 지표가 이 브라우저에 자동으로 쌓입니다(녹음은 저장되지 않음).'));return;}
+    const tb=h('tbody');for(const x of a.slice(0,30))tb.append(h('tr',null,h('td',null,x.date),h('td',null,x.title||''),h('td',null,x.dur||''),h('td',null,String(x.pauses??'')),h('td',null,String(x.fillPerMin??'')),h('td',null,String(x.repPerMin??'')),h('td',null,x.extra||'')));
+    wrap.append(h('div',{style:'overflow-x:auto'},h('table',{class:'t hist'},h('thead',null,h('tr',null,...['날짜','자료','길이','포즈','필러/분','반복/분','기타'].map(t=>h('th',null,t)))),tb)),
+      h('div',{class:'row',style:'margin-top:8px'},h('button',{class:'mini ghost',onclick:()=>{const rows=[['날짜','모드','자료','길이','포즈','필러/분','반복/분','기타'],...a.map(x=>[x.date,x.mode,x.title,x.dur,x.pauses,x.fillPerMin,x.repPerMin,x.extra])];download(new Blob(['﻿'+rows.map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}),'학습기록_'+mode+'.csv');}},'CSV로 내보내기'),
+        h('button',{class:'mini ghost',onclick:()=>{const all=store.get('history',[]);store.set('history',all.filter(x=>x.mode!==mode));paint();}},'이 모드 기록 지우기')));};
+  paint();return {paint};
+}
+
+/* ---------- 결과 저장 ---------- */
+async function saveReportHTML(title,sectionEl,results){
+  const clone=sectionEl.cloneNode(true);clone.querySelectorAll('button,textarea,input,select,details.ai-hide').forEach(e=>e.remove());clone.querySelectorAll('.hidden').forEach(e=>e.classList.remove('hidden'));
+  const orig=[...sectionEl.querySelectorAll('audio')],auds=[...clone.querySelectorAll('audio')];
+  for(let k=0;k<auds.length;k++){const b=orig[k]&&orig[k]._blob;if(b)auds[k].src=await blobToDataURL(b);else auds[k].remove();}
+  clone.querySelectorAll('.wave').forEach(w=>{const c=w.querySelector('canvas');w.remove();});
+  const css=document.querySelector('style').textContent;
+  const html=`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>${css}</style></head><body><main><h1>${esc(title)}</h1>${clone.innerHTML}</main></body></html>`;
+  download(new Blob([html],{type:'text/html'}),title.replace(/[\\/:*?"<>|]/g,'_')+'.html');
+}
+async function saveSessionJSON(obj,name){
+  const o=JSON.parse(JSON.stringify(obj,(k,v)=>k==='blob'||k==='url'||k==='decoded'||k==='_status'?undefined:v));
+  if(obj.results)for(let i=0;i<obj.results.length;i++){const b=obj.results[i].blob;if(b)o.results[i].audio=await blobToDataURL(b);}
+  download(new Blob([JSON.stringify(o)],{type:'application/json'}),name.replace(/[\\/:*?"<>|]/g,'_')+'.json');
+}
+async function loadSessionJSON(file){const o=JSON.parse(await readText(file));for(const r of o.results||[]){if(r.audio){r.blob=await dataURLToBlob(r.audio);r.url=URL.createObjectURL(r.blob);delete r.audio;}}return o;}
+
+/* 파일 드롭 영역 */
+function dropZone(el,input,onFiles){el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('on');});el.addEventListener('dragleave',()=>el.classList.remove('on'));el.addEventListener('drop',e=>{e.preventDefault();el.classList.remove('on');if(e.dataTransfer.files.length)onFiles([...e.dataTransfer.files]);});input.addEventListener('change',()=>{if(input.files.length)onFiles([...input.files]);input.value='';});}
+
+/* ---------- 정렬·지연 추정 ---------- */
+/* 원음 발화 구간을 녹음 시간축으로 옮겨(offset, rate) 녹음 발화와의 상관이 최대가 되는 지연을 찾는다 */
+function lagEstimate(srcAn,recAn,offset,rate,maxLag=8){
+  const dt=0.05,L=Math.ceil(recAn.duration/dt),S=new Uint8Array(L),R=new Uint8Array(L);
+  for(const s of srcAn.segs){const a=Math.floor((offset+s.s/rate)/dt),b=Math.ceil((offset+s.e/rate)/dt);for(let i=Math.max(0,a);i<Math.min(L,b);i++)S[i]=1;}
+  for(const s of recAn.segs){for(let i=Math.floor(s.s/dt);i<Math.min(L,Math.ceil(s.e/dt));i++)R[i]=1;}
+  let ss=0,rr=0;for(let i=0;i<L;i++){ss+=S[i];rr+=R[i];}if(!ss||!rr)return null;
+  let best=-1,bk=0;for(let k=0;k<=maxLag/dt;k++){let c=0;for(let i=0;i+k<L;i++)c+=S[i]&R[i+k];if(c>best){best=c;bk=k;}}
+  return {lag:+(bk*dt).toFixed(2),corr:+(best/Math.sqrt(ss*rr)).toFixed(2)};
+}
+function remapEnv(env,envDur,offset,scale,T,N=1200){const out=new Array(N).fill(0);for(let i=0;i<N;i++){const s=(i/N*T-offset)*scale;if(s<0||s>=envDur)continue;out[i]=env[Math.min(env.length-1,Math.floor(s/envDur*env.length))];}return out;}
+function upsertHistory(entry){return;/* 학습 기록 기능은 뺐다(2026-11-28) */
+const a=store.get('history',[]);const i=a.findIndex(x=>x.id===entry.id);if(i>=0)a[i]=entry;else a.unshift(entry);store.set('history',a.slice(0,200));}
+function today(){const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;}
+function mediaFor(file){const isV=/^video\//.test(file.type)||(!/^audio\//.test(file.type)&&/\.(mp4|webm|mov|m4v|mkv)$/i.test(file.name));const m=h(isV?'video':'audio',{controls:true,preload:'auto',playsinline:true,src:URL.createObjectURL(file)});if(isV)m.style.cssText='width:100%;max-height:360px;background:#000;border-radius:8px';return m;}
+
+/* ---------- 피치(억양) 추적: YIN, 8kHz, 10ms 간격 ---------- */
+function pitchTrack(samples,sr){
+  const f=Math.max(1,Math.round(sr/8000)),N=Math.floor(samples.length/f),x=new Float32Array(N);
+  for(let i=0;i<N;i++){let s=0;for(let k=0;k<f;k++)s+=samples[i*f+k];x[i]=s/f;}
+  const fs=sr/f,W=Math.round(fs*0.03),hop=Math.round(fs*0.01),tmin=Math.floor(fs/450),tmax=Math.ceil(fs/70);
+  const n=Math.max(0,Math.floor((N-W-tmax)/hop)),f0=new Float32Array(n),db=new Float32Array(n);
+  for(let i=0;i<n;i++){const o=i*hop;let e=0;for(let j=0;j<W;j++)e+=x[o+j]*x[o+j];db[i]=10*Math.log10(e/W+1e-10);}
+  const so=Float32Array.from(db).sort(),pc=p=>so[Math.min(n-1,Math.floor(p*(n-1)))]??-100,thr=Math.max(-60,Math.min(pc(0.97)-15,pc(0.1)+(pc(0.97)-pc(0.1))*0.3));
+  const d=new Float32Array(tmax+2);
+  for(let i=0;i<n;i++){if(db[i]<thr)continue;const o=i*hop;let run=0;d[0]=1;
+    for(let t=1;t<=tmax+1;t++){let s=0;for(let j=0;j<W;j++){const v=x[o+j]-x[o+j+t];s+=v*v;}run+=s;d[t]=run?s*t/run:1;}
+    let best=-1;for(let t=tmin;t<=tmax;t++){if(d[t]<0.15){while(t+1<=tmax&&d[t+1]<d[t])t++;best=t;break;}}
+    if(best<0){let m=1,mt=-1;for(let t=tmin;t<=tmax;t++)if(d[t]<m){m=d[t];mt=t;}if(m<0.3)best=mt;}
+    if(best>0){const a=d[best-1],b=d[best],c=d[best+1],den=a-2*b+c,tt=best+(den?0.5*(a-c)/den:0);f0[i]=fs/tt;}}
+  const v=[...f0].filter(z=>z>0).sort((a,b)=>a-b),med=v.length?v[Math.floor(v.length/2)]:0;
+  let st=new Float32Array(n).fill(NaN);if(med)for(let i=0;i<n;i++)if(f0[i]>0)st[i]=12*Math.log2(f0[i]/med);
+  /* 5점 중앙값 필터 + 옥타브 튐·고립점 제거 */
+  const out=new Float32Array(n).fill(NaN);
+  for(let i=0;i<n;i++){if(isNaN(st[i]))continue;const w=[];for(let k=-2;k<=2;k++){const z=st[i+k];if(z!==undefined&&!isNaN(z))w.push(z);}if(w.length<3)continue;w.sort((a,b)=>a-b);const m=w[Math.floor(w.length/2)];out[i]=Math.abs(st[i]-m)>5?m:st[i];}
+  for(let i=0;i<n;i++)if(!isNaN(out[i])&&Math.abs(out[i])>14)out[i]=NaN;
+  return {hop:hop/fs,st:out,med:Math.round(med)};
+}
+/* a(원음)와 b(따라 말하기)를 b시간 = off + a시간/rate + lag 로 맞춰 비교 */
+function pitchSim(a,b,{off=0,rate=1,lag=0,from=0,to=Infinity}={}){
+  const xs=[],ys=[];const i0=Math.max(0,Math.floor(from/a.hop)),i1=Math.min(a.st.length,Math.ceil(Math.min(to,a.st.length*a.hop)/a.hop));
+  for(let i=i0;i<i1;i++){const va=a.st[i];if(isNaN(va))continue;const j=Math.round((off+i*a.hop/rate+lag)/b.hop);const vb=b.st[j];if(vb===undefined||isNaN(vb))continue;xs.push(va);ys.push(vb);}
+  const n=xs.length;if(n<30)return {n,r:null,mad:null};
+  const mx=xs.reduce((s,v)=>s+v,0)/n,my=ys.reduce((s,v)=>s+v,0)/n;let sxy=0,sxx=0,syy=0,mad=0;
+  for(let k=0;k<n;k++){const dx=xs[k]-mx,dy=ys[k]-my;sxy+=dx*dy;sxx+=dx*dx;syy+=dy*dy;mad+=Math.abs(dx-dy);}
+  return {n,r:sxx&&syy?+(sxy/Math.sqrt(sxx*syy)).toFixed(2):null,mad:+(mad/n).toFixed(1)};
+}
+function bestPitchLag(a,b,off,rate,maxLag=4){let best={lag:0.5,r:-2};for(let l=0;l<=maxLag;l+=0.05){const s=pitchSim(a,b,{off,rate,lag:l});if(s.r!=null&&s.r>best.r)best={lag:+l.toFixed(2),r:s.r};}return best.r>-2?best:null;}
+
+/* 실시간 인식은 Gemini 키가 없을 때만 함께 돌린다(불필요한 마이크·네트워크 부담 줄이기) */
+/* Gemini 키가 있으면 실시간 인식을 켜지 않는다(마이크 허용 창이 반복해서 뜨지 않게, 필러까지 정확히 적게) */
+const IS_MOBILE=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform||''));
+if(IS_MOBILE)document.documentElement.classList.add('mobile');
+/* 카카오톡·네이버 등 앱 안 브라우저: 읽어 주기·녹음이 안 되는 경우가 많아 Chrome으로 열도록 안내 */
+const IN_APP=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|; wv\)|DaumApps|everytimeApp|SamsungBrowser\/[0-9.]+ .*wv/i.test(navigator.userAgent);
+const IS_ANDROID=/Android/i.test(navigator.userAgent);
+function chromeOpenURL(){return 'intent://'+location.href.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';}
+function ttsUnsupportedMsg(){return IN_APP?'카카오톡 등 앱 안에서 연 화면에서는 읽어 주기가 되지 않습니다. 위 안내의 ‘Chrome으로 열기’를 누르거나, 메뉴(⋮)에서 ‘다른 브라우저로 열기’를 고르세요.':'이 브라우저는 읽어 주기를 지원하지 않습니다. '+(IS_ANDROID?'Chrome 앱':'Chrome·Edge·Safari')+'에서 열어 주세요.';}
+(function mobileBanner(){if(IN_APP||!IS_MOBILE||(typeof MODE!=='undefined'&&MODE==='terms'))return;const show=()=>{if(document.getElementById('mobNote'))return;const d=document.createElement('div');d.id='mobNote';
+d.style.cssText='background:#e0f2fe;color:#075985;border-bottom:1px solid #7dd3fc;padding:10px 14px;font-size:14px;line-height:1.5';
+d.innerHTML='<b>현재는 PC(Chrome·Edge)용입니다.</b> 휴대폰에서는 녹음은 되지만 전사와 AI 피드백이 되지 않습니다. (설정에 Gemini API 키를 넣으면 휴대폰에서도 전사됩니다.)';
+document.body.insertBefore(d,document.body.firstChild);};if(document.body)show();else addEventListener('DOMContentLoaded',show);})();
+(function inAppBanner(){if(!IN_APP)return;const show=()=>{if(document.getElementById('inAppNote'))return;const d=document.createElement('div');d.id='inAppNote';
+d.style.cssText='position:sticky;top:0;z-index:999;background:#fef3c7;color:#78350f;border-bottom:1px solid #f59e0b;padding:10px 14px;font-size:14px;line-height:1.5';
+d.innerHTML='앱(카카오톡 등) 안에서 열린 화면입니다. 읽어 주기·녹음이 되지 않을 수 있으니 <b>'+(IS_ANDROID?'Chrome':'Safari')+'</b>에서 열어 주세요. '+(IS_ANDROID?'<a href="'+chromeOpenURL()+'" style="color:#92400e;font-weight:700">Chrome으로 열기 →</a>':'(오른쪽 아래 메뉴 → ‘다른 브라우저로 열기’)');
+document.body.insertBefore(d,document.body.firstChild);};if(document.body)show();else addEventListener('DOMContentLoaded',show);})();
+
+/* 휴대폰에서는 녹음과 실시간 인식이 마이크를 두고 충돌하므로 실시간 인식을 쓰지 않는다 */
+const wantLive=()=>!IS_MOBILE&&(CFG.asrEngine==='live'||(CFG.asrEngine==='auto'&&!CFG.geminiKey));
+/* 이미 허락받은 녹음용 마이크 소리(track)를 인식기에 넘겨, 구간마다 마이크 허용 창이 다시 뜨지 않게 한다(Chrome·Edge 135+) */
+function startLive(lang,clock,onUpdate,track){if(!wantLive())return null;const tk=track&&chromeVer()>=135?track:null;return new LiveASR().start(lang,clock,{onUpdate,track:tk});}
+
+/* 연습 중 실시간 전사 표시 */
+function liveView(el){return l=>{if(!el)return;el.classList.remove('hidden');const fin=l.segs.map(x=>x.text).join(noSpaceLang(l.lang)?'':' ');el.innerHTML='<span class="hint">실시간 전사 · </span>'+esc(fin)+(l.interim?' <span style="color:#94a3b8">'+esc(l.interim)+'</span>':'')+(l.err?' <span class="status err">'+esc(l.err)+'</span>':'');el.scrollTop=el.scrollHeight;};}
+
+/* 원문(원음) 전사: 정확도를 위해 Gemini로만 받아 적는다(실시간 인식은 쓰지 않음) */
+async function transcribeSource(src,lang,say,an){
+  if(!CFG.geminiKey)throw new Error('원문은 정확도를 위해 Gemini로 받아 적습니다. 1단계 ‘설정’에 Gemini API 키를 넣거나, 원문(스크립트)을 직접 붙여 넣으세요');
+  const o=await geminiTranscribe(src,lang,say,an,true);return {...o,engine:'Gemini'};
+}
+async function geminiTest(){const t=await geminiCall(CFG.geminiAsrModel||'gemini-3.8-flash',[{text:'Reply with the single word OK.'}],false);return t.trim().slice(0,40);}
+
+/* 동시·쉐도잉 원문: Gemini 키가 있으면 Gemini, 없으면 소리 없이 재생하며 실시간 인식 */
+async function transcribeSourceAuto(src,lang,say,an){
+  let note='';
+  if(CFG.geminiKey){try{return await transcribeSource(src,lang,say,an);}catch(e){note='Gemini 실패('+e.message+') — ';say(note+'실시간 인식으로 받아 적습니다.');await sleep(1200);}}
+  if(IS_MOBILE)throw new Error(note+'휴대폰에서는 원문 받아 적기에 Gemini API 키가 필요합니다. 원문을 붙여 넣어도 됩니다');
+  const b=src instanceof Blob?src:encodeWav(src.samples,src.sr);
+  const o=await mediaLiveTranscribe(b,lang,m=>say(note+m));return {...o,engine:'실시간 인식(소리 없이 재생)'};
+}
+const srcLiveOK=()=>!IS_MOBILE&&!!SRcls&&chromeVer()>=135;
+
+/* 공용 PC: 이 기기에 남은 이 도구의 기록·설정·API 키를 모두 지우고 화면을 처음 상태로 */
+function wipeDevice(){
+  if(!confirm('이 기기에 남은 설정, API 키, 지금 화면의 녹음·결과를 모두 지웁니다. 되돌릴 수 없습니다. 지울까요?'))return;
+  try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('ipSelf.'))ks.push(k);}ks.forEach(k=>localStorage.removeItem(k));}catch{}
+  try{sessionStorage.clear();}catch{}
+  location.replace(location.pathname+'?cleared='+Date.now());
+}
+function wipeButton(parent){parent.append(h('div',{class:'notice',style:'margin-top:12px'},h('b',null,'학교·공용 PC에서 썼다면 '),'끝나고 아래 버튼을 눌러 주세요. 이 기기에 남은 설정·API 키와 화면의 녹음·결과가 모두 지워집니다.',h('div',{class:'row',style:'margin-top:8px'},h('button',{class:'rec',onclick:wipeDevice},'사용 끝 — 이 기기에서 내 흔적 모두 지우기'))));}
+document.addEventListener('DOMContentLoaded',()=>{if(/[?&]cleared=/.test(location.search)){const m=document.querySelector('main');if(m)m.prepend(h('p',{class:'notice ok'},'이 기기에 남은 설정·키를 모두 지웠습니다. 창을 닫아도 됩니다.'));history.replaceState(null,'',location.pathname);}});
+
+/* ---------- 브라우저 읽어 주기(TTS) 공용 ---------- */
+let _ttsTok=0;
+function ttsVoiceList(lang){if(!window.speechSynthesis)return [];const code=LANGS[lang].speech.slice(0,2).toLowerCase();return speechSynthesis.getVoices().filter(v=>v.lang.replace('_','-').toLowerCase().startsWith(code)).sort((a,b)=>(/Natural|Online|Google/i.test(b.name)?1:0)-(/Natural|Online|Google/i.test(a.name)?1:0));}
+function ttsFillVoices(sel,hint,lang){const vs=ttsVoiceList(lang),want=store.get('tts.voice.'+lang,'');
+  sel.innerHTML=vs.map(v=>`<option value="${esc(v.name)}">${esc(v.name)}${v.localService?'':' (온라인)'}</option>`).join('')||'<option value="">이 언어 음성이 없습니다</option>';
+  if(want&&vs.some(v=>v.name===want))sel.value=want;
+  if(hint)hint.textContent=!vs.length?`이 브라우저에 ${LANGS[lang].name} 음성이 없습니다. Microsoft Edge에서 열면 자연스러운 음성을 무료로 쓸 수 있습니다.`:vs.some(v=>/Natural/i.test(v.name))?'‘Natural’ 음성이 가장 자연스럽습니다(인터넷 필요).':'Chrome에서는 이름이 ‘Google’로 시작하는 음성이 더 자연스럽습니다. Edge로 열면 ‘Natural’ 음성도 쓸 수 있습니다.';}
+const ttsSentences=t=>(String(t).replace(/\/\//g,' ').match(/[^。．.!?！？\n]+[。．.!?！？」』"”)]*/g)||[t]).map(x=>x.trim()).filter(Boolean);
+function ttsSay(text,lang,voiceName,rate,{onEnd,onStart,onSentence}={}){if(!window.speechSynthesis){setStatus('ttsSt',ttsUnsupportedMsg(),1);return 0;}const tok=++_ttsTok;try{speechSynthesis.cancel();}catch{}
+  const sents=ttsSentences(text),v=speechSynthesis.getVoices().find(x=>x.name===voiceName);let k=0,started=false;
+  const next=()=>{if(tok!==_ttsTok)return;if(k>=sents.length){onEnd&&onEnd();return;}const u=new SpeechSynthesisUtterance(sents[k]);onSentence&&onSentence(k,sents.length);k++;
+    u.lang=LANGS[lang].speech;if(v)u.voice=v;u.rate=rate||1;u.onstart=()=>{if(!started){started=true;onStart&&onStart();}};u.onend=next;u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')return;next();};speechSynthesis.speak(u);};
+  setTimeout(next,60);}
+function ttsHalt(){_ttsTok++;try{speechSynthesis.cancel();}catch{}}
+
+/* 전문용어 연습: 텍스트 → AI가 명사·동사·관용구 카드 → 플래시카드 연습 */
+const T={deck:{title:'',src:'ja',tgt:'ko',nouns:[],verbs:[],idioms:[]},cat:'all',dir:'st',queue:[],i:0,flipped:false,known:0,unknown:[],auto:null};
+const CAT_NAME={nouns:'명사',verbs:'동사',idioms:'관용구'};
+langOptions($('srcLang'),store.get('terms.src','ja'));langOptions($('tgtLang'),store.get('terms.tgt','ko'));
+const ai=aiSettingsUI($('aiCfg'));
+/* 이 도구는 음성 전사를 쓰지 않으므로 전사 관련 설정은 숨긴다 */
+(function(){const b=$('aiCfg').querySelector('details');if(!b)return;b.querySelector('summary').textContent='설정 — AI로 카드 만들기 (선택)';
+  for(const id of ['cfAsr','cfGam'])b.querySelector('#'+id)?.closest('label')?.classList.add('hidden');
+  const hs=b.querySelectorAll('h3');if(hs[0])hs[0].textContent='Gemini API 키';if(hs[1])hs[1].textContent='카드를 만들 AI';
+  const n=b.querySelector('#cfgNote');if(n)n.classList.add('hidden');})();
+
+function prompt(){
+  const src=LANGS[$('srcLang').value].name,tgt=LANGS[$('tgtLang').value].name,n=+$('nEach').value||15;
+  const reading=$('srcLang').value==='ja'?'일본어 읽기(히라가나)':$('srcLang').value==='zh'?'병음':'';
+  return `당신은 통역 교육 전문가입니다. 아래 ${src} 원문에서 통역 연습용 용어 카드를 만드세요.
+
+[규칙]
+- nouns(명사): 전문용어·고유명사·핵심 명사. 기본형으로. 최대 ${n}개
+- verbs(동사): 동사·동사구. 원문에 쓰인 연어 그대로(예: 規制を強化する / 규제를 강화하다)를 기본형으로. 최대 ${n}개
+- idioms(관용구): 관용구·고정 표현·사자성어·자주 쓰는 연어. 최대 ${n}개
+- 원문에 실제로 나온 표현만 고르고, 없는 표현을 만들지 마세요. 통역에서 중요한 순서로 나열하세요.
+- term: ${src} 표현, meaning: 통역에서 쓸 자연스러운 ${tgt} 번역어(여러 개면 / 로 구분)
+- reading: ${reading?reading+'(어려운 한자가 있을 때만, 없으면 빈 문자열)':'빈 문자열'}
+- note: 뜻이나 용법을 ${tgt}로 짧게(20자 이내, 없으면 빈 문자열)
+- example: 그 표현이 들어간 원문 문장의 일부(30자 이내)
+- 출력은 아래 형식의 JSON 하나만, \`\`\`json 코드 블록 안에 쓰세요. 문자열 안에는 큰따옴표(")를 쓰지 마세요.
+
+\`\`\`json
+{"nouns":[{"term":"","reading":"","meaning":"","note":"","example":""}],"verbs":[],"idioms":[]}
+\`\`\`
+
+[원문]
+${$('srcText').value.trim()}`;
+}
+function parseDeck(text){
+  let t=String(text||'').replace(/```(?:json|JSON)?/g,'');const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('JSON을 찾지 못했습니다. AI 답의 { 부터 } 까지 복사했는지 확인하세요.');
+  t=t.slice(a,b+1);let j,err;for(const f of [x=>x,repairJSON,x=>repairJSON(x.replace(/[“”]/g,'"'))]){try{j=JSON.parse(f(t));break;}catch(e){err=err||e;}}
+  if(!j)throw new Error('AI 답의 형식이 깨져 있습니다('+err.message+')');
+  const clean=a=>(Array.isArray(a)?a:[]).filter(c=>c&&c.term).map(c=>({term:String(c.term).trim(),reading:String(c.reading||'').trim(),meaning:String(c.meaning||'').trim(),note:String(c.note||'').trim(),example:String(c.example||'').trim()}));
+  return {nouns:clean(j.nouns),verbs:clean(j.verbs),idioms:clean(j.idioms)};
+}
+function setDeck(d){T.deck={title:$('title').value.trim(),src:$('srcLang').value,tgt:$('tgtLang').value,...d};store.set('terms.last',T.deck);paintAll();$('s2').scrollIntoView({behavior:'smooth'});}
+function total(){return T.deck.nouns.length+T.deck.verbs.length+T.deck.idioms.length;}
+
+/* ---------- 1단계: 카드 만들기 ---------- */
+let lastPrompt='';
+$('mk').onclick=async()=>{
+  const st=$('mkSt');st.classList.remove('err');
+  if($('srcText').value.trim().length<20){st.classList.add('err');st.textContent='원문을 붙여 넣으세요.';return;}
+  store.set('terms.src',$('srcLang').value);store.set('terms.tgt',$('tgtLang').value);
+  lastPrompt=prompt();
+  if(ai.provider==='manual'){$('manual').classList.remove('hidden');try{await navigator.clipboard.writeText(lastPrompt);st.textContent='① 카드 만들기 지시문을 복사했습니다. 아래 순서대로 하세요.';}catch{$('pasteBox').value=lastPrompt;st.textContent='자동 복사가 막혀 아래 칸에 지시문을 넣었습니다. 전부 복사해 AI 창에 붙여 넣으세요.';}return;}
+  if(!ai.key){ai.open();st.textContent='설정에 API 키를 넣으세요.';return;}
+  $('mk').disabled=true;st.textContent='AI가 원문에서 용어를 고르는 중… (20초~1분)';
+  try{const d=parseDeck(await callAI(ai,lastPrompt));if(!d.nouns.length&&!d.verbs.length&&!d.idioms.length)throw new Error('카드가 비어 있습니다');st.textContent=`카드 ${d.nouns.length+d.verbs.length+d.idioms.length}장을 만들었습니다.`;setDeck(d);}
+  catch(e){st.classList.add('err');st.textContent='API 실패: '+e.message+' — 아래 방법으로 내 AI 창에서 만들 수 있습니다.';$('manual').classList.remove('hidden');}
+  finally{$('mk').disabled=false;}
+};
+$('cpPrompt').onclick=async()=>{if(!lastPrompt)lastPrompt=prompt();try{await navigator.clipboard.writeText(lastPrompt);setStatus('mkSt','지시문을 복사했습니다. AI 창에 붙여 넣으세요.');}catch{$('pasteBox').value=lastPrompt;}};
+$('loadPaste').onclick=()=>{try{const d=parseDeck($('pasteBox').value);setStatus('mkSt',`카드 ${d.nouns.length+d.verbs.length+d.idioms.length}장을 불러왔습니다.`);$('pasteBox').value='';setDeck(d);}catch(e){setStatus('mkSt',e.message,1);}};
+$('txtPick').onclick=()=>$('txtFile').click();
+$('txtFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('srcText').value=await f.text();if(!$('title').value)$('title').value=f.name.replace(/\.[^.]+$/,'');};
+
+/* ---------- 2단계: 카드 목록 (고치기·지우기·추가) ---------- */
+function paintAll(){
+  $('s2').classList.toggle('hidden',!total());$('s3').classList.toggle('hidden',!total());
+  $('deckInfo').textContent=`${T.deck.title?T.deck.title+' · ':''}${LANGS[T.deck.src].name} → ${LANGS[T.deck.tgt].name} · 명사 ${T.deck.nouns.length} · 동사 ${T.deck.verbs.length} · 관용구 ${T.deck.idioms.length}`;
+  const tb=$('listBody');tb.innerHTML='';
+  for(const k of ['nouns','verbs','idioms'])T.deck[k].forEach((c,i)=>{
+    const ed=(f,ph)=>{const inp=h('input',{type:'text',value:c[f]||'',placeholder:ph,style:'width:100%'});inp.onchange=()=>{c[f]=inp.value.trim();store.set('terms.last',T.deck);};return inp;};
+    tb.append(h('tr',null,h('td',null,CAT_NAME[k]),h('td',null,ed('term','표현')),h('td',null,ed('reading','읽기')),h('td',null,ed('meaning','번역어')),h('td',null,ed('note','메모')),
+      h('td',null,h('button',{class:'mini ghost',title:'이 카드 지우기',onclick:()=>{T.deck[k].splice(i,1);store.set('terms.last',T.deck);paintAll();}},'×'))));});
+  startRound(false);
+}
+$('addCard').onclick=()=>{const k=$('addCat').value;T.deck[k].push({term:'',reading:'',meaning:'',note:'',example:''});paintAll();const ins=$('listBody').querySelectorAll('input');};
+
+/* ---------- 3단계: 플래시카드 ---------- */
+function pool(){return T.cat==='all'?[...T.deck.nouns.map(c=>({...c,k:'nouns'})),...T.deck.verbs.map(c=>({...c,k:'verbs'})),...T.deck.idioms.map(c=>({...c,k:'idioms'}))]:T.deck[T.cat].map(c=>({...c,k:T.cat}));}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startRound(only){stopAuto();const base=only?T.unknown.slice():pool().filter(c=>c.term&&c.meaning);T.queue=$('shuf').checked?shuffle(base):base;T.i=0;T.known=0;T.unknown=[];T.flipped=false;paintCard();}
+function cur(){return T.queue[T.i];}
+function faces(c){const s={text:c.term,sub:c.reading,lang:T.deck.src},t={text:c.meaning,sub:'',lang:T.deck.tgt};return T.dir==='st'?[s,t]:[t,s];}
+function paintCard(){
+  const c=cur(),card=$('card');
+  $('prog').textContent=T.queue.length?`${Math.min(T.i+1,T.queue.length)} / ${T.queue.length} · 알아요 ${T.known} · 다시 볼 것 ${T.unknown.length}`:'';
+  $('cardBtns').classList.toggle('hidden',!c);$('endBox').classList.toggle('hidden',!!c||!T.queue.length&&!total());
+  if(!c){card.innerHTML='';card.classList.add('hidden');if(T.queue.length||T.known||T.unknown.length){$('endMsg').textContent=`한 바퀴 끝 — 알아요 ${T.known}장, 다시 볼 것 ${T.unknown.length}장`;$('again').classList.toggle('hidden',!T.unknown.length);}else{$('endMsg').textContent='이 분류에는 카드가 없습니다.';$('again').classList.add('hidden');}return;}
+  card.classList.remove('hidden');const [f,b]=faces(c);
+  card.innerHTML='';
+  card.append(h('div',{class:'tcat'},CAT_NAME[c.k]),h('div',{class:'tfront'+(noSpaceLang(f.lang)?' ja':'')},f.text),($('showRd').checked&&f.sub)?h('div',{class:'trd'},f.sub):'');
+  if(T.flipped){card.append(h('hr'),h('div',{class:'tback'+(noSpaceLang(b.lang)?' ja':'')},b.text),b.sub?h('div',{class:'trd'},b.sub):'',c.note?h('div',{class:'tnote'},c.note):'',c.example?h('div',{class:'tex'},'예문: '+c.example):'');}
+  else card.append(h('div',{class:'hint',style:'margin-top:18px'},'소리 내어 '+(T.dir==='st'?'번역어를':'원어를')+' 말해 본 뒤 카드를 누르세요 (Space)'));
+  $('flip').textContent=T.flipped?'앞면 보기':'뒤집기';
+}
+function flip(){if(!cur())return;T.flipped=!T.flipped;paintCard();}
+function mark(ok){const c=cur();if(!c)return;if(ok)T.known++;else T.unknown.push(c);T.i++;T.flipped=false;paintCard();}
+function say(text,lang){if(!window.speechSynthesis){setStatus('autoSt',ttsUnsupportedMsg(),1);return;}const v=ttsVoiceList(lang)[0];try{speechSynthesis.cancel();}catch{}const u=new SpeechSynthesisUtterance(text);u.lang=LANGS[lang].speech;if(v)u.voice=v;u.rate=+$('rate').value||1;speechSynthesis.speak(u);return u;}
+$('card').onclick=flip;$('flip').onclick=flip;$('yes').onclick=()=>mark(true);$('no').onclick=()=>mark(false);
+$('hear').onclick=()=>{const c=cur();if(!c)return;const [f,b]=faces(c);const x=T.flipped?b:f;say(x.text,x.lang);};
+$('again').onclick=()=>startRound(true);$('restart').onclick=()=>startRound(false);
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||$('s3').classList.contains('hidden'))return;
+  if(e.code==='Space'){e.preventDefault();flip();}else if(e.key==='ArrowRight')mark(true);else if(e.key==='ArrowLeft')mark(false);else if(e.key==='Enter')$('hear').click();});
+for(const b of document.querySelectorAll('#catTabs .chip'))b.onclick=()=>{T.cat=b.dataset.c;for(const x of document.querySelectorAll('#catTabs .chip'))x.setAttribute('aria-pressed',String(x===b));startRound(false);};
+for(const b of document.querySelectorAll('#dirTabs .chip'))b.onclick=()=>{T.dir=b.dataset.d;for(const x of document.querySelectorAll('#dirTabs .chip'))x.setAttribute('aria-pressed',String(x===b));T.flipped=false;paintCard();};
+$('shuf').onchange=()=>startRound(false);$('showRd').onchange=paintCard;
+
+/* 듣고 바로 말하기: 앞면을 읽어 주고, 정해 둔 시간 뒤 답을 보여 준 다음 넘어간다 */
+function stopAuto(){if(T.auto){clearTimeout(T.auto);T.auto=null;}try{speechSynthesis.cancel();}catch{}$('autoBtn').textContent='▶ 듣고 바로 말하기 시작';setStatus('autoSt','');}
+function autoStep(){const c=cur();if(!c){stopAuto();return;}const [f]=faces(c);T.flipped=false;paintCard();const wait=(+$('wait').value||3)*1000;
+  const go=()=>{T.auto=setTimeout(()=>{T.flipped=true;paintCard();T.auto=setTimeout(()=>{T.known++;T.i++;autoStep();},2200);},wait);};
+  const u=say(f.text,f.lang);if(u){u.onend=go;u.onerror=go;}else go();}
+$('autoBtn').onclick=()=>{if(T.auto){stopAuto();return;}if(!cur())startRound(false);$('autoBtn').textContent='■ 멈춤';setStatus('autoSt','카드를 읽어 줍니다. 들리면 바로 소리 내어 옮겨 말하세요.');T.auto=1;autoStep();};
+
+/* ---------- 내보내기·불러오기 ---------- */
+const nm=()=>`${T.deck.title||'용어카드'}_${stamp()}`;
+$('saveJson').onclick=()=>download(new Blob([JSON.stringify(T.deck,null,1)],{type:'application/json'}),nm()+'.json');
+$('saveCsv').onclick=()=>{const q=s=>'"'+String(s||'').replace(/"/g,'""')+'"';const rows=[['분류','표현','읽기','번역어','메모','예문']];
+  for(const k of ['nouns','verbs','idioms'])for(const c of T.deck[k])rows.push([CAT_NAME[k],c.term,c.reading,c.meaning,c.note,c.example]);
+  download(new Blob(['﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}),nm()+'.csv');};
+$('openJson').onclick=()=>$('deckFile').click();
+$('deckFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());$('title').value=j.title||'';if(j.src)$('srcLang').value=j.src;if(j.tgt)$('tgtLang').value=j.tgt;setDeck({nouns:j.nouns||[],verbs:j.verbs||[],idioms:j.idioms||[]});setStatus('mkSt','카드 파일을 불러왔습니다.');}catch(err){setStatus('mkSt','카드 파일을 읽지 못했습니다: '+err.message,1);}};
+$('clearDeck').onclick=()=>{if(!confirm('지금 카드를 모두 지울까요? (저장해 둔 파일은 지워지지 않습니다)'))return;T.deck={title:'',src:$('srcLang').value,tgt:$('tgtLang').value,nouns:[],verbs:[],idioms:[]};store.del('terms.last');paintAll();};
+
+/* 지난번 카드 이어서 */
+(function(){const d=store.get('terms.last',null);if(d&&(d.nouns?.length||d.verbs?.length||d.idioms?.length)){T.deck=Object.assign({nouns:[],verbs:[],idioms:[]},d);$('title').value=d.title||'';if(d.src)$('srcLang').value=d.src;if(d.tgt)$('tgtLang').value=d.tgt;paintAll();}})();
+wipeButton($('wipeBox'));
+
+</script></body></html>
