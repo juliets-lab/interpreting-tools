@@ -417,7 +417,7 @@ function aiSettingsUI(parent){
   <p class="hint">API를 쓰면 녹음 또는 텍스트가 해당 회사(Google·Anthropic)로 전송됩니다. 키는 HTML 파일에 저장되지 않습니다.</p>`;
   parent.append(box);
   const q=id=>box.querySelector('#'+id);
-  const note=()=>{const n=q('cfgNote');if(IS_MOBILE){n.textContent=CFG.geminiKey?'휴대폰에서는 녹음이 끝나면 Gemini가 받아 적습니다.':'휴대폰에서는 녹음이 끝난 뒤 녹음을 소리 없이 다시 재생하며 받아 적습니다(시험 기능, 녹음 길이만큼 걸림). 더 정확하게 받으려면 아래에 Gemini API 키(무료)를 넣으세요.';n.classList.toggle('ok',!!CFG.geminiKey);return;}n.textContent=CFG.geminiKey?'Gemini 키가 있어 녹음이 끝나면 Gemini가 받아 적습니다(필러·반복까지, 실시간 표시는 없음, 마이크 허용 창도 반복되지 않음).':'말하는 동안 Chrome·Edge 실시간 인식이 화면에 바로 받아 적습니다(키 불필요). 원음 파일은 재생하면서 받아 적습니다(재생 시간만큼 걸림). 실시간 인식은 “어, 음” 같은 필러를 빼고 적는 경향이 있어, 필러까지 정확히 세려면 Gemini 키를 넣고 전사 방법을 ‘Gemini만’으로 고르세요.';n.classList.add('ok');};
+  const note=()=>{const n=q('cfgNote');if(IS_MOBILE){n.textContent=CFG.geminiKey?'휴대폰에서는 녹음이 끝나면 Gemini가 받아 적습니다.':'현재는 PC용입니다. 휴대폰에서는 실시간 받아쓰기가 되지 않아, 전사를 하려면 아래에 Gemini API 키(무료)를 넣어야 합니다. 키가 없어도 녹음·포즈 분석은 됩니다.';n.classList.toggle('ok',!!CFG.geminiKey);return;}n.textContent=CFG.geminiKey?'Gemini 키가 있어 녹음이 끝나면 Gemini가 받아 적습니다(필러·반복까지, 실시간 표시는 없음, 마이크 허용 창도 반복되지 않음).':'말하는 동안 Chrome·Edge 실시간 인식이 화면에 바로 받아 적습니다(키 불필요). 원음 파일은 재생하면서 받아 적습니다(재생 시간만큼 걸림). 실시간 인식은 “어, 음” 같은 필러를 빼고 적는 경향이 있어, 필러까지 정확히 세려면 Gemini 키를 넣고 전사 방법을 ‘Gemini만’으로 고르세요.';n.classList.add('ok');};
   q('cfAsr').value=CFG.asrEngine;q('cfGk').value=CFG.geminiKey;q('cfGam').value=CFG.geminiAsrModel;
   q('cfProv').value=CFG.aiProvider;q('cfCk').value=CFG.claudeKey;q('cfRem').checked=!!CFG.remember;
   const sync=()=>{const p=CFG.aiProvider;q('cfCkW').classList.toggle('hidden',p!=='claude');q('cfMW').classList.toggle('hidden',p==='manual');q('cfM').value=p==='gemini'?CFG.geminiModel:CFG.claudeModel;note();};
@@ -524,7 +524,7 @@ async function mediaLiveTranscribe(blob,lang,say,onText,knownDur){
   return out;
 }
 /* 휴대폰(시험 기능): 녹음이 끝난 뒤 녹음 파일을 소리 없이 재생하며 실시간 인식으로 받아 적는다. 마이크를 쓰지 않으므로 녹음과 충돌하지 않는다. Chrome 135 이상 */
-function mobileMediaOK(){return !!SRcls&&chromeVer()>=135&&!IN_APP;}
+function mobileMediaOK(){return false;/* 2026-11-29 안드로이드 Chrome에서 실패 확인 → 사용 안 함 */}
 const ENG_NAME={gemini:'Gemini',live:'실시간 인식',media:'재생하며 실시간 인식',whisper:'Whisper'};
 /* 전사 순서: 녹음 중 받아 둔 실시간 인식 → (Gemini 키가 있으면) Gemini → 재생하며 실시간 인식 */
 async function transcribeAny(src,lang,say,an,live,onText){
@@ -807,6 +807,10 @@ const IN_APP=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|; wv\)|DaumApps|
 const IS_ANDROID=/Android/i.test(navigator.userAgent);
 function chromeOpenURL(){return 'intent://'+location.href.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';}
 function ttsUnsupportedMsg(){return IN_APP?'카카오톡 등 앱 안에서 연 화면에서는 읽어 주기가 되지 않습니다. 위 안내의 ‘Chrome으로 열기’를 누르거나, 메뉴(⋮)에서 ‘다른 브라우저로 열기’를 고르세요.':'이 브라우저는 읽어 주기를 지원하지 않습니다. '+(IS_ANDROID?'Chrome 앱':'Chrome·Edge·Safari')+'에서 열어 주세요.';}
+(function mobileBanner(){if(IN_APP||!IS_MOBILE)return;const show=()=>{if(document.getElementById('mobNote'))return;const d=document.createElement('div');d.id='mobNote';
+d.style.cssText='background:#e0f2fe;color:#075985;border-bottom:1px solid #7dd3fc;padding:10px 14px;font-size:14px;line-height:1.5';
+d.innerHTML='<b>현재는 PC(Chrome·Edge)용입니다.</b> 휴대폰에서는 녹음은 되지만 전사와 AI 피드백이 되지 않습니다. (설정에 Gemini API 키를 넣으면 휴대폰에서도 전사됩니다.)';
+document.body.insertBefore(d,document.body.firstChild);};if(document.body)show();else addEventListener('DOMContentLoaded',show);})();
 (function inAppBanner(){if(!IN_APP)return;const show=()=>{if(document.getElementById('inAppNote'))return;const d=document.createElement('div');d.id='inAppNote';
 d.style.cssText='position:sticky;top:0;z-index:999;background:#fef3c7;color:#78350f;border-bottom:1px solid #f59e0b;padding:10px 14px;font-size:14px;line-height:1.5';
 d.innerHTML='앱(카카오톡 등) 안에서 열린 화면입니다. 읽어 주기·녹음이 되지 않을 수 있으니 <b>'+(IS_ANDROID?'Chrome':'Safari')+'</b>에서 열어 주세요. '+(IS_ANDROID?'<a href="'+chromeOpenURL()+'" style="color:#92400e;font-weight:700">Chrome으로 열기 →</a>':'(오른쪽 아래 메뉴 → ‘다른 브라우저로 열기’)');
