@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: Lee
     given-names: Juriae
+    orcid: "https://orcid.org/0000-0003-1030-4385"
     affiliation: "Graduate School of Translation and Interpretation, Ewha Womans University"
 version: "2026-11-27"
 date-released: "2026-11-28"
