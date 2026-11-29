@@ -1573,7 +1573,7 @@ const examples={
   id:'Bank Sentral Jepang menyatakan inflasi di Tokyo mencapai 2,5%. Tarif atas aluminium adalah pedang bermata dua dan ini baru puncak gunung es. Samsung Electronics akan berinvestasi 3,5 miliar dolar AS di Jepang.',
   vi:'Ngân hàng Nhật Bản cho biết lạm phát tại Tokyo đạt 2,5%. Thuế quan đối với nhôm là con dao hai lưỡi. Samsung Electronics sẽ đầu tư 3,5 tỷ đô la vào Nhật Bản.'
 };
-$('demo').onclick=()=>{if(active)return;const src=$('src').value,tgt=$('tgt').value;prepareMT(src,tgt);keepUtterance(examples[src],src,tgt);updateOutput();message('예문을 표시했습니다. 전사 시작을 누르면 원음 입력을 받습니다.');};
+$('demo').onclick=()=>{if(active)return;/* 예문은 영어 원음을 전사한 화면으로 보여 줌 */if($('src').value!=='en'){if($('tgt').value==='en')$('tgt').value='ko';$('src').value='en';langsChanged('src');}const src='en',tgt=$('tgt').value;prepareMT(src,tgt);keepUtterance(examples.en,src,tgt);updateOutput();message('영어 원음을 전사한 예문을 표시했습니다(원어: 영어). 실제로 쓸 때는 원어를 원음 언어로 고른 뒤 전사 시작을 누르세요.');};
 $('clear').onclick=()=>{if(!active&&confirm('이 화면의 전사 결과를 모두 지울까요?')){records[mode]=[];renderAll();message('화면을 비웠습니다.');}};
 
 /* ───────── 원음 입력 · 음성 인식 ───────── */
