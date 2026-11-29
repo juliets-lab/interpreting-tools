@@ -532,7 +532,7 @@ async function transcribeAny(src,lang,say,an,live,onText){
   else if(e0==='live')order=[live&&live.text?'live':null,IS_MOBILE?null:'media'].filter(Boolean);
   else if(e0==='gemini')order=['gemini'];
   else order=[live&&live.text?'live':null,CFG.geminiKey?'gemini':null,IS_MOBILE?null:'media'].filter(Boolean);
-  if(!order.length)throw new Error(IS_MOBILE?'휴대폰에서는 전사에 Gemini API 키가 필요합니다. 1단계 ‘설정’에 키를 넣거나 ‘전사 고치기’로 직접 입력하세요':'전사할 방법이 없습니다. 설정에 Gemini 키를 넣거나 ‘전사 고치기’로 직접 입력하세요');
+  if(!order.length)throw new Error(IS_MOBILE?'휴대폰에서는 녹음과 실시간 인식을 함께 쓸 수 없어서, 전사에 Gemini API 키(무료)가 필요합니다. 1단계 ‘설정’에 키를 넣고 ‘다시 전사’를 누르세요':'전사할 방법이 없습니다. 설정에 Gemini 키를 넣거나 ‘전사 고치기’로 직접 입력하세요');
   const errs=[];
   for(const e of order){
     try{
@@ -695,7 +695,7 @@ function resultCard(parent,r,{lang,minPause,onChange,onsetLabel,onsetWarn,extraM
   const btnEdit=h('button',{class:'mini ghost',onclick:()=>{if(ta.classList.contains('hidden')){ta.value=r.transcript||'';ta.classList.remove('hidden');view.classList.add('hidden');btnEdit.textContent='수정 완료 · 다시 분석';}else{r.transcript=ta.value.trim();ta.classList.add('hidden');view.classList.remove('hidden');btnEdit.textContent='전사 고치기';paint();onChange&&onChange();}}},'전사 고치기');
   const btnAsr=h('button',{class:'mini ghost',onclick:()=>doAsr()},'다시 전사');
   const engTag=h('span',{class:'pill'},r.asrEngine?'전사: '+r.asrEngine:'');
-  box.append(h('h3',null,'내 '+who+' 전사 ',h('span',{class:'pill'},'노랑=필러 · 점선=필러 가능성 · 주황=반복·말 고침'),' ',engTag),h('p',{class:'hint'},'실시간 인식과 Whisper는 “어, 음” 같은 필러를 지우고 적는 경향이 있습니다(Gemini 전사는 필러까지 적도록 지시합니다). 녹음을 들으며 빠진 곳을 ‘전사 고치기’로 넣으면 집계가 다시 계산됩니다.'),h('div',{class:'row'},btnEdit,btnAsr),st,view,ta);
+  box.append(h('h3',null,'내 '+who+' 전사 ',h('span',{class:'pill'},'노랑=필러 · 점선=필러 가능성 · 주황=반복·말 고침'),' ',engTag),h('p',{class:'hint'},'실시간 인식은 “어, 음” 같은 필러를 지우고 적는 경향이 있습니다(Gemini 전사는 필러까지 적도록 지시합니다). 녹음을 들으며 빠진 곳을 ‘전사 고치기’로 넣으면 집계가 다시 계산됩니다.'),h('div',{class:'row'},btnEdit,btnAsr),st,view,ta);
   function paint(){
     r.stats=fluencyStats(r.an,r.transcript||'',lang);r.stats.minPause=minPause;
     mWrap.innerHTML='';mWrap.append(metricsBox(r.stats,lang,{minPause,onsetLabel,onsetWarn,noPause,extra:extraMetrics?extraMetrics(r):[]}));engTag.textContent=r.asrEngine?'전사: '+r.asrEngine:'';
@@ -705,7 +705,7 @@ function resultCard(parent,r,{lang,minPause,onChange,onsetLabel,onsetWarn,extraM
   }
   async function doAsr(){btnAsr.disabled=true;st.classList.remove('err');
     try{const out=await transcribeAny(r.blob||r.decoded,lang,m=>{st.textContent=m;},r.an,r.live,t=>{view.textContent=t;});r.transcript=out.text;r.asrSegs=out.segs;r.asrEngine=out.engine;st.textContent=out.engine+'(으)로 전사했습니다.'+(out.notes&&out.notes.length?' (먼저 시도한 방법 실패: '+out.notes.join(' / ')+')':'')+' 잘못 적힌 곳은 ‘전사 고치기’로 바로잡으세요.';paint();onChange&&onChange();}
-    catch(e){st.classList.add('err');st.textContent='전사 실패 — '+e.message+' · ‘전사 고치기’로 직접 입력할 수 있습니다.';}finally{btnAsr.disabled=false;}}
+    catch(e){st.classList.add('err');st.textContent='전사 실패 — '+e.message+(/전사 고치기/.test(e.message)?'':' · ‘전사 고치기’로 직접 입력할 수도 있습니다.');}finally{btnAsr.disabled=false;}}
   paint();
   return {box,audio,paint,doAsr,seekText(q){if(!q){audio.play();return;}const probe=q.replace(/\s+/g,'').slice(0,6);let t=0;
       if(r.asrSegs&&r.asrSegs.length){const hit=r.asrSegs.find(s=>s.text.replace(/\s+/g,'').includes(probe.slice(0,4)));if(hit)t=hit.t;else{const i=(r.transcript||'').indexOf(q.slice(0,5));if(i>=0)t=i/(r.transcript.length||1)*r.an.duration;}}
