@@ -118,16 +118,17 @@ footer a{color:inherit}
 <div class="row" id="dirTabs" style="margin-top:6px"><button class="chip" data-d="st" aria-pressed="true">원어 → 번역어</button><button class="chip" data-d="ts" aria-pressed="false">번역어 → 원어</button>
 <label class="f" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="shuf" checked> 섞기</label>
 <label class="f" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="showRd" checked> 읽기 표시</label></div>
+<div class="row" style="margin-top:6px"><label class="f" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="autoMode" checked> 자동으로 넘기기 (읽어 줌 → 정답 → 다음)</label>
+<label class="f">정답까지(초)<input type="number" id="wait" value="3" min="1" max="10" step="0.5" style="width:80px"></label>
+<label class="f">정답 보여 주는 시간(초)<input type="number" id="hold" value="2.5" min="1" max="10" step="0.5" style="width:80px"></label>
+<label class="f">읽기 속도<select id="rate"><option value="0.8">0.8배</option><option value="1" selected>1.0배</option><option value="1.2">1.2배</option></select></label></div>
+<div class="row"><button id="autoBtn">▶ 시작</button><span class="status" id="autoSt"></span></div>
 <p class="hint" id="prog"></p>
 <div id="card" class="tcard" role="button" tabindex="0" aria-label="카드 (누르면 뒤집기)"></div>
 <div class="row" id="cardBtns"><button class="ghost" id="no">← 다시 볼래요</button><button id="flip">뒤집기</button><button class="ghost" id="yes">알아요 →</button><button class="ghost" id="hear">🔊 듣기</button></div>
-<p class="hint">키보드: Space 뒤집기 · → 알아요 · ← 다시 볼래요 · Enter 듣기</p>
+<p class="hint">자동으로 넘기는 중에도 ‘다시 볼래요’를 누르면 그 카드를 다시 볼 목록에 넣습니다. 키보드: Space 뒤집기 · → 알아요 · ← 다시 볼래요 · Enter 듣기</p>
 <div id="endBox" class="notice hidden"><b id="endMsg"></b><div class="row" style="margin-top:8px"><button id="again">다시 볼 것만 한 번 더</button><button class="ghost" id="restart">처음부터</button></div></div>
-<details class="box"><summary>듣고 바로 말하기 (순발력 연습)</summary>
-<p class="hint">카드를 소리 내어 읽어 주면, 정해 둔 시간 안에 바로 옮겨 말합니다. 시간이 지나면 답이 나오고 다음 카드로 넘어갑니다.</p>
-<div class="row"><label class="f">답 보기까지(초)<input type="number" id="wait" value="3" min="1" max="10" step="0.5" style="width:80px"></label>
-<label class="f">읽기 속도<select id="rate"><option value="0.8">0.8배</option><option value="1" selected>1.0배</option><option value="1.2">1.2배</option></select></label>
-<button id="autoBtn">▶ 듣고 바로 말하기 시작</button></div><p class="status" id="autoSt"></p></details>
+
 </section>
 
 <section class="card hidden" id="s2"><h2><span class="n">3</span>카드 고치기 · 저장</h2>
@@ -952,11 +953,11 @@ function paintCard(){
   card.innerHTML='';
   card.append(h('div',{class:'tcat'},CAT_NAME[c.k]),h('div',{class:'tfront'+(noSpaceLang(f.lang)?' ja':'')},f.text),($('showRd').checked&&f.sub)?h('div',{class:'trd'},f.sub):'');
   if(T.flipped){card.append(h('hr'),h('div',{class:'tback'+(noSpaceLang(b.lang)?' ja':'')},b.text),b.sub?h('div',{class:'trd'},b.sub):'',c.note?h('div',{class:'tnote'},c.note):'',c.example?h('div',{class:'tex'},'예문: '+c.example):'');}
-  else card.append(h('div',{class:'hint',style:'margin-top:18px'},'소리 내어 '+(T.dir==='st'?'번역어를':'원어를')+' 말해 본 뒤 카드를 누르세요 (Space)'));
+  else card.append(h('div',{class:'hint',style:'margin-top:18px'},T.auto?'🔊 듣고 바로 소리 내어 옮겨 말하세요':'소리 내어 '+(T.dir==='st'?'번역어를':'원어를')+' 말해 본 뒤 카드를 누르세요 (Space)'));
   $('flip').textContent=T.flipped?'앞면 보기':'뒤집기';
 }
-function flip(){if(!cur())return;T.flipped=!T.flipped;paintCard();}
-function mark(ok){const c=cur();if(!c)return;if(ok)T.known++;else T.unknown.push(c);T.i++;T.flipped=false;paintCard();}
+function flip(){if(!cur())return;if(T.auto&&!T.flipped){clearTimeout(T.auto);T.flipped=true;paintCard();const c=cur();T.auto=setTimeout(()=>{if(cur()!==c)return;T.known++;T.i++;autoStep();},(+$('hold').value||2.5)*1000);return;}T.flipped=!T.flipped;paintCard();}
+function mark(ok){const c=cur();if(!c)return;if(ok)T.known++;else T.unknown.push(c);T.i++;T.flipped=false;if(T.auto){clearTimeout(T.auto);T.auto=1;autoStep();}else paintCard();}
 function say(text,lang){if(!window.speechSynthesis){setStatus('autoSt',ttsUnsupportedMsg(),1);return;}const v=ttsVoiceList(lang)[0];try{speechSynthesis.cancel();}catch{}const u=new SpeechSynthesisUtterance(text);u.lang=LANGS[lang].speech;if(v)u.voice=v;u.rate=+$('rate').value||1;speechSynthesis.speak(u);return u;}
 $('card').onclick=flip;$('flip').onclick=flip;$('yes').onclick=()=>mark(true);$('no').onclick=()=>mark(false);
 $('hear').onclick=()=>{const c=cur();if(!c)return;const [f,b]=faces(c);const x=T.flipped?b:f;say(x.text,x.lang);};
@@ -968,11 +969,11 @@ for(const b of document.querySelectorAll('#dirTabs .chip'))b.onclick=()=>{T.dir=
 $('shuf').onchange=()=>startRound(false);$('showRd').onchange=paintCard;
 
 /* 듣고 바로 말하기: 앞면을 읽어 주고, 정해 둔 시간 뒤 답을 보여 준 다음 넘어간다 */
-function stopAuto(){if(T.auto){clearTimeout(T.auto);T.auto=null;}try{speechSynthesis.cancel();}catch{}$('autoBtn').textContent='▶ 듣고 바로 말하기 시작';setStatus('autoSt','');}
-function autoStep(){const c=cur();if(!c){stopAuto();return;}const [f]=faces(c);T.flipped=false;paintCard();const wait=(+$('wait').value||3)*1000;
-  const go=()=>{T.auto=setTimeout(()=>{T.flipped=true;paintCard();T.auto=setTimeout(()=>{T.known++;T.i++;autoStep();},2200);},wait);};
+function stopAuto(){if(T.auto){clearTimeout(T.auto);T.auto=null;}try{speechSynthesis.cancel();}catch{}$('autoBtn').textContent='▶ 시작';setStatus('autoSt','');}
+function autoStep(){const c=cur();if(!c){stopAuto();paintCard();return;}const [f]=faces(c);T.flipped=false;paintCard();const wait=(+$('wait').value||3)*1000,hold=(+$('hold').value||2.5)*1000;
+  const go=()=>{if(!T.auto||cur()!==c)return;T.auto=setTimeout(()=>{if(cur()!==c)return;T.flipped=true;paintCard();T.auto=setTimeout(()=>{if(cur()!==c)return;T.known++;T.i++;autoStep();},hold);},wait);};
   const u=say(f.text,f.lang);if(u){u.onend=go;u.onerror=go;}else go();}
-$('autoBtn').onclick=()=>{if(T.auto){stopAuto();return;}if(!cur())startRound(false);$('autoBtn').textContent='■ 멈춤';setStatus('autoSt','카드를 읽어 줍니다. 들리면 바로 소리 내어 옮겨 말하세요.');T.auto=1;autoStep();};
+$('autoBtn').onclick=()=>{if(T.auto){stopAuto();return;}if(!cur())startRound(false);if(!$('autoMode').checked){setStatus('autoSt','카드를 눌러 뒤집고, ‘알아요/다시 볼래요’로 넘기세요.');const c=cur();if(c){const [f]=faces(c);say(f.text,f.lang);}return;}$('autoBtn').textContent='■ 멈춤';setStatus('autoSt','카드를 읽어 줍니다. 들리면 바로 소리 내어 옮겨 말하세요.');T.auto=1;autoStep();};
 
 /* ---------- 내보내기·불러오기 ---------- */
 const nm=()=>`${T.deck.title||'용어카드'}_${stamp()}`;

@@ -110,13 +110,13 @@ footer a{color:inherit}
 <div class="row" style="margin-top:8px"><label class="f">답 보기까지(초, 다 들은 뒤)<input type="number" id="wait" value="3" min="1" max="15" step="0.5" style="width:90px"></label>
 <label class="f">읽기 속도<select id="rate"><option value="0.8">0.8배</option><option value="1" selected>1.0배</option><option value="1.2">1.2배</option><option value="1.4">1.4배</option></select></label>
 <label class="chk"><input type="checkbox" id="showQ"> 들을 때 제시어 글자도 보기</label>
-<label class="chk"><input type="checkbox" id="auto"> 답이 나오면 자동으로 다음 문제</label></div>
+<label class="chk"><input type="checkbox" id="auto" checked> 자동으로 다음 문제 (문제 → 정답 → 넘어가기)</label></div>
 <div class="row" style="margin-top:10px"><button id="go">▶ 시작</button></div>
 </section>
 <section class="card hidden" id="stage"><h2><span class="n">2</span>듣고 바로 옮겨 말하기</h2>
 <p class="hint" id="prog"></p>
 <div class="ncard"><div class="nq" id="qText"></div>
-<div id="ans" class="hidden"><hr><div class="na" id="aTgt"></div><div class="nd" id="aNum"></div></div></div>
+<div id="ans" class="hidden"><div class="na" id="aTgt"></div><div class="nd" id="aNum"></div></div></div>
 <p class="status" id="runSt" role="status"></p>
 <div class="row"><button class="ghost" id="replay">🔊 다시 듣기</button><button class="ghost" id="showNow">답 바로 보기</button><button class="ghost" id="stop">그만하기</button></div>
 <div class="row hidden" id="marks"><button class="ghost" id="ng">← 틀렸어요</button><button id="ok">맞았어요 →</button></div>
@@ -126,7 +126,7 @@ footer a{color:inherit}
 <style>.chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;margin-right:6px}
 .ncard{min-height:200px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06);padding:28px 22px;margin:10px 0;text-align:center}
 .nq{font-size:clamp(26px,5vw,40px);font-weight:700;line-height:1.35;word-break:keep-all;transition:filter .2s}.nq.blur{filter:blur(14px);user-select:none}
-.na{font-size:clamp(24px,4.5vw,36px);font-weight:700;color:var(--acc);word-break:keep-all}.nd{margin-top:8px;font-size:18px;color:var(--sub);font-variant-numeric:tabular-nums}
+.na{font-size:clamp(30px,6vw,48px);font-weight:700;color:var(--acc);word-break:keep-all}.nd{margin-top:8px;font-size:18px;color:var(--sub);font-variant-numeric:tabular-nums}
 .ncard hr{border:0;border-top:1px dashed var(--line);margin:16px 0}</style>
 
 
@@ -888,6 +888,8 @@ function say(o,lang){
   if(o.pct)return num+(lang==='fr'?' %':'%');
   if(o.cur){const u=CUR[o.cur][lang];if(lang==='fr')return num+(big?' de ':' ')+u;if(lang==='en')return num+' '+(o.cur==='usd'&&!big&&o.n===1?'dollar':u);return num+(lang==='ko'?' ':'')+u;}
   return num;}
+function answerText(o,tgt){/* 답은 숫자로만: 320,000,000 엔 / 3.7% / 16.21 */const d=o.dec?(tgt==='fr'?o.n.toFixed(o.dec).replace('.',','):o.n.toFixed(o.dec)):o.n.toLocaleString(tgt==='fr'?'fr':'en').replace(/\u202f|\u00a0/g,' ');
+  if(o.pct)return d+'%';if(o.cur)return d+(['ja','zh'].includes(tgt)?'':' ')+CUR[o.cur][tgt];return d;}
 function digits(o){const s=o.dec?o.n.toFixed(o.dec):o.n.toLocaleString('en');return s+(o.pct?'%':'');}
 
 /* ---------- 진행 ---------- */
@@ -904,18 +906,18 @@ function show(){clearT();const o=cur(),run=N.run;
   const src=$('srcLang').value,tgt=$('tgtLang').value,q=say(o,src);
   $('prog').textContent=`${N.i+1} / ${N.cards.length} · 맞음 ${N.ok} · 다시 볼 것 ${N.miss.length}`;
   $('qText').textContent=q;$('qText').classList.toggle('blur',!$('showQ').checked);
-  $('ans').classList.add('hidden');const at=say(o,tgt),dg=digits(o);$('aTgt').textContent=at;$('aNum').textContent=(at.replace(/\s/g,'')===dg.replace(/\s/g,''))?'':'= '+dg;
+  $('ans').classList.add('hidden');$('aTgt').textContent=answerText(o,tgt);$('aNum').textContent='';$('qText').classList.remove('hidden');
   $('marks').classList.add('hidden');N.phase='listen';setStatus('runSt','듣고 바로 옮겨 말하세요.');
   speak(q,src,()=>{if(run!==N.run||cur()!==o)return;N.phase='wait';const w=(+$('wait').value||3)*1000;
     N.timer=setTimeout(()=>{if(run!==N.run||cur()!==o)return;reveal();},w);});}
-function reveal(){clearT();N.phase='answer';$('ans').classList.remove('hidden');$('qText').classList.remove('blur');$('marks').classList.remove('hidden');setStatus('runSt','');
+function reveal(){clearT();N.phase='answer';$('ans').classList.remove('hidden');$('qText').classList.add('hidden');$('marks').classList.remove('hidden');setStatus('runSt','');
   if($('auto').checked){const run=N.run,o=cur();N.timer=setTimeout(()=>{if(run===N.run&&cur()===o)next(true);},2500);}}
 function next(ok){clearT();const o=cur();if(!o)return;if(ok)N.ok++;else N.miss.push(o);N.i++;show();}
 function end(){clearT();N.phase='idle';try{speechSynthesis.cancel();}catch{}
   $('stage').classList.add('hidden');$('endBox').classList.remove('hidden');
   $('endMsg').textContent=`끝 — ${N.cards.length}개 중 맞음 ${N.ok}개, 다시 볼 것 ${N.miss.length}개`;$('again').classList.toggle('hidden',!N.miss.length);
   const src=$('srcLang').value,tgt=$('tgtLang').value;$('missList').innerHTML='';
-  for(const o of N.miss)$('missList').append(h('li',null,say(o,src)+'  →  '+say(o,tgt)+'  ('+digits(o)+')'));}
+  for(const o of N.miss)$('missList').append(h('li',null,say(o,src)+'  →  '+answerText(o,tgt)));}
 $('go').onclick=()=>start();
 $('again').onclick=()=>start(N.miss.slice());
 $('replay').onclick=()=>{const o=cur();if(o)speak(say(o,$('srcLang').value),$('srcLang').value);};
@@ -927,7 +929,8 @@ document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target
   if(e.code==='Space'){e.preventDefault();N.phase==='answer'?next(true):reveal();}else if(e.key==='ArrowRight'&&N.phase==='answer')next(true);else if(e.key==='ArrowLeft'&&N.phase==='answer')next(false);else if(e.key==='Enter')$('replay').click();});
 /* 미리 보기 예시 */
 function preview(){const src=$('srcLang').value,tgt=$('tgtLang').value;const ex=[{n:320000000,dec:0,cur:'yen'},{n:3.7,dec:1,pct:true},{n:1560000000000,dec:0,cur:'usd'}];
-  $('ex').textContent='예: '+ex.map(o=>say(o,src)+' → '+say(o,tgt)).join('   ·   ');}
-$('srcLang').onchange=preview;$('tgtLang').onchange=preview;preview();
+  $('ex').textContent='예: '+ex.map(o=>say(o,src)+' → '+answerText(o,tgt)).join('   ·   ');}
+const euroFr=()=>{if($('srcLang').value==='fr'||$('tgtLang').value==='fr'){const e=document.querySelector('#curs input[value=eur]');if(e)e.checked=true;}};
+$('srcLang').onchange=()=>{euroFr();preview();};$('tgtLang').onchange=()=>{euroFr();preview();};euroFr();preview();
 
 </script></body></html>
