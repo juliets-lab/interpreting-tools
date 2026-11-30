@@ -22,7 +22,7 @@ abstract: >-
   Browser-based tools for interpreter training and computer-assisted
   interpreting (CAI), designed by Juriae Lee (Graduate School of Translation
   and Interpretation, Ewha Womans University). Interpreter training tools:
-  consecutive, simultaneous and sight interpreting practice with recording,
+  consecutive, simultaneous and sight translation practice with recording,
   automatic transcription, automatic measurement of pauses, fillers and
   repetitions, and AI content feedback; terminology flashcards (nouns, verbs,
   idioms) generated from a source text; and number interpreting practice
